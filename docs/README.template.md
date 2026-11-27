@@ -1,16 +1,16 @@
 # MS Tools Design System
 
+[![版本 v{{version}}](https://img.shields.io/badge/version-v{{badgeVersion}}-0077FF)](package.json)
+
 面向开发工具、性能工作台与对话界面的设计系统。主题和组件采用 CSS、语义化 HTML 和少量浏览器原生 JavaScript。
 
-[打开组件预览](https://lovebearanddonkey.github.io/MS-Tools-DesignSystem/) · [项目接入 Skill](.agents/skills/ms-tools-design-system/SKILL.md) · [InsightChat 迁移记录](docs/migration.md)
+[打开组件预览](https://lovebearanddonkey.github.io/MS-Tools-DesignSystem/) · [项目接入 Skill](.agents/skills/ms-tools-design-system/SKILL.md)
 
 ## 主题
 
 {{themes}}
 
 ## 设计原则
-
-语义色与图标规则源自 InsightChat 的《主题表.md》，界面文案规范随设计系统迁入。[查看迁移记录](docs/migration.md)
 
 {{principles}}
 
@@ -28,6 +28,38 @@
 
 ## 接入
 
+按场景复制下面的一句话发给 Agent。使用本地仓库时，把斜体部分替换成实际目录路径。
+
+### 新建页面
+
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，新建【填写页面用途和主要内容】页面，优先复用库里的主题、组件和组合模式，并给我一个可运行的预览。
+
+### 规范化已有页面
+
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，改造我提供的现有页面，统一配色、字体、间距和控件，保留原有内容、业务逻辑和交互，并验证修改后的页面。
+
+### 跟随组件库更新
+
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的最新版本刷新当前项目，先确认项目正在使用的设计系统版本，再更新已接入的主题和组件，验证现有页面和交互，并告诉我更新到了哪个版本。
+
+### 用 Skill 接入
+
+如果同一个项目会反复新建、规范化或更新页面，可以把 [MS Tools 设计系统 Skill](.agents/skills/ms-tools-design-system/SKILL.md) 放进项目。这个 Skill 指导 Agent 查规范、复用组件和验收页面，实际样式由项目接入的 CSS 和组件资源提供。
+
+**首次添加到项目**
+
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库提供的方式，把 `.agents/skills/ms-tools-design-system/` 整个目录复制到当前设计项目根目录的 `.agents/skills/` 下，并告诉我 Skill 的文件路径。
+
+**每次使用**
+
+在 Codex 里打开目标项目，用 `$ms-tools-design-system` 加上具体任务。团队可以把 Skill 随设计项目一起版本化，其他人拉取项目后即可使用。
+
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，使用 `$ms-tools-design-system` 完成【填写页面和具体需求】，并给出可运行的预览和实际使用的设计系统版本。
+
+其他 Agent 如果没有 `$` 调用方式，可以把「使用 `$ms-tools-design-system`」换成「先读取项目里的 `.agents/skills/ms-tools-design-system/SKILL.md`，再按里面的步骤执行」。
+
+### 手动接入
+
 新项目可安装本仓库生成的版本包，或随应用构建固定版本的 CSS 与模块。存量项目可先在局部挂载主题，再逐个替换组件。[查看接入与验收流程](docs/adoption.md)
 
 ```html
@@ -36,6 +68,12 @@
   <button class="msds-button" type="button">导出记录</button>
 </main>
 ```
+
+## 版本
+
+徽标读取 [package.json](package.json) 的版本号。每次推送到 `main` 后，GitHub Actions 自动增加一个补丁版本（如 `0.1.0` → `0.1.1`），提交版本号和生成文件，再发布预览。
+
+同一次运行重跑时沿用已经写回的版本。手动触发工作流时，直接构建当前版本。继续推送前，先同步 `main` 上由 Actions 写回的版本提交。
 
 ## 本地预览与更新
 

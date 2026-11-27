@@ -9,7 +9,7 @@ const local = (...parts) => path.join(root, ...parts);
 const read = (...parts) => fs.readFileSync(local(...parts), 'utf8').replace(/\r\n/g, '\n');
 const json = (...parts) => JSON.parse(read(...parts));
 const checkOnly = process.argv.includes('--check');
-const { repository: repo, exports } = json('package.json');
+const { repository: repo, exports, version } = json('package.json');
 const manifest = json('themes', 'manifest.json');
 const principles = json('principles', 'index.json');
 
@@ -48,6 +48,8 @@ for (const component of components) {
 }
 
 const readme = render(read('docs', 'README.template.md'), {
+  version,
+  badgeVersion: encodeURIComponent(version.replaceAll('-', '--')),
   themes: '| 主题 | 属性值 | 样式 |\n| --- | --- | --- |\n' + manifest.themes.map(theme =>
     '| ' + theme.name + (theme.id === manifest.default ? '（默认）' : '') +
     ' · ' + theme.tone + ' | \u0060' + theme.id + '\u0060 | [' + theme.file + '](themes/' + theme.file + ') |'
