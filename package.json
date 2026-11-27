@@ -1,0 +1,29 @@
+{
+  "name": "ms-tools-design-system",
+  "version": "0.1.0",
+  "description": "MS Tools 设计系统，包含主题、组件和接入 Skill。",
+  "private": true,
+  "type": "module",
+  "repository": "https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem",
+  "files": [
+    "styles.css",
+    "themes",
+    "components",
+    "principles",
+    "docs",
+    ".agents/skills/ms-tools-design-system"
+  ],
+  "exports": {
+    "./styles.css": "./styles.css",
+    "./themes.css": "./themes/index.css",
+    "./components.css": "./components/index.css",
+    "./scrollbars": "./components/scrollbars/overlay.js",
+    "./palettes": "./components/palettes/trace.js",
+    "./components/*": "./components/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "preview": "npm run build && node scripts/serve.mjs"
+  }
+}

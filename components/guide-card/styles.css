@@ -1,0 +1,20 @@
+.msds-guide-card {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  inline-size: 100%;
+  padding: 12px;
+  border: 1px solid var(--card-neutral-border);
+  border-radius: 10px;
+  background: var(--card-neutral-bg);
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.msds-guide-card__description { color: var(--msds-ink-secondary); font-size: .875em; }
+@media (hover: hover) {
+  .msds-guide-card:hover { background: var(--guide-hover-bg); border-color: var(--brand-outline); }
+}
+.msds-guide-card:active { background: var(--card-neutral-press); }
+.msds-guide-card:focus-visible { outline: 2px solid var(--msds-accent-ink); outline-offset: 2px; }

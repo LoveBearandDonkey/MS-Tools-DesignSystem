@@ -1,0 +1,18 @@
+.msds-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--foreground);
+}
+.msds-select-row input { margin: 0; accent-color: var(--msds-accent-ink); }
+.msds-select-row:is([aria-selected="true"], [aria-current="true"], :has(input:checked)) {
+  background: var(--brand-fill);
+  color: var(--msds-accent-ink);
+}
+@media (hover: hover) {
+  .msds-select-row:is([aria-selected="true"], [aria-current="true"], :has(input:checked)):hover {
+    background: var(--brand-fill-strong);
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "default": "calc",
+  "themes": [
+    {
+      "id": "calc",
+      "name": "计算",
+      "tone": "浅色",
+      "file": "calculate.css"
+    },
+    {
+      "id": "infinite",
+      "name": "新无限",
+      "tone": "浅色",
+      "file": "tokens.css"
+    },
+    {
+      "id": "chase",
+      "name": "追光",
+      "tone": "深色",
+      "file": "chase.css"
+    }
+  ],
+  "aliases": {
+    "light": "calc",
+    "dark": "chase"
+  }
+}

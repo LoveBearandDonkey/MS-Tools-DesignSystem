@@ -1,0 +1,12 @@
+/* 由 scripts/build.mjs 从组件目录生成。 */
+@import "./buttons/styles.css";
+@import "./composer/styles.css";
+@import "./tags/styles.css";
+@import "./selection/styles.css";
+@import "./question-bubble/styles.css";
+@import "./guide-card/styles.css";
+@import "./document-card/styles.css";
+@import "./capability-card/styles.css";
+@import "./shell/styles.css";
+@import "./scrollbars/styles.css";
+@import "./palettes/styles.css";

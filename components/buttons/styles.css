@@ -1,0 +1,39 @@
+.msds-button {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: 5px 14px;
+  border: 1px solid var(--button-secondary-border);
+  border-radius: var(--button-radius);
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-fg);
+  box-shadow: var(--button-secondary-shadow);
+  font: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.msds-button--compact { min-block-size: 30px; padding-inline: 10px; font-size: .875em; }
+.msds-button:is(:focus-visible, [aria-pressed="true"]):enabled {
+  border-color: var(--brand-blue);
+  color: var(--msds-accent-ink);
+}
+@media (hover: hover) {
+  .msds-button:hover:enabled { border-color: var(--brand-blue); color: var(--msds-accent-ink); }
+}
+.msds-button:active:enabled { background: var(--button-secondary-bg-press); }
+.msds-button:focus-visible { outline: 2px solid var(--msds-accent-ink); outline-offset: 2px; }
+.msds-button:disabled { opacity: var(--button-disabled-opacity); cursor: default; }
+.msds-button--danger { border-color: var(--danger); background: transparent; color: var(--msds-danger-ink); }
+.msds-button--danger:is(:focus-visible, :active, [aria-pressed="true"]):enabled {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--msds-danger-on-fill);
+}
+@media (hover: hover) {
+  .msds-button--danger:hover:enabled {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: var(--msds-danger-on-fill);
+  }
+}
+.msds-button--danger:focus-visible { outline-color: var(--msds-danger-ink); }

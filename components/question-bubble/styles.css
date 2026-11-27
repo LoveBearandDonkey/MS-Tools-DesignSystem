@@ -1,0 +1,8 @@
+.msds-question-bubble {
+  inline-size: fit-content;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--question-bg);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}

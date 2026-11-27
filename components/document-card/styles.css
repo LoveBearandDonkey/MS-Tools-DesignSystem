@@ -1,0 +1,87 @@
+.msds-document-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  min-block-size: 134px;
+  padding: 14px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 10px;
+  background: var(--surface-1);
+  color: var(--foreground);
+}
+.msds-document-card__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+  font-size: 14px;
+}
+.msds-document-card__details {
+  position: relative;
+  z-index: 1;
+  max-inline-size: calc(100% - 125px);
+  margin: 8px 0 0;
+  font: 400 12px / 20px var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.msds-document-card__details dt { color: var(--msds-ink-secondary); }
+.msds-document-card__details dd { margin: 0; }
+.msds-document-card__papers {
+  position: absolute;
+  inset: auto 10px -25px auto;
+  inline-size: var(--paper-width, 111px);
+  block-size: var(--paper-height, 139px);
+  pointer-events: none;
+}
+.msds-document-card__sheet {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--paper-x, 0), var(--paper-y, 0)) rotate(var(--paper-angle));
+  transform-origin: 50% 85%;
+}
+.msds-document-card__sheet:first-child { --paper-angle: -14deg; margin-inline-start: -15px; }
+.msds-document-card__sheet:last-child { --paper-angle: 8deg; margin-block-start: 9px; }
+.msds-document-card__sheet pre {
+  box-sizing: border-box;
+  block-size: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--document-paper-border);
+  border-radius: 8px;
+  background: var(--document-paper);
+  color: var(--document-code-ink);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
+  font: 5.5px / 1.6 var(--font-mono);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .msds-document-card__sheet { transition: transform 325ms cubic-bezier(.2, .7, .2, 1); }
+  .msds-document-card:hover .msds-document-card__sheet:first-child {
+    --paper-x: -2px; --paper-y: -2px; --paper-angle: -17deg;
+  }
+  .msds-document-card:hover .msds-document-card__sheet:last-child {
+    --paper-x: 2px; --paper-y: -4px; --paper-angle: 10deg;
+  }
+  .msds-document-card:hover .msds-document-card__sheet:first-child pre {
+    --drift: translate(-1px, -2px) rotate(-.5deg);
+    animation: msds-document-float 4.8s ease-in-out infinite;
+  }
+  .msds-document-card:hover .msds-document-card__sheet:last-child pre {
+    --drift: translate(1px, -3px) rotate(.6deg);
+    animation: msds-document-float 3.9s .8s ease-in-out infinite;
+  }
+}
+@keyframes msds-document-float { 50% { transform: var(--drift); } }
+@container (max-width: 325px) {
+  .msds-document-card__papers { --paper-width: 98px; --paper-height: 128px; }
+}
+@container (max-width: 245px) {
+  .msds-document-card__papers { --paper-width: 82px; --paper-height: 113px; }
+  .msds-document-card__details { max-inline-size: calc(100% - 95px); }
+}
+@container (max-width: 180px) {
+  .msds-document-card__papers { display: none; }
+  .msds-document-card__details { max-inline-size: 100%; }
+}

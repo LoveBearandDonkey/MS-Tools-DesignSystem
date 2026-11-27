@@ -1,0 +1,14 @@
+.msds-tag {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding: .2em .6em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--brand-fill-strong);
+  color: var(--msds-accent-ink);
+  font-size: .875em;
+  overflow-wrap: anywhere;
+}
+.msds-tag--text { color: var(--foreground); }
+.msds-tag--outline { background: var(--brand-fill); border-color: var(--brand-outline); color: var(--foreground); }

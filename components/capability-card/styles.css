@@ -1,0 +1,23 @@
+.msds-capability-card {
+  position: relative;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--surface-1);
+  color: var(--foreground);
+}
+.msds-capability-card::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--capability-gradient);
+  opacity: .7;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  content: "";
+}
+@media (forced-colors: active) {
+  .msds-capability-card { border-color: CanvasText; }
+}

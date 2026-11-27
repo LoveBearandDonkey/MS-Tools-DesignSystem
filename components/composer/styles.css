@@ -1,0 +1,19 @@
+.msds-composer {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 42px;
+  padding: 9px 14px;
+  border: var(--composer-border-width) solid transparent;
+  border-radius: 18px;
+  background: linear-gradient(var(--surface-1), var(--surface-1)) padding-box,
+    var(--composer-gradient) border-box;
+  color: var(--foreground);
+  font: inherit;
+  font-family: var(--font-mono);
+}
+.msds-composer::placeholder { color: var(--foreground-placeholder); }
+.msds-composer:focus { box-shadow: var(--composer-focus-shadow); }
+.msds-composer:focus-visible { outline: 2px solid var(--msds-accent-ink); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .msds-composer { border-color: FieldText; }
+}

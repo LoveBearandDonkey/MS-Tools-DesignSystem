@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-ms-theme="{{defaultTheme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MS Tools 的设计原则、三套主题和可复用 Web 组件。">
+  <title>MS Tools Design System</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="application/json" id="theme-aliases">{{aliases}}</script>
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="topbar">
+    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true">MS</span><span>MS Tools<span class="wordmark-detail"> Design System</span></span></a>
+    <div class="theme-picker" role="group" aria-label="主题">{{themeButtons}}</div>
+  </header>
+  <div class="page">
+    <aside class="sidebar">
+      <nav aria-label="内容目录">
+        <a href="#main">设计系统</a>
+        <a href="#principles">设计原则</a>
+        <a href="#components">组件库</a>
+        {{categoryNav}}
+        <a href="{{repository}}#接入">项目接入</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <h1 id="title">MS Tools<br>Design System</h1>
+          <p>为开发工具、性能工作台与对话界面沉淀的主题、设计原则和可复用组件。</p>
+          <a class="hero-link" href="#components">浏览组件</a>
+        </div>
+        <div class="theme-board" aria-label="当前主题色板">
+          <div class="theme-board-head"><strong data-theme-name>{{defaultThemeName}}</strong><span data-theme-tone>{{defaultThemeTone}}</span></div>
+          <div class="theme-swatches">
+            <div class="theme-swatch swatch-brand"><span>品牌色</span><code data-token="--brand-blue"></code></div>
+            <div class="theme-swatch swatch-purple"><span>渐变紫</span><code data-token="--brand-purple"></code></div>
+            <div class="theme-swatch"><span>一级文字</span><code data-token="--foreground"></code></div>
+            <div class="theme-swatch swatch-surface"><span>次级表面</span><code data-token="--surface-2"></code></div>
+          </div>
+        </div>
+      </section>
+      <section id="principles" class="principles" aria-labelledby="principles-title">
+        <h2 id="principles-title">设计原则</h2>
+        <div class="principle-grid">{{principles}}</div>
+      </section>
+      <section id="components" aria-labelledby="components-title">
+        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 {{componentCount}} 组</span></div>
+        {{components}}
+      </section>
+      <footer><a href="{{repository}}">GitHub 仓库</a><a href="{{repository}}/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>
+    </main>
+  </div>
+</body>
+</html>

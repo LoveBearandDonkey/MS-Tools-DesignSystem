@@ -1,0 +1,29 @@
+# 在项目里使用组件库
+
+将 `.agents/skills/ms-tools-design-system/` 复制到目标项目的 `.agents/skills/`，打开目标项目后可用 `$ms-tools-design-system` 调用接入流程。也可以直接按下文操作。
+
+## 获取固定版本
+
+有打包工具的项目可在设计系统仓库执行 `npm run build` 和 `npm pack`，将生成的 `ms-tools-design-system-<version>.tgz` 作为固定依赖安装。包导出 `ms-tools-design-system/styles.css`、`ms-tools-design-system/themes.css`、`ms-tools-design-system/components.css`、`ms-tools-design-system/scrollbars` 和 `ms-tools-design-system/palettes`。
+
+静态项目可从同一个 Git 提交取 `styles.css`、`themes/` 和 `components/`，保持相对目录结构。运行时只需发布入口引用的 CSS 和实际使用的 JS。
+
+## 新项目
+
+1. 从页面入口加载共享样式，在根元素或应用容器上设置 `data-ms-theme="calc"`。如需主题切换，写入 `calc`、`infinite`、`chase` 中的一个值。
+2. 从[组件目录](../components/)中选择对应的 `example.html` 和 `spec.md`。接入宿主自己的事件处理和数据源，保留原生表单、链接和按钮语义。示例中无 `msds-` 前缀的类供预览排版使用，可由应用提供布局。
+3. 在三套主题和窄屏宽度下检查文字、键盘焦点、禁用态和动态效果。使用滚动组件时也检查键盘滚动和溢出。
+4. 记录使用的包版本或 Git 提交。新控件应从语义 token 派生状态，组件专题规范见 [README](../README.md#组件库)。
+
+## 存量项目
+
+1. 盘点现有入口、主题属性、CSS 加载顺序、组件 DOM、事件委托、表单行为和回归基线。
+2. 先把共享主题加载到一块试点区域。通过宿主现有切换逻辑同步 `data-ms-theme`，保持原主题状态的默认值、链接和持久化策略。下游选择器同名时检查计算样式和覆盖顺序。
+3. 一次替换一组组件。用新类承接视觉，保留宿主依赖的事件、焦点、ID、ARIA、业务属性和键盘操作。移除旧样式前确认其所有调用方都已迁移。保留范围明确的兼容样式与回退提交。
+4. 用三套主题、桌面和窄屏逐项验收，复查悬浮、按下、聚焦、禁用、互斥选择、溢出和减少动态效果。对有嵌入或静态发布流程的宿主运行其构建校验。
+
+## 可选的浏览器模块
+
+`attachOverlayScrollbar(viewport)` 接收 `.msds-overlay-scrollbar` 下的直接子元素 `.msds-overlay-scrollbar__viewport`。给视口设定高度，使用单一内容包裹层，传入可键盘聚焦的节点。函数返回清理函数，组件卸载时调用。
+
+`traceColorForName(operatorName)` 返回 `{ bg, fg }`，用于时间线、任务链和详情。将 `bg` 赋予任务条的 `--msds-trace-bg`。内存图由宿主为地址及版本选择稳定的色槽；`.msds-memory-block` 用在 SVG 填充元素。
