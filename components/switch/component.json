@@ -1,0 +1,14 @@
+{
+  "order": 43,
+  "category": "操作与输入",
+  "name": "开关",
+  "summary": "在设置中独立开启或关闭一项功能。",
+  "contract": {
+    "useWhen": "设置项有开启和关闭两种状态，并在切换后立即应用时。",
+    "requires": "使用 button.msds-switch，设置 role=switch、aria-checked 和可访问名称。",
+    "hostOwns": "处理按钮激活、更新 aria-checked 并保存设置。",
+    "states": ["关闭", "开启", "键盘聚焦", "禁用"],
+    "dependencies": [],
+    "api": []
+  }
+}

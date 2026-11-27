@@ -1,6 +1,23 @@
 {
   "order": 110,
-  "category": "容器与数据",
+  "category": "容器与数据展示",
   "name": "时间线与内存图色板",
-  "summary": "18 个时间线色槽与 18 个内存色槽。"
+  "summary": "18 个时间线色槽与 18 个内存色槽。",
+  "contract": {
+    "useWhen": "时间线任务条或内存图需要固定类别色板。",
+    "requires": "时间线给 .msds-trace-task 设置 --msds-trace-bg。内存色从主题 token 读取，填充透明度应用到 .msds-memory-block。",
+    "hostOwns": "内存地址与版本的稳定映射、图表图例及数据。",
+    "states": [
+      "三套主题",
+      "同名算子稳定入槽"
+    ],
+    "dependencies": [],
+    "api": [
+      {
+        "entry": "./palettes",
+        "name": "traceColorForName",
+        "signature": "traceColorForName(name) → { bg, fg }"
+      }
+    ]
+  }
 }

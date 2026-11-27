@@ -1,6 +1,17 @@
 {
   "order": 90,
-  "category": "容器与数据",
+  "category": "容器与数据展示",
   "name": "窗口与设置背板",
-  "summary": "主窗口和弹窗共用渐变与模糊半径。"
+  "summary": "主窗口和弹窗共用渐变与模糊半径。",
+  "contract": {
+    "useWhen": "工作台窗口和设置区需要共享主题渐变背板时。",
+    "requires": "用 .msds-shell 作为外层，内层需要独立表面时加 .msds-shell__panel。",
+    "hostOwns": "分区布局、弹窗开闭、焦点捕获和返回。",
+    "states": [
+      "浅色背板",
+      "深色背板"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

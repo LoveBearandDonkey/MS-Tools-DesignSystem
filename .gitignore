@@ -1,3 +1,8 @@
 /dist/
 /node_modules/
 /*.tgz
+
+# Local Symbol reference images
+/Symbol/**/*.[pP][nN][gG]
+/Symbol/**/*.[jJ][pP][gG]
+/Symbol/**/*.[jJ][pP][eE][gG]

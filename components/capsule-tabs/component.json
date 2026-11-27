@@ -1,0 +1,14 @@
+{
+  "order": 41,
+  "category": "操作与输入",
+  "name": "胶囊页签",
+  "summary": "默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。",
+  "contract": {
+    "useWhen": "在工具栏或页面顶部切换少量平级视图时。",
+    "requires": "在 .msds-capsule-tabs 上设置 role=tablist，40 px 规格加 .msds-capsule-tabs--large。子按钮使用 .msds-capsule-tabs__tab、role=tab 和 aria-selected。",
+    "hostOwns": "同步活动页签、面板可见性和键盘焦点。",
+    "states": ["默认", "悬浮", "选中", "键盘聚焦", "禁用"],
+    "dependencies": [],
+    "api": []
+  }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"
+     data-ms-totem="collection"
+     role="img" aria-labelledby="collection-title collection-desc">
+  <title id="collection-title">采集</title>
+  <desc id="collection-desc">分布式采样点落入层叠的弧形记录面，表示收集多个来源的观测信号。</desc>
+  <style>
+    [data-ms-totem="collection"] {
+      --ms-totem-default-ink: #232638;
+      --ms-totem-default-accent: #0077ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-ms-totem="collection"] {
+        --ms-totem-default-ink: #e6e6e6;
+        --ms-totem-default-accent: #87b6ff;
+      }
+    }
+  </style>
+  <g id="collection-lines" fill="none" stroke="#232638" stroke-width="1.25"
+     stroke-linecap="round" stroke-linejoin="round"
+     style="stroke: var(--totem-ink, var(--ide-frame-icon-stroke, var(--ms-totem-default-ink, #232638))); stroke-width: var(--totem-width, 1.25);">
+    <g id="collection-sampling-lanes">
+      <path d="M 43 62 V 88" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 60 48 V 91" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 78 55 V 89" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 96 37 V 86" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 114 52 V 89" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 132 45 V 91" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+      <path d="M 149 65 V 88" stroke-opacity=".53" stroke-dasharray="1.5 4"/>
+    </g>
+    <g id="collection-receiver">
+      <path d="M 28 82 C 34.31 126.16 56.56 151 96 151 C 135.44 151 157.69 126.16 164 82"/>
+      <path d="M 36 85.3 C 41.57 121.65 61.2 142.1 96 142.1 C 130.8 142.1 150.43 121.65 156 85.3"/>
+      <path d="M 44 88.6 C 48.83 117.14 65.84 133.2 96 133.2 C 126.16 133.2 143.17 117.14 148 88.6"/>
+      <path d="M 52 91.9 C 56.08 112.64 70.48 124.3 96 124.3 C 121.52 124.3 135.92 112.64 140 91.9"/>
+      <path d="M 60 95.2 C 63.34 108.13 75.12 115.4 96 115.4 C 116.88 115.4 128.66 108.13 132 95.2"/>
+      <path d="M 68 98.5 C 70.6 103.62 79.76 106.5 96 106.5 C 112.24 106.5 121.4 103.62 124 98.5"/>
+    </g>
+  </g>
+  <g id="collection-nodes" fill="#0077ff"
+     style="fill: var(--totem-accent, var(--brand-blue, var(--ms-totem-default-accent, #0077ff)));">
+    <circle cx="43" cy="62" r="1.65"/>
+    <circle cx="60" cy="48" r="2.1"/>
+    <circle cx="78" cy="55" r="1.65"/>
+    <circle cx="96" cy="37" r="2.1"/>
+    <circle cx="114" cy="52" r="1.65"/>
+    <circle cx="132" cy="45" r="2.1"/>
+    <circle cx="149" cy="65" r="1.65"/>
+  </g>
+</svg>

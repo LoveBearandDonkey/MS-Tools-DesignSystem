@@ -1,0 +1,12 @@
+<div class="example-tab-view example-control-surface">
+  <div class="msds-underline-tabs" data-preview-tabs role="tablist" aria-label="分析视图">
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-overview-tab" aria-selected="true" aria-controls="underline-overview-panel">概览</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-timeline-tab" aria-selected="false" aria-controls="underline-timeline-panel" tabindex="-1">时间线</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-memory-tab" aria-selected="false" aria-controls="underline-memory-panel" tabindex="-1">内存</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-communication-tab" aria-selected="false" aria-controls="underline-communication-panel" tabindex="-1" disabled>通信</button>
+  </div>
+  <div id="underline-overview-panel" role="tabpanel" aria-labelledby="underline-overview-tab" tabindex="0">迭代耗时与设备利用率</div>
+  <div id="underline-timeline-panel" role="tabpanel" aria-labelledby="underline-timeline-tab" tabindex="0" hidden>算子执行与任务下发</div>
+  <div id="underline-memory-panel" role="tabpanel" aria-labelledby="underline-memory-tab" tabindex="0" hidden>设备内存占用与分配</div>
+  <div id="underline-communication-panel" role="tabpanel" aria-labelledby="underline-communication-tab" tabindex="0" hidden>集合通信耗时</div>
+</div>

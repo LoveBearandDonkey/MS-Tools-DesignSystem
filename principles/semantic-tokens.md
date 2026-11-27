@@ -2,19 +2,33 @@
 
 按用途选择 token，共用基础色和透明档来派生交互状态。下表记录 InsightChat 积累的使用场景，当前值由 [主题 CSS](../themes/) 维护。
 
+## 品牌蓝与选中态
+
+当前主题的 `--brand-blue` 是组件选中描边、选中文字、下划线、焦点轮廓和原生选择标记的统一色值。计算为 `#0077FF`，新无限为 `#0A59F7`，追光为 `#317AF7`。品牌实底控件使用 `--msds-brand-on-fill` 白字。
+
+| 用途 | Token | 规则 |
+| --- | --- | --- |
+| 浅底选中态 | `--brand-fill` | Mini 页签、卡片选择、目录行和对话输入框选项共用品牌透明档。 |
+| 加强的浅底选中态 | `--brand-fill-strong` | Mini 页签、目录行和输入框选项选中后悬浮。 |
+| 主按钮和发送按钮悬浮 | `--brand-blue-hover` | 品牌蓝 84% 与黑色混合。 |
+| 主按钮和发送按钮禁用 | `--brand-blue-disabled` | 品牌蓝 32% 与 `--surface-1` 混合。 |
+
+时间线与内存图的数据色和智慧能力修饰卡片的五色渐变由对应的组件规范定义。
+
 ## 基础色
 
 | # | 颜色 | token | 用在哪 |
 | --- | --- | --- | --- |
-| 1 | 品牌蓝 | `--brand-blue`<br>（面板内别名 `--mi-brand-blue`） | 发送按钮底色 · 发送按钮 hover（本色 84% 兑黑）· 输入框渐变描边左端 · 输入框聚焦淡影 · 问题气泡底 · 标签底色 · 标签描边 · 「导入」主按钮胶囊 |
-| 2 | 蓝色禁用 | `--brand-blue-disabled` | 发送按钮空输入 / 回答中的禁用态 |
+| 1 | 品牌蓝 | `--brand-blue`<br>（面板内别名 `--mi-brand-blue`） | 主按钮实底 · 选中描边和文字 · 输入框描边左端 · 问题气泡和标签的混色基准 |
+| 2 | 蓝色禁用 | `--brand-blue-disabled` | 主按钮与发送按钮的禁用底色 |
 | 3 | 绿色 | `--brand-green` | 复制成功的文字与描边 · 思考链「已完成」节点圆点 · 状态点 |
-| 4 | 目录/图表主色 | `--brand-accent`<br>（下游别名 `--msi-accent`） | 目录选中底色 · 目录选中文字 · 泳道行选中底色 · 泳道选中标签文字 · 顶部 tab 激活文字与下划线 · 泳道定位闪烁描边 |
+| 4 | 品牌蓝别名 | `--brand-accent`、`--msds-accent-ink` | 兼容引用，取当前主题的 `--brand-blue` |
 | 5 | 渐变紫 | `--brand-purple` | 输入框渐变描边右端 · 引导卡片悬浮渐变左端 |
 | 6 | 一级文字 | `--foreground`<br>（别名 `--text-primary`） | 正文 · 引导卡片标题 · 标签文字 · 目录未选中行 · 树箭头描边 · IDE 外壳图标描边（`--ide-frame-icon-stroke`）· 输入光标 |
 | 7 | 二级文字 | `--foreground-secondary` / `--foreground-muted`<br>（别名 `--text-secondary` / `--text-label`） | 引导卡片描述 · 表格表头与单元格 · 搜索框图标 · 各类次要说明 |
-| 8 | 占位文字 | `--foreground-placeholder` | 对话输入框 placeholder · 顶部搜索框 placeholder |
-| 9 | 禁用文字 | `--foreground-disabled` | 禁用态文字 |
+| 8 | 三级文字 | `--msds-ink-tertiary` | 卡片选项名称下方的辅助描述 · 随主题适配常态和选中底色 |
+| 9 | 占位文字 | `--foreground-placeholder` | 对话输入框 placeholder · 顶部搜索框 placeholder |
+| 10 | 禁用文字 | `--foreground-disabled` | 禁用态文字 |
 
 ## 透明档
 
@@ -47,4 +61,4 @@
 | `--warning` | 语义橙 |
 | `--danger` | 语义红 |
 
-普通边框使用 `--border-line`，分隔线使用 `--divider-weak` 或 `--divider-strong`。渐变描边见[智能能力卡片](../components/capability-card/spec.md)。
+普通边框使用 `--border-line`，分隔线使用 `--divider-weak` 或 `--divider-strong`。渐变描边见[智慧能力修饰卡片](../components/capability-card/spec.md)。

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"
+     data-ms-totem="large-model"
+     role="img" aria-labelledby="large-model-title large-model-desc">
+  <title id="large-model-title">大模型</title>
+  <desc id="large-model-desc">沿不同方向叠加的轨道表示多层表示，交织的路径体现高维关联。</desc>
+  <style>
+    [data-ms-totem="large-model"] {
+      --ms-totem-default-ink: #232638;
+      --ms-totem-default-accent: #0077ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-ms-totem="large-model"] {
+        --ms-totem-default-ink: #e6e6e6;
+        --ms-totem-default-accent: #87b6ff;
+      }
+    }
+  </style>
+  <g id="large-model-lines" fill="none" stroke="#232638" stroke-width="1.25"
+     stroke-linecap="round" stroke-linejoin="round"
+     style="stroke: var(--totem-ink, var(--ide-frame-icon-stroke, var(--ms-totem-default-ink, #232638))); stroke-width: var(--totem-width, 1.25);">
+    <g id="large-model-envelope">
+      <circle cx="96" cy="96" r="62"/>
+    </g>
+    <g id="large-model-orbits">
+      <ellipse cx="96" cy="96" rx="62" ry="22" transform="rotate(-63 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="34" transform="rotate(-36 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="25" transform="rotate(-7 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="34" transform="rotate(23 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="22" transform="rotate(50 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="30" transform="rotate(83 96 96)"/>
+      <ellipse cx="96" cy="96" rx="62" ry="20" transform="rotate(115 96 96)"/>
+    </g>
+  </g>
+  <g id="large-model-nodes" fill="#0077ff"
+     style="fill: var(--totem-accent, var(--brand-blue, var(--ms-totem-default-accent, #0077ff)));">
+    <circle cx="130.3" cy="56.48" r="2.15"/>
+    <circle cx="43.28" cy="88.39" r="2.3"/>
+    <circle cx="134.23" cy="144.55" r="2.15"/>
+    <circle cx="119.45" cy="65.74" r="1.9"/>
+  </g>
+</svg>

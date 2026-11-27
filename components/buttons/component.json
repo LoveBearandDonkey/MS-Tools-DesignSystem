@@ -1,6 +1,21 @@
 {
   "order": 10,
   "category": "操作与输入",
-  "name": "次要按钮与危险按钮",
-  "summary": "操作分级由描边、文字和状态表达。"
+  "name": "按钮",
+  "summary": "主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。",
+  "contract": {
+    "useWhen": "主要操作或入口、次要操作、紧凑工具条、风险操作或可切换按钮。",
+    "requires": "原生按钮使用 .msds-button，主按钮加 .msds-button--primary。默认 32 px，40 px 用 .msds-button--large，28 px 用 .msds-button--compact。导航入口可在带 href 的链接上使用主按钮样式。用原生 disabled 和 aria-pressed 表达按钮状态。",
+    "hostOwns": "按钮文案、业务动作、确认流程与切换状态。",
+    "states": [
+      "默认",
+      "悬浮",
+      "按下",
+      "键盘焦点",
+      "切换选中",
+      "禁用"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

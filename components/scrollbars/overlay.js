@@ -72,13 +72,25 @@ export function attachOverlayScrollbar(viewport) {
 
   const observer = new view.ResizeObserver(schedule);
   observer.observe(viewport);
-  observer.observe(viewport.firstElementChild);
+  let content = viewport.firstElementChild;
+  observer.observe(content);
+  const changes = new view.MutationObserver(() => {
+    const nextContent = viewport.firstElementChild;
+    if (content !== nextContent) {
+      if (content) observer.unobserve(content);
+      content = nextContent;
+      if (content) observer.observe(content);
+    }
+    schedule();
+  });
+  changes.observe(viewport, { childList: true });
   schedule();
 
   function cleanup() {
     if (attached.get(viewport) !== cleanup) return;
     events.abort();
     observer.disconnect();
+    changes.disconnect();
     view.cancelAnimationFrame(frame);
     view.clearTimeout(hideTimer);
     track.remove();

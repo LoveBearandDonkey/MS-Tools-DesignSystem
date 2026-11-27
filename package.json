@@ -9,6 +9,7 @@
     "styles.css",
     "themes",
     "components",
+    "patterns",
     "principles",
     "docs",
     ".agents/skills/ms-tools-design-system"
@@ -19,7 +20,10 @@
     "./components.css": "./components/index.css",
     "./scrollbars": "./components/scrollbars/overlay.js",
     "./palettes": "./components/palettes/trace.js",
-    "./components/*": "./components/*"
+    "./composer": "./components/composer/composer.js",
+    "./components/*": "./components/*",
+    "./patterns/tuning-workbench": "./patterns/tuning-workbench/workbench.js",
+    "./patterns/tuning-workbench.css": "./patterns/tuning-workbench/styles.css"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" class="catalog" data-ms-theme="{{defaultTheme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MS Tools 的设计原则、三套主题和可复用 Web 组件。">
+  <title>MS Tools Design System</title>
+  <link rel="stylesheet" href="{{rootPath}}styles.css">
+  <link rel="stylesheet" href="{{previewPath}}site-header.css">
+  <link rel="stylesheet" href="{{previewPath}}preview.css">
+  <script type="application/json" id="theme-aliases">{{aliases}}</script>
+  <script defer src="{{previewPath}}site-theme.js"></script>
+  <script type="module" src="{{previewPath}}preview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+{{header}}
+  <div class="page">
+    <aside class="sidebar">
+      <nav aria-label="内容目录">
+        <a href="#main">设计系统</a>
+        <a href="#principles">设计原则</a>
+        <a href="#typography">字体</a>
+        <a href="#patterns">组合模式</a>
+        <a href="#components">组件库</a>
+        {{categoryNav}}
+        <a href="{{repository}}#接入">项目接入</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <h1 id="title">MS Tools<br>Design System</h1>
+          <p>为开发工具、性能工作台与对话界面沉淀的主题、设计原则和可复用组件。</p>
+          <a class="msds-button msds-button--primary msds-button--large" href="#components">浏览组件</a>
+        </div>
+        {{memoryReuseChart}}
+      </section>
+      <section id="principles" class="principles" aria-labelledby="principles-title">
+        <h2 id="principles-title">设计原则</h2>
+        <p class="section-note">语义色与图标规则源自 InsightChat 的《主题表.md》。</p>
+        <div class="catalog-card-grid principle-grid">{{principles}}</div>
+      </section>
+      <section id="typography" class="typography" aria-labelledby="typography-title">
+        <h2 id="typography-title">字体</h2>
+        <div class="catalog-card-grid type-grid">
+          <article class="catalog-card" tabindex="0">
+            <h3>界面字体 <code>--font-sans</code></h3>
+            <p class="section-note">正文、标签和常规界面控件使用 HarmonyOS Sans。</p>
+            <ol class="type-families" role="list" data-font-family="--font-sans" data-font-fallback="sans-serif">
+              <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+            </ol>
+            {{interfaceFontPanel}}
+          </article>
+          <article class="catalog-card" tabindex="0">
+            <h3>代码字体 <code>--font-mono</code></h3>
+            <p class="section-note">代码、命令和路径使用等宽字体，中文回退到系统界面字体。</p>
+            <ol class="type-families" role="list" data-font-family="--font-mono" data-font-fallback="monospace">
+              <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+            </ol>
+            {{codeFontPanel}}
+          </article>
+          <article class="catalog-card" tabindex="0">
+            <h3>英文修饰字体 <code>--font-serif</code></h3>
+            <p class="section-note">用于英文标题和强调文字。</p>
+            <div class="type-style-control">
+              <label for="decorative-font-italic">斜体</label>
+              <button id="decorative-font-italic" class="msds-switch" type="button" role="switch" aria-checked="true" aria-controls="decorative-font-faces" data-preview-switch></button>
+            </div>
+            <ol id="decorative-font-faces" class="type-families" role="list" data-font-family="--font-serif" data-font-fallback="serif">
+              <li><span class="type-order">次序 1</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
+            </ol>
+            {{decorativeFontPanel}}
+          </article>
+        </div>
+      </section>
+      {{patterns}}
+      <section id="components" aria-labelledby="components-title">
+        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 {{componentCount}} 组</span></div>
+        {{components}}
+      </section>
+      <footer><a href="{{repository}}">GitHub 仓库</a><a href="{{repository}}/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!-- 由 scripts/build.mjs 生成。 -->
+<!doctype html>
+<html lang="zh-CN" data-ms-theme="calc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>调优工作台 · MS Tools Design System</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../site-header.css">
+  <link rel="stylesheet" href="../preview.css">
+  <link rel="stylesheet" href="../../patterns/tuning-workbench/styles.css">
+  <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
+  <script defer src="../site-theme.js"></script>
+  <script type="module" src="../preview.js"></script>
+  <script type="module" src="../../patterns/tuning-workbench/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="cann-topbar">
+    <div class="cann-primary">
+      <div class="cann-brand">
+        <strong class="cann-name">AI 开发工具链</strong>
+      </div>
+      <nav class="msds-underline-tabs" aria-label="站点导航">
+        <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/catalog.html">业务案例</a>
+        <a class="msds-underline-tabs__tab" href="../index.html#patterns" aria-current="true" data-preview-theme-link>设计系统</a>
+        <a class="msds-underline-tabs__tab" href="../symbol.html" data-preview-theme-link>symbol</a>
+      </nav>
+      <div class="cann-actions">
+        <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="pattern-page">
+    <header class="pattern-header">
+      <h1>调优工作台</h1>
+      <p>选择采集目录和运行记录，在同一视图查看结果与指标。</p>
+    </header>
+    <section class="msds-shell msds-workbench" data-msds-workbench aria-label="调优运行记录">
+  <section class="msds-shell__panel msds-workbench__panel">
+    <h2>采集目录</h2>
+    <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="采集目录" data-directory-list></div>
+  </section>
+  <section class="msds-shell__panel msds-workbench__panel">
+    <h2>运行记录</h2>
+    <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="运行记录" data-run-list></div>
+    <p class="msds-workbench__muted" data-run-empty hidden>此目录暂无运行记录。</p>
+  </section>
+  <section class="msds-shell__panel msds-workbench__panel" aria-label="运行详情">
+    <h2>运行详情</h2>
+    <p class="msds-workbench__muted" data-detail-empty>选择运行记录以查看详情。</p>
+    <div data-run-detail hidden>
+      <h3 data-run-title></h3>
+      <p><span class="msds-tag msds-tag--outline" data-run-status></span></p>
+      <dl class="msds-workbench__metrics" data-run-metrics></dl>
+    </div>
+  </section>
+  <p class="msds-workbench__announcement" role="status" data-workbench-status></p>
+</section>
+    <p><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/patterns/tuning-workbench/spec.md">查看接入规范</a></p>
+  </main>
+</body>
+</html>

@@ -1,8 +1,29 @@
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: local("HarmonyOS Sans SC Regular"), local("HarmonyOS Sans SC"),
+    url("./fonts/HarmonyOS_Sans_SC_Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: local("HarmonyOS Sans SC Medium"), local("HarmonyOS_Sans_SC_Medium"),
+    url("./fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* 新无限是 token 基线。各应用通过 data-ms-theme 声明主题范围。 */
 :where([data-ms-theme]) {
   color-scheme: light;
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
   --brand-blue: #0a59f7;
-  --brand-blue-disabled: #9dbdfc;
+  --brand-blue-hover: color-mix(in srgb, var(--brand-blue) 84%, black);
+  --brand-blue-disabled: color-mix(in srgb, var(--brand-blue) 32%, var(--surface-1));
   --brand-green: #09aa71;
   --brand-accent: var(--brand-blue);
   --brand-purple: #8a21bc;
@@ -25,14 +46,17 @@
   --card-neutral-bg: rgb(0 0 0 / 3%);
   --card-neutral-border: rgb(0 0 0 / 4%);
   --card-neutral-press: rgb(0 0 0 / 5%);
-  --primary: #4369ef;
+  --primary: var(--brand-blue);
   --success: #04d793;
   --accent: #7c8db8;
   --warning: #ffaa3b;
   --danger: #ff4b7b;
-  --font-sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "HarmonyOS Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", "SFMono-Regular", "SF Mono", Menlo,
     Consolas, Monaco, "PingFang SC", "Microsoft YaHei", monospace;
+  --font-serif: "Times New Roman", serif;
+  --font-weight-medium: 500;
+  --font-size-control-sm: 12px;
 
   --ide-frame-icon-stroke: var(--foreground);
   --icon-outline-filter: none;
@@ -50,7 +74,7 @@
     color-mix(in srgb, var(--brand-blue) var(--composer-gradient-stop), var(--surface-1)),
     color-mix(in srgb, var(--brand-purple) var(--composer-gradient-stop), var(--surface-1)));
   --composer-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 8%, transparent);
-  --button-radius: 12px;
+  --button-radius: 8px;
   --button-disabled-opacity: .42;
   --button-secondary-bg: color-mix(in srgb, var(--surface-1) 92%, var(--surface-2));
   --button-secondary-bg-press: var(--button-secondary-bg);
@@ -83,7 +107,9 @@
   --document-code-ink: #536076;
   --document-line-number: #8a97ae;
   --msds-ink-secondary: #666;
-  --msds-accent-ink: #084bcf;
+  --msds-ink-tertiary: #6d6d6d;
+  --msds-accent-ink: var(--brand-blue);
+  --msds-brand-on-fill: #fff;
   --msds-danger-ink: #ab194a;
-  --msds-danger-on-fill: #231016;
+  --msds-danger-on-fill: #fff;
 }

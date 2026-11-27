@@ -1,6 +1,21 @@
 {
   "order": 60,
-  "category": "卡片与消息",
+  "category": "智慧组件",
   "name": "欢迎引导卡片",
-  "summary": "中性默认态与品牌渐变悬浮态。"
+  "summary": "中性默认态与品牌渐变悬浮态。",
+  "contract": {
+    "useWhen": "为新会话或空工作区提供可执行的下一步。",
+    "requires": "用原生 button 和 .msds-guide-card，描述使用 .msds-guide-card__description。",
+    "hostOwns": "建议内容及点击后的动作。",
+    "states": [
+      "默认",
+      "悬浮",
+      "按下",
+      "键盘焦点"
+    ],
+    "dependencies": [
+      "tags"
+    ],
+    "api": []
+  }
 }

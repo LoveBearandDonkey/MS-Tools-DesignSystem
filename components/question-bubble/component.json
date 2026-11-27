@@ -1,6 +1,17 @@
 {
   "order": 50,
-  "category": "卡片与消息",
+  "category": "智慧组件",
   "name": "问题气泡",
-  "summary": "品牌色与主题表面混合，形成稳定的不透明底色。"
+  "summary": "品牌色与主题表面混合，形成稳定的不透明底色。",
+  "contract": {
+    "useWhen": "对话或记录详情中展示用户原始问题。",
+    "requires": "用 .msds-question-bubble 包裹文本，继承 data-ms-theme。",
+    "hostOwns": "消息顺序、文本转义和引用、链接等语义。",
+    "states": [
+      "默认",
+      "文本换行"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

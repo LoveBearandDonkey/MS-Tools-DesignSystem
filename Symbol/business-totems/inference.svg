@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"
+     data-ms-totem="inference"
+     role="img" aria-labelledby="inference-title inference-desc">
+  <title id="inference-title">推理</title>
+  <desc id="inference-desc">多道输入经过中部的模型计算区，右侧错开的末端表示逐步产出的结果。</desc>
+  <style>
+    [data-ms-totem="inference"] {
+      --ms-totem-default-ink: #232638;
+      --ms-totem-default-accent: #0077ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-ms-totem="inference"] {
+        --ms-totem-default-ink: #e6e6e6;
+        --ms-totem-default-accent: #87b6ff;
+      }
+    }
+  </style>
+  <g id="inference-lines" fill="none" stroke="#232638" stroke-width="1.25"
+     stroke-linecap="round" stroke-linejoin="round"
+     style="stroke: var(--totem-ink, var(--ide-frame-icon-stroke, var(--ms-totem-default-ink, #232638))); stroke-width: var(--totem-width, 1.25);">
+    <g id="inference-model-boundary">
+      <path d="M 84 64 V 124 M 92 64 V 124" stroke-opacity=".24" stroke-dasharray="2 4"/>
+    </g>
+    <g id="inference-streams">
+      <path d="M 38 52 C 57 52 61 80.8 88 80.8 C 113 80.8 106 49 132 49 H 160"/>
+      <path d="M 35 66 C 57 66 61 85.2 88 85.2 C 113 85.2 106 64 132 64 H 162"/>
+      <path d="M 32 80 C 57 80 61 89.6 88 89.6 C 113 89.6 106 79 132 79 H 164"/>
+      <path d="M 29 94 C 57 94 61 94 88 94 C 113 94 106 94 132 94 H 166"/>
+      <path d="M 32 108 C 57 108 61 98.4 88 98.4 C 113 98.4 106 109 132 109 H 160"/>
+      <path d="M 35 122 C 57 122 61 102.8 88 102.8 C 113 102.8 106 124 132 124 H 154"/>
+      <path d="M 38 136 C 57 136 61 107.2 88 107.2 C 113 107.2 106 139 132 139 H 148"/>
+    </g>
+  </g>
+  <g id="inference-nodes" fill="#0077ff"
+     style="fill: var(--totem-accent, var(--brand-blue, var(--ms-totem-default-accent, #0077ff)));">
+    <circle cx="162" cy="64" r="2.1"/>
+    <circle cx="166" cy="94" r="2.1"/>
+    <circle cx="154" cy="124" r="2.1"/>
+  </g>
+</svg>

@@ -2,5 +2,16 @@
   "order": 30,
   "category": "操作与输入",
   "name": "品牌标签",
-  "summary": "透明档统一应用于参数、上下文和引用。"
+  "summary": "透明档统一应用于参数、上下文和引用。",
+  "contract": {
+    "useWhen": "参数、关键词、上下文引用和状态提示。",
+    "requires": "品牌色标签使用 .msds-tag，描边标签加 .msds-tag--outline。",
+    "hostOwns": "标签文案和可交互标签的语义与事件。",
+    "states": [
+      "默认",
+      "描边"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

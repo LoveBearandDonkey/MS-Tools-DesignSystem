@@ -5,7 +5,21 @@ description: 为新项目接入 MS Tools Design System 的主题与组件，或�
 
 # 接入 MS Tools Design System
 
-先找到设计系统的当前版本。优先使用项目已固定的包或相邻仓库中的检出版本；独立安装本 Skill 时，从 [MS Tools Design System](https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem) 取得项目可访问的固定 Git 版本。读取该版本的 `README.md`、`docs/adoption.md` 和实际需要的组件 `spec.md`、`example.html`。版本包内同样附有规范与示例。
+先找到设计系统的当前版本。优先使用项目已固定的包或相邻仓库中的检出版本；独立安装本 Skill 时，从 [MS Tools Design System](https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem) 取得项目可访问的固定 Git 版本。读取该版本的 `README.md` 和 `docs/adoption.md`。先匹配 `patterns/` 中已有组合模式，再选择基础组件。读取对应的 `pattern.json` 或 `component.json`、`spec.md` 和 `example.html`，确认接入结构、宿主职责、公开 API 和支持状态。版本包内同样附有规范与示例。
+
+## 实施设计原则
+
+以下路径以选定的设计系统仓库或版本包为根目录。新建界面和迁移界面都要在实现前读对应规范，并把适用规则落实到本次修改范围。
+
+- **语义色与状态**。读取 `principles/semantic-tokens.md`。按用途复用文字、表面、描边和交互状态的颜色 token。界面分组优先用留白，确有边界需求时使用对应的分隔线 token。检查主题切换后的文本、边界和状态。
+- **无意识驱动**。读取 `principles/interface-copy.md`。用字段、控件和状态说明操作，保留必要反馈。按真实工具组织流程，检查是否有“样例”“非真实数据”“非实测”等说明性文案。数据来源影响判断时，用具体的来源或指标名称说明。
+- **高效交互**。读取 `principles/efficient-interaction.md`。4 项或以下的选择直接展示。可用代码片段右上角提供带可访问名称的纯图标复制按钮。验收键盘操作、剪贴板内容和复制反馈。
+- **视觉简洁**。读取 `principles/visual-simplicity.md`。将间距和尺寸设为 4 px 的倍数，组间间距取组内的 2 倍。用留白组织分区，在渲染页面中检查间距和默认省略的分割线。
+- **图标**。涉及图标时读取 `principles/icons.md`。按资产类型使用描边色或单色图标滤镜，保持多色资产的原色。切换到追光时检查实际渲染的图标与背景。
+
+## 字体
+
+涉及排版时读取 `principles/typography.md`。界面正文、标签和常规控件使用 `--font-sans`。代码、命令、路径和代码风格标题使用 `--font-mono`。在混排示例中检查英数等宽字形和中文系统回退，按实际可用平台记录验证结果。
 
 ## 新项目工作流
 
@@ -21,3 +35,5 @@ description: 为新项目接入 MS Tools Design System 的主题与组件，或�
 4. 通过正常项目入口验收状态、窄屏布局与减少动态效果，按项目自己的构建和发布流程检验嵌入页面。交付实际使用的版本、已替换的组件和观察到的兼容事项。
 
 组件库有缺口时，先在宿主内使用语义 token 实现当前需求；共享库的新增组件按用户授权单独维护。
+
+交付前对照上述适用规则核对改动和可运行的页面或组件示例。在交付说明中给出实际采用的规则、验证过的状态，以及因环境限制尚未验证的项。

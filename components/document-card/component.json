@@ -1,6 +1,20 @@
 {
-  "order": 70,
-  "category": "卡片与消息",
+  "order": 95,
+  "category": "容器与数据展示",
   "name": "文档卡片",
-  "summary": "可读的文件信息与右下角错位纸面。"
+  "summary": "可读的文件信息与右下角错位纸面。",
+  "contract": {
+    "useWhen": "展示导入文件或配置，并提供标题、元数据与单独操作位。",
+    "requires": "把元数据放进 .msds-document-card__details。缩略纸面添加 aria-hidden，标题右侧的移除使用 .msds-document-card__action。",
+    "hostOwns": "文件数据、预览内容、移除动作与焦点回退。",
+    "states": [
+      "默认",
+      "悬浮展开",
+      "减少动态效果",
+      "移除与恢复",
+      "窄屏"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

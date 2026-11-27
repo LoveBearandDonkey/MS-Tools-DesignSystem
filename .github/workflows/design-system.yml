@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: 22
       - run: npm run build && npm run check
-      - name: Update README and component styles
+      - name: Update generated catalog files
         id: update
         shell: bash
         run: |
@@ -48,7 +48,10 @@ jobs:
             echo "A newer commit will generate the next preview."
             exit 0
           fi
-          git add README.md components/index.css
+          git add README.md components/index.css preview/index.html preview/symbol.html
+          if [[ -d preview/patterns ]] || [[ -n "$(git ls-files preview/patterns)" ]]; then
+            git add -A -- preview/patterns
+          fi
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "docs: refresh design system catalog"
             git push origin HEAD:main

@@ -1,29 +1,47 @@
+<!-- 由 scripts/build.mjs 从 scripts/preview.template.html 生成。 -->
 <!doctype html>
-<html lang="zh-CN" data-ms-theme="{{defaultTheme}}">
+<html lang="zh-CN" class="catalog" data-ms-theme="calc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MS Tools 的设计原则、三套主题和可复用 Web 组件。">
   <title>MS Tools Design System</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./site-header.css">
   <link rel="stylesheet" href="./preview.css">
-  <script type="application/json" id="theme-aliases">{{aliases}}</script>
+  <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
+  <script defer src="./site-theme.js"></script>
   <script type="module" src="./preview.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到内容</a>
-  <header class="topbar">
-    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true">MS</span><span>MS Tools<span class="wordmark-detail"> Design System</span></span></a>
-    <div class="theme-picker" role="group" aria-label="主题">{{themeButtons}}</div>
+  <header class="cann-topbar">
+    <div class="cann-primary">
+      <div class="cann-brand">
+        <strong class="cann-name">AI 开发工具链</strong>
+      </div>
+      <nav class="msds-underline-tabs" aria-label="站点导航">
+        <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/catalog.html">业务案例</a>
+        <a class="msds-underline-tabs__tab" href="#main" aria-current="page" data-preview-theme-link>设计系统</a>
+        <a class="msds-underline-tabs__tab" href="./symbol.html" data-preview-theme-link>symbol</a>
+      </nav>
+      <div class="cann-actions">
+        <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
+      </div>
+    </div>
   </header>
   <div class="page">
     <aside class="sidebar">
       <nav aria-label="内容目录">
         <a href="#main">设计系统</a>
         <a href="#principles">设计原则</a>
+        <a href="#typography">字体</a>
+        <a href="#patterns">组合模式</a>
         <a href="#components">组件库</a>
-        {{categoryNav}}
-        <a href="{{repository}}#接入">项目接入</a>
+        <a class="subnav" href="#category-buttons">操作与输入</a>
+<a class="subnav" href="#category-question-bubble">智慧组件</a>
+<a class="subnav" href="#category-shell">容器与数据展示</a>
+        <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem#接入">项目接入</a>
       </nav>
     </aside>
     <main id="main">
@@ -31,27 +49,457 @@
         <div class="hero-copy">
           <h1 id="title">MS Tools<br>Design System</h1>
           <p>为开发工具、性能工作台与对话界面沉淀的主题、设计原则和可复用组件。</p>
-          <a class="hero-link" href="#components">浏览组件</a>
+          <a class="msds-button msds-button--primary msds-button--large" href="#components">浏览组件</a>
         </div>
-        <div class="theme-board" aria-label="当前主题色板">
-          <div class="theme-board-head"><strong data-theme-name>{{defaultThemeName}}</strong><span data-theme-tone>{{defaultThemeTone}}</span></div>
-          <div class="theme-swatches">
-            <div class="theme-swatch swatch-brand"><span>品牌色</span><code data-token="--brand-blue"></code></div>
-            <div class="theme-swatch swatch-purple"><span>渐变紫</span><code data-token="--brand-purple"></code></div>
-            <div class="theme-swatch"><span>一级文字</span><code data-token="--foreground"></code></div>
-            <div class="theme-swatch swatch-surface"><span>次级表面</span><code data-token="--surface-2"></code></div>
-          </div>
-        </div>
+        <figure class="reuse-chart-wrap">
+          <svg class="reuse-chart" viewBox="0 0 504 324" role="img" aria-labelledby="reuse-chart-title" aria-describedby="reuse-chart-description">
+            <title id="reuse-chart-title">UB、L1 与 L0C 的张量生命周期</title>
+            <desc id="reuse-chart-description">横轴为执行顺序，纵向区段按缓冲区地址和占用大小排列。曲线连接复用同一区域的张量，短虚线标出共用的地址边界。</desc>
+            <path class="reuse-chart-grid" d="M48 24V300"></path>
+            <text class="reuse-chart-axis" x="48" y="315" text-anchor="middle">#0</text>
+            <path class="reuse-chart-grid" d="M156 24V300"></path>
+            <text class="reuse-chart-axis" x="156" y="315" text-anchor="middle">#30</text>
+            <path class="reuse-chart-grid" d="M264 24V300"></path>
+            <text class="reuse-chart-axis" x="264" y="315" text-anchor="middle">#60</text>
+            <path class="reuse-chart-grid" d="M372 24V300"></path>
+            <text class="reuse-chart-axis" x="372" y="315" text-anchor="middle">#90</text>
+            <path class="reuse-chart-grid" d="M480 24V300"></path>
+            <text class="reuse-chart-axis" x="480" y="315" text-anchor="middle">#120</text>
+            <path class="reuse-chart-grid" d="M48 24H480"></path>
+            <path class="reuse-chart-grid" d="M48 66H480"></path>
+            <path class="reuse-chart-grid" d="M48 108H480"></path>
+            <text class="reuse-chart-axis" x="40" y="37" text-anchor="end">UB</text>
+            <text class="reuse-chart-axis" x="40" y="51" text-anchor="end">284 KB</text>
+            <path class="reuse-chart-grid" d="M48 120H480"></path>
+            <path class="reuse-chart-grid" d="M48 162H480"></path>
+            <path class="reuse-chart-grid" d="M48 204H480"></path>
+            <text class="reuse-chart-axis" x="40" y="133" text-anchor="end">L1</text>
+            <text class="reuse-chart-axis" x="40" y="147" text-anchor="end">512 KB</text>
+            <path class="reuse-chart-grid" d="M48 216H480"></path>
+            <path class="reuse-chart-grid" d="M48 258H480"></path>
+            <path class="reuse-chart-grid" d="M48 300H480"></path>
+            <text class="reuse-chart-axis" x="40" y="229" text-anchor="end">L0C</text>
+            <text class="reuse-chart-axis" x="40" y="243" text-anchor="end">128 KB</text>
+            <path class="reuse-chart-slice" d="M84 24V300"></path>
+            <text class="reuse-chart-slice-label" x="89" y="15">Slice #10</text>
+            <g class="reuse-chart-tensor">
+  <title>xGm_in · UB 0–64 KB · #2–#40</title>
+  <rect x="55.2" y="24" width="136.8" height="18.9" rx="4" fill="var(--msi-memory-12-bg)"></rect>
+  <text class="reuse-chart-block-label" x="60.2" y="36">xGm_in</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>wGm_in · UB 64–160 KB · #3–#58</title>
+  <rect x="58.8" y="42.9" width="198" height="28.4" rx="4" fill="var(--msi-memory-12-bg)"></rect>
+  <text class="reuse-chart-block-label" x="63.8" y="54.9">wGm_in</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>biasUb · UB 160–176 KB · #10–#30</title>
+  <rect x="84" y="71.3" width="72" height="8" rx="4" fill="var(--msi-memory-11-bg)"></rect>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>cUb_fp32 · UB 176–240 KB · #62–#92</title>
+  <rect x="271.2" y="76.1" width="108" height="18.9" rx="4" fill="var(--msi-memory-07-bg)"></rect>
+  <text class="reuse-chart-block-label" x="276.2" y="88.1">cUb_fp32</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>reluUb · UB 64–128 KB · #78–#104，复用 wGm_in</title>
+  <rect x="328.8" y="42.9" width="93.6" height="18.9" rx="4" fill="var(--msi-memory-07-bg)"></rect>
+  <text class="reuse-chart-block-label" x="333.8" y="54.9">reluUb</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>yUb_out · UB 0–64 KB · #94–#118，复用 xGm_in</title>
+  <rect x="386.4" y="24" width="86.4" height="18.9" rx="4" fill="var(--msi-memory-08-bg)"></rect>
+  <text class="reuse-chart-block-label" x="391.4" y="36">yUb_out</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>scratchUb · UB 176–208 KB · #96–#112，复用 cUb_fp32</title>
+  <rect x="393.6" y="76.1" width="57.6" height="9.5" rx="4" fill="var(--msi-memory-04-bg)"></rect>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>cMatrix · L0C 0–128 KB · #6–#74</title>
+  <rect x="69.6" y="216" width="244.8" height="84" rx="4" fill="var(--msi-memory-07-bg)"></rect>
+  <text class="reuse-chart-block-label" x="74.6" y="228">cMatrix</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>wL1_stage · L1 0–256 KB · #1–#60</title>
+  <rect x="51.6" y="120" width="212.4" height="42" rx="4" fill="var(--msi-memory-12-bg)"></rect>
+  <text class="reuse-chart-block-label" x="56.6" y="132">wL1_stage</text>
+</g>
+            <g class="reuse-chart-tensor">
+  <title>aL1_stage · L1 0–256 KB · #64–#110，复用 wL1_stage</title>
+  <rect x="278.4" y="120" width="165.6" height="42" rx="4" fill="var(--msi-memory-04-bg)"></rect>
+  <text class="reuse-chart-block-label" x="283.4" y="132">aL1_stage</text>
+</g>
+            <path class="reuse-chart-boundary" d="M58.8 42.9H192"><title>xGm_in / wGm_in · 共享 64 KB 地址边界</title></path>
+            <path class="reuse-chart-boundary" d="M84 71.3H156"><title>wGm_in / biasUb · 共享 160 KB 地址边界</title></path>
+            <path class="reuse-chart-link" d="M256.8 57.1C292.8 57.1 292.8 52.4 328.8 52.4"></path>
+            <path class="reuse-chart-link" d="M192 33.5C289.2 33.5 289.2 33.5 386.4 33.5"></path>
+            <path class="reuse-chart-link" d="M379.2 85.6C386.4 85.6 386.4 80.9 393.6 80.9"></path>
+            <path class="reuse-chart-link" d="M264 141C271.2 141 271.2 141 278.4 141"></path>
+          </svg>
+        </figure>
       </section>
       <section id="principles" class="principles" aria-labelledby="principles-title">
         <h2 id="principles-title">设计原则</h2>
-        <div class="principle-grid">{{principles}}</div>
+        <p class="section-note">语义色与图标规则源自 InsightChat 的《主题表.md》。</p>
+        <div class="catalog-card-grid principle-grid"><article class="catalog-card principle" tabindex="0"><h3>无意识驱动</h3><ul><li>减少解释性文字，让页面信息和元素自己体现使用方法。</li><li>按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/interface-copy.md" target="_blank" rel="noopener" aria-label="查看详情（无意识驱动，在新标签页打开）">查看详情</a></div></div></article>
+<article class="catalog-card principle" tabindex="0"><h3>高效交互</h3><ul><li>4 项或以下的选择直接展示选项，避免使用下拉框。</li><li>代码片段右上角必须提供纯图标的复制按钮。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/efficient-interaction.md" target="_blank" rel="noopener" aria-label="查看详情（高效交互，在新标签页打开）">查看详情</a></div></div></article>
+<article class="catalog-card principle" tabindex="0"><h3>视觉简洁</h3><ul><li>组间间距是组内间距的 2 倍。</li><li>间距和尺寸使用 4 px 的倍数。</li><li>利用组间留白呈现分区，默认省去分割线。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/visual-simplicity.md" target="_blank" rel="noopener" aria-label="查看详情（视觉简洁，在新标签页打开）">查看详情</a></div></div></article>
+<article class="catalog-card principle" tabindex="0"><h3>语义先行</h3><p>共用一套品牌色、文字、表面和分隔线，让交互状态随主题一起切换。</p><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/semantic-tokens.md" target="_blank" rel="noopener" aria-label="查看详情（语义先行，在新标签页打开）">查看详情</a></div></div></article>
+<article class="catalog-card principle" tabindex="0"><h3>让图标随表面换色</h3><p>描边图标跟随前景色，彩色图标保留自身颜色。</p><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/icons.md" target="_blank" rel="noopener" aria-label="查看详情（让图标随表面换色，在新标签页打开）">查看详情</a></div></div></article></div>
       </section>
+      <section id="typography" class="typography" aria-labelledby="typography-title">
+        <h2 id="typography-title">字体</h2>
+        <div class="catalog-card-grid type-grid">
+          <article class="catalog-card" tabindex="0">
+            <h3>界面字体 <code>--font-sans</code></h3>
+            <p class="section-note">正文、标签和常规界面控件使用 HarmonyOS Sans。</p>
+            <ol class="type-families" role="list" data-font-family="--font-sans" data-font-fallback="sans-serif">
+              <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+            </ol>
+            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E7%95%8C%E9%9D%A2%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（界面字体规范，在新标签页打开）">查看详情</a></div></div>
+          </article>
+          <article class="catalog-card" tabindex="0">
+            <h3>代码字体 <code>--font-mono</code></h3>
+            <p class="section-note">代码、命令和路径使用等宽字体，中文回退到系统界面字体。</p>
+            <ol class="type-families" role="list" data-font-family="--font-mono" data-font-fallback="monospace">
+              <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
+            </ol>
+            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E4%BB%A3%E7%A0%81%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（代码字体规范，在新标签页打开）">查看详情</a></div></div>
+          </article>
+          <article class="catalog-card" tabindex="0">
+            <h3>英文修饰字体 <code>--font-serif</code></h3>
+            <p class="section-note">用于英文标题和强调文字。</p>
+            <div class="type-style-control">
+              <label for="decorative-font-italic">斜体</label>
+              <button id="decorative-font-italic" class="msds-switch" type="button" role="switch" aria-checked="true" aria-controls="decorative-font-faces" data-preview-switch></button>
+            </div>
+            <ol id="decorative-font-faces" class="type-families" role="list" data-font-family="--font-serif" data-font-fallback="serif">
+              <li><span class="type-order">次序 1</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
+              <li><span class="type-order">次序 2</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
+            </ol>
+            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E8%8B%B1%E6%96%87%E4%BF%AE%E9%A5%B0%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（英文修饰字体规范，在新标签页打开）">查看详情</a></div></div>
+          </article>
+        </div>
+      </section>
+      <section id="patterns" class="patterns" aria-labelledby="patterns-title"><h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid"><article class="catalog-card pattern-card" tabindex="0"><h3>调优工作台</h3><p>选择采集目录和运行记录，在同一视图查看结果与指标。</p><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-pattern-tuning-workbench"><dl><dt>适用场景</dt><dd>工具需要在目录、运行记录和选中详情之间反复切换时。</dd><dt>接入要求</dt><dd>加载共享样式和模式样式，在 data-msds-workbench 内提供目录、记录和详情槽位。每个目录 ID 必须唯一，运行 ID 在目录内唯一。</dd><dt>宿主职责</dt><dd>目录与运行数据、加载和鉴权、主题、指标语义及选择事件后的业务动作。</dd><dt>支持状态</dt><dd>目录切换、键盘选择记录、详情联动、空目录、窄屏堆叠</dd><dt>组件依赖</dt><dd>shell、selection、tags、scrollbars</dd><dt>公开 API</dt><dd>mountTuningWorkbench(root, directories, { onSelect }?) → cleanup()</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="./patterns/tuning-workbench.html" target="_blank" rel="noopener" aria-label="查看详情（调优工作台预览，在新标签页打开）" aria-details="contract-pattern-tuning-workbench" data-preview-theme-link>查看详情</a></div></div></article></div></section>
       <section id="components" aria-labelledby="components-title">
-        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 {{componentCount}} 组</span></div>
-        {{components}}
+        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 16 组</span></div>
+        <section class="category" id="category-buttons"><h3>操作与输入</h3><div class="component-grid">
+<article class="catalog-card component" id="buttons" tabindex="0"><header><h4>按钮</h4><p>主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。</p></header><div class="component-stage">
+<div class="example-stack">
+  <div class="example-stack" role="group" aria-labelledby="preview-primary-button-label">
+    <span id="preview-primary-button-label">主按钮</span>
+    <div class="button-examples">
+      <button type="button" class="msds-button msds-button--primary msds-button--large">大尺寸 40</button>
+      <button type="button" class="msds-button msds-button--primary">常规 32</button>
+      <button type="button" class="msds-button msds-button--primary msds-button--compact">小尺寸 28</button>
+    </div>
+  </div>
+  <div class="example-stack" role="group" aria-labelledby="preview-secondary-button-label">
+    <span id="preview-secondary-button-label">次要按钮</span>
+    <div class="button-examples">
+      <button type="button" class="msds-button msds-button--large" aria-pressed="false" data-preview-toggle>大尺寸 40</button>
+      <button type="button" class="msds-button">常规 32</button>
+      <button type="button" class="msds-button msds-button--compact">小尺寸 28</button>
+    </div>
+  </div>
+  <div class="button-examples">
+    <button type="button" class="msds-button msds-button--compact msds-button--danger">危险按钮</button>
+    <button type="button" class="msds-button" disabled>禁用次要按钮</button>
+  </div>
+  <p data-preview-toggle-content hidden>大尺寸次要按钮已选中。</p>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-buttons"><dl><dt>适用场景</dt><dd>主要操作或入口、次要操作、紧凑工具条、风险操作或可切换按钮。</dd><dt>接入要求</dt><dd>原生按钮使用 .msds-button，主按钮加 .msds-button--primary。默认 32 px，40 px 用 .msds-button--large，28 px 用 .msds-button--compact。导航入口可在带 href 的链接上使用主按钮样式。用原生 disabled 和 aria-pressed 表达按钮状态。</dd><dt>宿主职责</dt><dd>按钮文案、业务动作、确认流程与切换状态。</dd><dt>支持状态</dt><dd>默认、悬浮、按下、键盘焦点、切换选中、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/buttons/spec.md" target="_blank" rel="noopener" aria-label="查看详情（按钮组件规范，在新标签页打开）" aria-details="contract-buttons">查看详情</a></div></div></article>
+<article class="catalog-card component" id="tags" tabindex="0"><header><h4>品牌标签</h4><p>透明档统一应用于参数、上下文和引用。</p></header><div class="component-stage">
+<div class="button-examples">
+  <span class="msds-tag">品牌色标签</span>
+  <span class="msds-tag msds-tag--outline">描边标签</span>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-tags"><dl><dt>适用场景</dt><dd>参数、关键词、上下文引用和状态提示。</dd><dt>接入要求</dt><dd>品牌色标签使用 .msds-tag，描边标签加 .msds-tag--outline。</dd><dt>宿主职责</dt><dd>标签文案和可交互标签的语义与事件。</dd><dt>支持状态</dt><dd>默认、描边</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/tags/spec.md" target="_blank" rel="noopener" aria-label="查看详情（品牌标签组件规范，在新标签页打开）" aria-details="contract-tags">查看详情</a></div></div></article>
+<article class="catalog-card component" id="selection" tabindex="0"><header><h4>Radio 单选框</h4><p>原生单选框通过圆点显示选中状态，标签区域保持透明。</p></header><div class="component-stage">
+<div class="example-stack example-control-surface" role="radiogroup" aria-label="运行目录">
+  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_0" checked> rank_0</label>
+  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_1"> rank_1</label>
+  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_2" disabled> rank_2</label>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-selection"><dl><dt>适用场景</dt><dd>需要从一组选项中选择一项时。</dd><dt>接入要求</dt><dd>使用 label.msds-radio 包裹原生 radio。同组使用相同 name，并为单选组提供可访问名称。</dd><dt>宿主职责</dt><dd>选项、初始值、禁用规则和选中后的业务动作。键盘操作沿用原生单选框。</dd><dt>支持状态</dt><dd>默认、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/selection/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Radio 单选框组件规范，在新标签页打开）" aria-details="contract-selection">查看详情</a></div></div></article>
+<article class="catalog-card component" id="capsule-tabs" tabindex="0"><header><h4>胶囊页签</h4><p>默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。</p></header><div class="component-stage">
+<div class="example-tab-groups example-control-surface">
+  <div class="example-tab-view">
+    <div class="msds-capsule-tabs" data-preview-tabs role="tablist" aria-label="常规胶囊页签">
+      <button class="msds-capsule-tabs__tab" type="button" role="tab" id="capsule-demo-tab" aria-selected="true" aria-controls="capsule-demo-panel">常规尺寸</button>
+      <button class="msds-capsule-tabs__tab" type="button" role="tab" id="capsule-docs-tab" aria-selected="false" aria-controls="capsule-docs-panel" tabindex="-1">用途</button>
+    </div>
+    <div id="capsule-demo-panel" role="tabpanel" aria-labelledby="capsule-demo-tab" tabindex="0">32 px 胶囊页签</div>
+    <div id="capsule-docs-panel" role="tabpanel" aria-labelledby="capsule-docs-tab" tabindex="0" hidden>在页头切换平级视图</div>
+  </div>
+  <div class="example-tab-view">
+    <div class="msds-capsule-tabs msds-capsule-tabs--large" data-preview-tabs role="tablist" aria-label="大尺寸胶囊页签">
+      <button class="msds-capsule-tabs__tab" type="button" role="tab" id="capsule-large-tab" aria-selected="true" aria-controls="capsule-large-panel">大尺寸</button>
+      <button class="msds-capsule-tabs__tab" type="button" role="tab" id="capsule-large-usage-tab" aria-selected="false" aria-controls="capsule-large-usage-panel" tabindex="-1">用途</button>
+    </div>
+    <div id="capsule-large-panel" role="tabpanel" aria-labelledby="capsule-large-tab" tabindex="0">40 px 胶囊页签</div>
+    <div id="capsule-large-usage-panel" role="tabpanel" aria-labelledby="capsule-large-usage-tab" tabindex="0" hidden>在主工具栏切换视图</div>
+  </div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-capsule-tabs"><dl><dt>适用场景</dt><dd>在工具栏或页面顶部切换少量平级视图时。</dd><dt>接入要求</dt><dd>在 .msds-capsule-tabs 上设置 role=tablist，40 px 规格加 .msds-capsule-tabs--large。子按钮使用 .msds-capsule-tabs__tab、role=tab 和 aria-selected。</dd><dt>宿主职责</dt><dd>同步活动页签、面板可见性和键盘焦点。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capsule-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（胶囊页签组件规范，在新标签页打开）" aria-details="contract-capsule-tabs">查看详情</a></div></div></article>
+<article class="catalog-card component" id="underline-tabs" tabindex="0"><header><h4>下划线页签</h4><p>当前页签的文字和圆角下划线均使用品牌色。</p></header><div class="component-stage">
+<div class="example-tab-view example-control-surface">
+  <div class="msds-underline-tabs" data-preview-tabs role="tablist" aria-label="分析视图">
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-overview-tab" aria-selected="true" aria-controls="underline-overview-panel">概览</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-timeline-tab" aria-selected="false" aria-controls="underline-timeline-panel" tabindex="-1">时间线</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-memory-tab" aria-selected="false" aria-controls="underline-memory-panel" tabindex="-1">内存</button>
+    <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-communication-tab" aria-selected="false" aria-controls="underline-communication-panel" tabindex="-1" disabled>通信</button>
+  </div>
+  <div id="underline-overview-panel" role="tabpanel" aria-labelledby="underline-overview-tab" tabindex="0">迭代耗时与设备利用率</div>
+  <div id="underline-timeline-panel" role="tabpanel" aria-labelledby="underline-timeline-tab" tabindex="0" hidden>算子执行与任务下发</div>
+  <div id="underline-memory-panel" role="tabpanel" aria-labelledby="underline-memory-tab" tabindex="0" hidden>设备内存占用与分配</div>
+  <div id="underline-communication-panel" role="tabpanel" aria-labelledby="underline-communication-tab" tabindex="0" hidden>集合通信耗时</div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-underline-tabs"><dl><dt>适用场景</dt><dd>切换平级视图，或标出站点导航中的当前页面时。</dd><dt>接入要求</dt><dd>容器使用 .msds-underline-tabs，按钮或链接使用 .msds-underline-tabs__tab。面板页签用 aria-selected，导航链接用 aria-current。</dd><dt>宿主职责</dt><dd>同步面板显隐与页签焦点，或为导航标记当前页面。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/underline-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（下划线页签组件规范，在新标签页打开）" aria-details="contract-underline-tabs">查看详情</a></div></div></article>
+<article class="catalog-card component" id="switch" tabindex="0"><header><h4>开关</h4><p>在设置中独立开启或关闭一项功能。</p></header><div class="component-stage">
+<div class="example-switches example-control-surface">
+  <div class="example-switch-row">
+    <label for="preview-switch-locate">自动锚定选中的性能文件</label>
+    <button id="preview-switch-locate" class="msds-switch" type="button" role="switch" aria-checked="true" data-preview-switch></button>
+  </div>
+  <div class="example-switch-row">
+    <label for="preview-switch-update">自动检查更新</label>
+    <button id="preview-switch-update" class="msds-switch" type="button" role="switch" aria-checked="false" data-preview-switch></button>
+  </div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-switch"><dl><dt>适用场景</dt><dd>设置项有开启和关闭两种状态，并在切换后立即应用时。</dd><dt>接入要求</dt><dd>使用 button.msds-switch，设置 role=switch、aria-checked 和可访问名称。</dd><dt>宿主职责</dt><dd>处理按钮激活、更新 aria-checked 并保存设置。</dd><dt>支持状态</dt><dd>关闭、开启、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/switch/spec.md" target="_blank" rel="noopener" aria-label="查看详情（开关组件规范，在新标签页打开）" aria-details="contract-switch">查看详情</a></div></div></article>
+<article class="catalog-card component" id="choice-card" tabindex="0"><header><h4>卡片选择</h4><p>左对齐的单选与多选卡片，支持三种内容布局。</p></header><div class="component-stage">
+<div class="example-choice-groups example-control-surface">
+  <fieldset class="example-choice-group">
+    <legend>复杂型标签</legend>
+    <label class="msds-choice-card msds-choice-card--stacked">
+      <input type="radio" name="preview-workload" value="training" aria-labelledby="preview-workload-training" aria-describedby="preview-workload-training-detail" checked>
+      <span class="msds-choice-card__body">
+        <svg class="msds-choice-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h8m5-3 4 3-4 3Z"/></svg>
+        <span>
+          <span class="msds-choice-card__name" id="preview-workload-training">模型训练</span>
+          <span class="msds-choice-card__description" id="preview-workload-training-detail">采集训练迭代</span>
+        </span>
+      </span>
+    </label>
+    <label class="msds-choice-card msds-choice-card--stacked">
+      <input type="radio" name="preview-workload" value="inference" aria-labelledby="preview-workload-inference" aria-describedby="preview-workload-inference-detail">
+      <span class="msds-choice-card__body">
+        <svg class="msds-choice-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 3-9 11h7l-1 7 10-12h-7Z"/></svg>
+        <span>
+          <span class="msds-choice-card__name" id="preview-workload-inference">离线推理</span>
+          <span class="msds-choice-card__description" id="preview-workload-inference-detail">采集批量推理</span>
+        </span>
+      </span>
+    </label>
+  </fieldset>
+  <fieldset class="example-choice-group">
+    <legend>图标＋名称</legend>
+    <label class="msds-choice-card">
+      <input type="radio" name="preview-framework" value="cli" checked>
+      <span class="msds-choice-card__body">
+        <svg class="msds-choice-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m5 0h4"/></svg>
+        <span class="msds-choice-card__name">通用 CLI</span>
+      </span>
+    </label>
+    <label class="msds-choice-card">
+      <input type="radio" name="preview-framework" value="ascendcl">
+      <span class="msds-choice-card__body">
+        <svg class="msds-choice-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4ZM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg>
+        <span class="msds-choice-card__name">AscendCL</span>
+      </span>
+    </label>
+  </fieldset>
+  <fieldset class="example-choice-group">
+    <legend>多选示意</legend>
+    <label class="msds-choice-card">
+      <span class="msds-choice-card__body"><span class="msds-choice-card__name">迭代耗时</span></span>
+      <input type="checkbox" name="preview-goal" value="iteration" checked>
+    </label>
+    <label class="msds-choice-card">
+      <span class="msds-choice-card__body"><span class="msds-choice-card__name">内存占用</span></span>
+      <input type="checkbox" name="preview-goal" value="memory">
+    </label>
+  </fieldset>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-choice-card"><dl><dt>适用场景</dt><dd>直接展示任务场景、框架或采集目标等选项时。</dd><dt>接入要求</dt><dd>使用 label.msds-choice-card 包裹一个原生 radio 或 checkbox。内容使用 .msds-choice-card__name，按需添加图标及描述。</dd><dt>宿主职责</dt><dd>定义卡片网格、表单字段和选中后应用的业务配置。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（卡片选择组件规范，在新标签页打开）" aria-details="contract-choice-card">查看详情</a></div></div></article>
+<article class="catalog-card component" id="mini-tabs" tabindex="0"><header><h4>Mini页签</h4><p>嵌套页签时最次级页签，或当筛选用</p></header><div class="component-stage">
+<div class="example-tab-view example-control-surface">
+  <div class="msds-mini-tabs" data-preview-tabs role="tablist" aria-label="算子类型">
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-all-tab" aria-selected="true" aria-controls="mini-all-panel">全部</button>
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-compute-tab" aria-selected="false" aria-controls="mini-compute-panel" tabindex="-1">计算</button>
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-communication-tab" aria-selected="false" aria-controls="mini-communication-panel" tabindex="-1">通信</button>
+  </div>
+  <div id="mini-all-panel" role="tabpanel" aria-labelledby="mini-all-tab" tabindex="0"><code>MatMul · FlashAttention · AllReduce</code></div>
+  <div id="mini-compute-panel" role="tabpanel" aria-labelledby="mini-compute-tab" tabindex="0" hidden><code>MatMul · FlashAttention</code></div>
+  <div id="mini-communication-panel" role="tabpanel" aria-labelledby="mini-communication-tab" tabindex="0" hidden><code>AllReduce</code></div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-mini-tabs"><dl><dt>适用场景</dt><dd>嵌套页签时最次级页签，或当筛选用</dd><dt>接入要求</dt><dd>在 .msds-mini-tabs 中放置 .msds-mini-tabs__tab 按钮。切换面板时使用 aria-selected，筛选时使用 aria-pressed。</dd><dt>宿主职责</dt><dd>同步选中态，切换面板或更新筛选结果。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/mini-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Mini页签组件规范，在新标签页打开）" aria-details="contract-mini-tabs">查看详情</a></div></div></article>
+</div></section>
+<section class="category" id="category-question-bubble"><h3>智慧组件</h3><div class="component-grid">
+<article class="catalog-card component" id="question-bubble" tabindex="0"><header><h4>问题气泡</h4><p>品牌色与主题表面混合，形成稳定的不透明底色。</p></header><div class="component-stage">
+<div class="msds-question-bubble">对比两次采集的通信耗时，找出耗时增加的阶段。</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-question-bubble"><dl><dt>适用场景</dt><dd>对话或记录详情中展示用户原始问题。</dd><dt>接入要求</dt><dd>用 .msds-question-bubble 包裹文本，继承 data-ms-theme。</dd><dt>宿主职责</dt><dd>消息顺序、文本转义和引用、链接等语义。</dd><dt>支持状态</dt><dd>默认、文本换行</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/question-bubble/spec.md" target="_blank" rel="noopener" aria-label="查看详情（问题气泡组件规范，在新标签页打开）" aria-details="contract-question-bubble">查看详情</a></div></div></article>
+<article class="catalog-card component" id="composer" tabindex="0"><header><h4>智能对话输入框</h4><p>任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。</p></header><div class="component-stage">
+<div class="composer-example">
+  <p class="composer-example__queue" data-preview-composer-queue role="status" hidden></p>
+  <form class="msds-chat-composer" data-preview-composer aria-label="智能对话输入框">
+    <svg class="msds-chat-composer__flow" aria-hidden="true" focusable="false">
+      <rect class="msds-chat-composer__flow-halo" width="100%" height="100%" rx="23.5" pathLength="100"></rect>
+      <rect class="msds-chat-composer__flow-core" width="100%" height="100%" rx="23.5" pathLength="100"></rect>
+    </svg>
+    <div class="msds-chat-composer__context">
+      <div class="msds-chat-composer__context-group">
+        <div class="msds-chat-composer__context-item" data-preview-task title="当前对话已锚定到该任务">
+          <svg class="msds-chat-composer__task-icon" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 4V2.5A1.5 1.5 0 0 1 2.5 1H4l2 2h3.5A1.5 1.5 0 0 1 11 4.5V5H1z"></path><path fill="currentColor" opacity=".65" d="M.5 4h11l-.7 5.7a1.5 1.5 0 0 1-1.5 1.3H2.7a1.5 1.5 0 0 1-1.5-1.3z"></path></svg>
+          <span>openPanGu2.0flash预训练_v1</span>
+          <button class="msds-chat-composer__context-remove" type="button" data-preview-task-remove title="取消锚定" aria-label="取消锚定"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6"></path></svg></button>
+        </div>
+        <div class="msds-chat-composer__context-item">
+          <button class="msds-chat-composer__directory-add" type="button" data-preview-directory-add title="绑定当前工程的项目目录"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5H1v-7h3.5L6 4h5v2M9 7v4M7 9h4"></path></svg>项目目录</button>
+          <div class="msds-chat-composer__directory-chip" data-preview-directory-chip hidden>
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9.5v-7h3.5L6 4h5v5.5z"></path></svg>
+            <button class="msds-chat-composer__directory-name" type="button" data-preview-directory-name aria-expanded="false" aria-controls="preview-composer-directory">openPangu-3.0</button>
+            <button class="msds-chat-composer__context-remove" type="button" data-preview-directory-remove title="移除项目目录" aria-label="移除项目目录"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="msds-chat-composer__directory-popup" id="preview-composer-directory" data-preview-directory-popup hidden>D:\Projects\training\openPangu-3.0</div>
+    </div>
+    <div class="msds-chat-composer__input-wrap">
+      <textarea class="msds-chat-composer__input" data-composer-input rows="2" aria-label="输入消息" placeholder="输入 # 添加上下文，输入 / 使用指令" aria-autocomplete="list" aria-controls="preview-composer-picker" autocomplete="off"></textarea>
+      <div class="msds-chat-composer__highlight" data-preview-composer-highlight aria-hidden="true"></div>
+    </div>
+    <div class="msds-chat-composer__popup msds-chat-composer__picker" data-preview-composer-picker hidden>
+      <div id="preview-composer-picker" role="listbox" aria-label="选择上下文"></div>
+      <div class="msds-chat-composer__picker-empty" data-preview-composer-empty role="status" hidden></div>
+    </div>
+    <div class="msds-chat-composer__toolbar">
+      <div class="msds-chat-composer__settings">
+        <div class="msds-chat-composer__menu" data-composer-menu>
+          <button class="msds-chat-composer__tool" type="button" data-composer-trigger title="切换模式" aria-haspopup="listbox" aria-expanded="false" aria-controls="preview-composer-mode">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9v2.8a2.7 2.7 0 0 1-2.7 2.7h-6a3.3 3.3 0 0 1-3.3-3.3v-5a3.3 3.3 0 0 1 3.3-3.3h3.5M5.5 8v2m3-2v2m3.7-8 1 2.4 2.3 1-2.3 1-1 2.4-1-2.4-2.3-1 2.3-1z"></path></svg><span data-composer-label>Build</span>
+          </button>
+          <div class="msds-chat-composer__popup" data-composer-popup hidden>
+            <p class="msds-chat-composer__popup-title">切换模式</p>
+            <div class="msds-chat-composer__options" id="preview-composer-mode" role="listbox" aria-label="切换模式">
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="mode" value="Build" aria-selected="true"><span>Build</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="mode" value="Plan" aria-selected="false"><span>Plan</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="msds-chat-composer__menu" data-composer-menu>
+          <button class="msds-chat-composer__tool" type="button" data-composer-trigger title="切换模型" aria-haspopup="listbox" aria-expanded="false" aria-controls="preview-composer-model">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="8" rx="8.2" ry="2.8" transform="rotate(45 8 8)"></ellipse><ellipse cx="8" cy="8" rx="8.2" ry="2.8" transform="rotate(-45 8 8)"></ellipse><circle cx="8" cy="8" r=".6" fill="currentColor"></circle></svg><span data-composer-label>MS Insight Native-v4</span>
+          </button>
+          <div class="msds-chat-composer__popup" data-composer-popup hidden>
+            <p class="msds-chat-composer__popup-title">切换模型</p>
+            <div class="msds-chat-composer__options" id="preview-composer-model" role="listbox" aria-label="切换模型">
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="model" value="MS Insight Native-v4" aria-selected="true"><span>MS Insight Native-v4</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="model" value="MS Insight Native-v3.5" aria-selected="false"><span>MS Insight Native-v3.5</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="model" value="MS Insight Native-v3" aria-selected="false"><span>MS Insight Native-v3</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+              <button class="msds-chat-composer__option" type="button" role="option" tabindex="-1" data-composer-choice="model" value="MS Insight Native-v2-lite" aria-selected="false"><span>MS Insight Native-v2-lite</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke-width="1.5"></path></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="msds-chat-composer__actions">
+        <button class="msds-chat-composer__tool msds-chat-composer__icon-button msds-chat-composer__clear" type="button" data-composer-clear title="清空输入" aria-label="清空输入" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 6.1-7.6 2.9 2.4-5.1 6.3m-3.9-1.1 3.9 1.1-.4 1.9H2.5l1.5-3zM9.5 13.5H14"></path></svg>
+        </button>
+        <span class="msds-chat-composer__divider" data-composer-divider aria-hidden="true" hidden></span>
+        <button class="msds-chat-composer__tool msds-chat-composer__icon-button" type="button" data-composer-voice title="语音输入" aria-label="语音输入" disabled>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><rect x="5.7" y="1.6" width="4.6" height="8.2" rx="2.3"></rect><path d="M4 7.5v.6a4 4 0 0 0 8 0v-.6M8 12.1v2.3m-1.8 0h3.6"></path></svg>
+        </button>
+        <button class="msds-chat-composer__tool msds-chat-composer__icon-button msds-chat-composer__submit" type="submit" data-composer-submit data-action="send" title="发送" aria-label="发送" disabled>
+          <svg data-icon="send" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"></path></svg>
+          <svg data-icon="stop" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.2"></circle><rect x="5.2" y="5.2" width="5.6" height="5.6" rx="1" fill="currentColor"></rect></svg>
+          <svg data-icon="resume" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 2.75a.75.75 0 0 1 1.12-.65l7.25 4.5a1.65 1.65 0 0 1 0 2.8l-7.25 4.5a.75.75 0 0 1-1.12-.65z" fill="currentColor"></path></svg>
+        </button>
+      </div>
+    </div>
+    <span class="msds-chat-composer__status" role="status" data-composer-status></span>
+  </form>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-composer"><dl><dt>适用场景</dt><dd>助手需要多行输入、模式或模型选择，以及发送、停止和继续回答时。</dd><dt>接入要求</dt><dd>复用 .msds-chat-composer 表单和数据槽位，调用 mountChatComposer 挂载。</dd><dt>宿主职责</dt><dd>模型、指令与上下文、语音输入、消息队列、回答生命周期和错误反馈。</dd><dt>支持状态</dt><dd>空输入与禁用发送、聚焦淡影、六行封顶、模式与模型下拉、上下文锚点与引用浮窗、回答流光、排队发送、停止与继续</dd><dt>公开 API</dt><dd>mountChatComposer(form, options) → { setState, setValue, destroy }</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/composer/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智能对话输入框组件规范，在新标签页打开）" aria-details="contract-composer">查看详情</a></div></div></article>
+<article class="catalog-card component" id="guide-card" tabindex="0"><header><h4>欢迎引导卡片</h4><p>中性默认态与品牌渐变悬浮态。</p></header><div class="component-stage">
+<button type="button" class="msds-guide-card">
+  <strong>分析性能瓶颈</strong>
+  <span class="msds-guide-card__description">对比计算、通信及调度阶段的耗时。</span>
+  <span class="msds-tag msds-tag--outline">性能调优</span>
+</button>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-guide-card"><dl><dt>适用场景</dt><dd>为新会话或空工作区提供可执行的下一步。</dd><dt>接入要求</dt><dd>用原生 button 和 .msds-guide-card，描述使用 .msds-guide-card__description。</dd><dt>宿主职责</dt><dd>建议内容及点击后的动作。</dd><dt>支持状态</dt><dd>默认、悬浮、按下、键盘焦点</dd><dt>组件依赖</dt><dd>tags</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/guide-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（欢迎引导卡片组件规范，在新标签页打开）" aria-details="contract-guide-card">查看详情</a></div></div></article>
+<article class="catalog-card component" id="capability-card" tabindex="0"><header><h4>智慧能力修饰卡片</h4><p>以五色渐变勾勒边缘，表面使用主题色。</p></header><div class="component-stage">
+<article class="msds-capability-card example-stack">
+  <strong>性能分析助手</strong>
+  <span>从采集记录识别耗时热点。</span>
+</article>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-capability-card"><dl><dt>适用场景</dt><dd>需要用统一的五色描边突出智能能力时。</dd><dt>接入要求</dt><dd>把 .msds-capability-card 用在独立容器上，由伪元素绘制边缘。</dd><dt>宿主职责</dt><dd>标题、描述、链接以及是否可交互。</dd><dt>支持状态</dt><dd>默认、强制色边框</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capability-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智慧能力修饰卡片组件规范，在新标签页打开）" aria-details="contract-capability-card">查看详情</a></div></div></article>
+</div></section>
+<section class="category" id="category-shell"><h3>容器与数据展示</h3><div class="component-grid">
+<article class="catalog-card component" id="shell" tabindex="0"><header><h4>窗口与设置背板</h4><p>主窗口和弹窗共用渐变与模糊半径。</p></header><div class="component-stage">
+<section class="msds-shell shell-example" aria-label="工具设置">
+  <strong>工作台设置</strong>
+  <span>通用</span><span class="msds-shell__panel">显示与外观</span>
+</section>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-shell"><dl><dt>适用场景</dt><dd>工作台窗口和设置区需要共享主题渐变背板时。</dd><dt>接入要求</dt><dd>用 .msds-shell 作为外层，内层需要独立表面时加 .msds-shell__panel。</dd><dt>宿主职责</dt><dd>分区布局、弹窗开闭、焦点捕获和返回。</dd><dt>支持状态</dt><dd>浅色背板、深色背板</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/shell/spec.md" target="_blank" rel="noopener" aria-label="查看详情（窗口与设置背板组件规范，在新标签页打开）" aria-details="contract-shell">查看详情</a></div></div></article>
+<article class="catalog-card component" id="document-card" tabindex="0"><header><h4>文档卡片</h4><p>可读的文件信息与右下角错位纸面。</p></header><div class="component-stage">
+<div class="example-stack" data-preview-document>
+<article class="msds-document-card">
+  <header class="msds-document-card__header">
+    <strong>训练任务配置</strong>
+    <button type="button" class="msds-document-card__action" data-preview-remove>移除</button>
+  </header>
+  <dl class="msds-document-card__details">
+    <dt>文件</dt><dd>train.py</dd>
+    <dt>用途</dt><dd>性能采集</dd>
+  </dl>
+  <div class="msds-document-card__papers" aria-hidden="true">
+    <div class="msds-document-card__sheet"><pre>sh
+01  python train.py
+02  --profile</pre></div>
+    <div class="msds-document-card__sheet"><pre>python
+01  import torch
+02  def train():
+03      profile()</pre></div>
+  </div>
+</article>
+<div data-preview-removed hidden>
+  <span>已移除训练任务配置。</span>
+  <button type="button" class="msds-button msds-button--compact" data-preview-restore>恢复</button>
+</div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-document-card"><dl><dt>适用场景</dt><dd>展示导入文件或配置，并提供标题、元数据与单独操作位。</dd><dt>接入要求</dt><dd>把元数据放进 .msds-document-card__details。缩略纸面添加 aria-hidden，标题右侧的移除使用 .msds-document-card__action。</dd><dt>宿主职责</dt><dd>文件数据、预览内容、移除动作与焦点回退。</dd><dt>支持状态</dt><dd>默认、悬浮展开、减少动态效果、移除与恢复、窄屏</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/document-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（文档卡片组件规范，在新标签页打开）" aria-details="contract-document-card">查看详情</a></div></div></article>
+<article class="catalog-card component" id="scrollbars" tabindex="0"><header><h4>滚动条</h4><p>原生滚动条与悬浮提示共用圆角滑块。</p></header><div class="component-stage">
+<div class="scroll-examples">
+  <div class="msds-scrollbar scroll-example" tabindex="0" role="region" aria-label="原生滚动条">
+    <strong>原生滚动条</strong><p>采集记录</p><p>算子统计</p><p>通信事件</p><p>内存分析</p>
+  </div>
+  <div class="msds-overlay-scrollbar">
+    <div class="msds-overlay-scrollbar__viewport msds-scrollbar scroll-example" tabindex="0" role="region" aria-label="悬浮滚动条" data-preview-overlay>
+      <div><strong>悬浮滚动条</strong><p>采集记录</p><p>算子统计</p><p>通信事件</p><p>内存分析</p></div>
+    </div>
+  </div>
+</div>
+<div class="button-examples scroll-controls">
+  <button type="button" class="msds-button msds-button--compact" aria-pressed="false" data-preview-scroll-content>缩短内容</button>
+  <button type="button" class="msds-button msds-button--compact" aria-pressed="true" data-preview-scroll-mode>启用悬浮提示</button>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-scrollbars"><dl><dt>适用场景</dt><dd>指定区域需要可见原生轨道，或需要不占内容宽度的纵向悬浮提示。</dd><dt>接入要求</dt><dd>原生模式使用 .msds-scrollbar。悬浮模式在 .msds-overlay-scrollbar 里放直接子级 .msds-overlay-scrollbar__viewport，并给视口设置高度、键盘焦点和一个内容包裹层。</dd><dt>宿主职责</dt><dd>尺寸、可访问名称和视口生命周期。视口元素被替换或卸载时调用清理函数。</dd><dt>支持状态</dt><dd>无溢出、键盘滚动、悬浮提示、内容替换、卸载与恢复</dd><dt>公开 API</dt><dd>attachOverlayScrollbar(viewport) → cleanup()</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/scrollbars/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滚动条组件规范，在新标签页打开）" aria-details="contract-scrollbars">查看详情</a></div></div></article>
+<article class="catalog-card component" id="palettes" tabindex="0"><header><h4>时间线与内存图色板</h4><p>18 个时间线色槽与 18 个内存色槽。</p></header><div class="component-stage">
+<div class="example-stack" data-preview-palettes>
+  <b>时间线任务条</b><div class="palette-grid" data-palette="trace"></div>
+  <div class="button-examples" data-preview-trace></div>
+  <b>内存图</b><div class="palette-grid" data-palette="memory"></div>
+</div>
+</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-palettes"><dl><dt>适用场景</dt><dd>时间线任务条或内存图需要固定类别色板。</dd><dt>接入要求</dt><dd>时间线给 .msds-trace-task 设置 --msds-trace-bg。内存色从主题 token 读取，填充透明度应用到 .msds-memory-block。</dd><dt>宿主职责</dt><dd>内存地址与版本的稳定映射、图表图例及数据。</dd><dt>支持状态</dt><dd>三套主题、同名算子稳定入槽</dd><dt>公开 API</dt><dd>traceColorForName(name) → { bg, fg }</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/palettes/spec.md" target="_blank" rel="noopener" aria-label="查看详情（时间线与内存图色板组件规范，在新标签页打开）" aria-details="contract-palettes">查看详情</a></div></div></article>
+</div></section>
       </section>
-      <footer><a href="{{repository}}">GitHub 仓库</a><a href="{{repository}}/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>
+      <footer><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem">GitHub 仓库</a><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>
     </main>
   </div>
 </body>

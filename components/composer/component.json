@@ -1,6 +1,29 @@
 {
-  "order": 20,
-  "category": "操作与输入",
-  "name": "渐变输入框",
-  "summary": "柔和的双色描边，聚焦时显示品牌淡影。"
+  "order": 55,
+  "category": "智慧组件",
+  "name": "智能对话输入框",
+  "summary": "任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。",
+  "contract": {
+    "useWhen": "助手需要多行输入、模式或模型选择，以及发送、停止和继续回答时。",
+    "requires": "复用 .msds-chat-composer 表单和数据槽位，调用 mountChatComposer 挂载。",
+    "hostOwns": "模型、指令与上下文、语音输入、消息队列、回答生命周期和错误反馈。",
+    "states": [
+      "空输入与禁用发送",
+      "聚焦淡影",
+      "六行封顶",
+      "模式与模型下拉",
+      "上下文锚点与引用浮窗",
+      "回答流光",
+      "排队发送",
+      "停止与继续"
+    ],
+    "dependencies": [],
+    "api": [
+      {
+        "entry": "./composer",
+        "name": "mountChatComposer",
+        "signature": "mountChatComposer(form, options) → { setState, setValue, destroy }"
+      }
+    ]
+  }
 }

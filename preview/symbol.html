@@ -1,0 +1,158 @@
+<!-- 由 scripts/build.mjs 从 scripts/symbol.template.html 生成。 -->
+<!doctype html>
+<html lang="zh-CN" class="catalog" data-ms-theme="calc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>symbol · MS Tools Design System</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./site-header.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
+  <script defer src="./site-theme.js"></script>
+  <style>
+    .symbol-page {
+      max-inline-size: 1200px;
+      margin-inline: auto;
+      padding: 48px 32px;
+    }
+
+    .symbol-title {
+      margin-block-end: 28px;
+      font-size: 32px;
+      line-height: 1.25;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 16px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 5 / 4;
+      border-radius: 12px;
+      background-color: color-mix(in srgb, var(--brand-blue) 4%, var(--surface-2));
+    }
+
+    .art img {
+      display: block;
+      inline-size: 92%;
+      max-inline-size: 220px;
+      max-block-size: 100%;
+      block-size: auto;
+      position: absolute;
+    }
+
+    .caption { padding: 12px 4px 0; }
+
+    .name { display: block; font-size: 16px; font-weight: 700; }
+    .keywords { display: block; color: var(--foreground-secondary); font-size: 13px; }
+
+    .controls {
+      margin-block-start: 36px;
+      color: var(--foreground-secondary);
+      font-size: 13px;
+    }
+
+    .controls code { font-family: var(--font-mono); color: var(--foreground); }
+
+    @media (max-width: 840px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .symbol-page { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="cann-topbar">
+    <div class="cann-primary">
+      <div class="cann-brand">
+        <strong class="cann-name">AI 开发工具链</strong>
+      </div>
+      <nav class="msds-underline-tabs" aria-label="站点导航">
+        <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/catalog.html">业务案例</a>
+        <a class="msds-underline-tabs__tab" href="./index.html" data-preview-theme-link>设计系统</a>
+        <a class="msds-underline-tabs__tab" href="#main" aria-current="page" data-preview-theme-link>symbol</a>
+      </nav>
+      <div class="cann-actions">
+        <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="symbol-page">
+    <h1 class="symbol-title">symbol</h1>
+    <ul class="gallery" aria-label="业务图腾素材">
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/training.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">训练</span>
+          <span class="keywords">数据迭代 · 反馈收敛</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/inference.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">推理</span>
+          <span class="keywords">请求输入 · 逐步输出</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/performance.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">性能</span>
+          <span class="keywords">时间轴 · 峰值与瓶颈</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/collection.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">采集</span>
+          <span class="keywords">多源采样 · 记录汇聚</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/optimization.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">寻优</span>
+          <span class="keywords">参数空间 · 目标搜索</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/operator.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">算子</span>
+          <span class="keywords">张量分块 · 局部计算</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/large-model.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">大模型</span>
+          <span class="keywords">多层表示 · 高维关联</span>
+        </div>
+      </li>
+      <li>
+        <span class="art"><img src="../Symbol/business-totems/simulation.svg" alt="" width="192" height="192"></span>
+        <div class="caption">
+          <span class="name">仿真</span>
+          <span class="keywords">虚拟工况 · 响应曲面</span>
+        </div>
+      </li>
+    </ul>
+    <p class="controls">
+      统一画布 <code>192 × 192</code>。内联 SVG 时，可用 <code>--totem-ink</code> 调主线颜色，
+      <code>--totem-accent</code> 调强调色，<code>--totem-width</code> 调线宽。
+    </p>
+  </main>
+</body>
+</html>

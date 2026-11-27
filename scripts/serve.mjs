@@ -4,7 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
-const mime = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+const mime = {
+  '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.ttf': 'font/ttf'
+};
 const port = Number(process.env.MSDS_PREVIEW_PORT || 4173);
 const base = '/MS-Tools-DesignSystem/';
 http.createServer((request, response) => {

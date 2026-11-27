@@ -1,0 +1,14 @@
+{
+  "order": 45,
+  "category": "操作与输入",
+  "name": "Mini页签",
+  "summary": "嵌套页签时最次级页签，或当筛选用",
+  "contract": {
+    "useWhen": "嵌套页签时最次级页签，或当筛选用",
+    "requires": "在 .msds-mini-tabs 中放置 .msds-mini-tabs__tab 按钮。切换面板时使用 aria-selected，筛选时使用 aria-pressed。",
+    "hostOwns": "同步选中态，切换面板或更新筛选结果。",
+    "states": ["默认", "悬浮", "选中", "键盘聚焦", "禁用"],
+    "dependencies": [],
+    "api": []
+  }
+}

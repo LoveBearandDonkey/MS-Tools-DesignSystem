@@ -1,6 +1,19 @@
 {
   "order": 40,
   "category": "操作与输入",
-  "name": "目录与泳道选中态",
-  "summary": "共享底色规则，宿主决定选择语义。"
+  "name": "Radio 单选框",
+  "summary": "原生单选框通过圆点显示选中状态，标签区域保持透明。",
+  "contract": {
+    "useWhen": "需要从一组选项中选择一项时。",
+    "requires": "使用 label.msds-radio 包裹原生 radio。同组使用相同 name，并为单选组提供可访问名称。",
+    "hostOwns": "选项、初始值、禁用规则和选中后的业务动作。键盘操作沿用原生单选框。",
+    "states": [
+      "默认",
+      "选中",
+      "键盘聚焦",
+      "禁用"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

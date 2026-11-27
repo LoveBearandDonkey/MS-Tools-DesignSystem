@@ -1,7 +1,6 @@
 :where([data-ms-theme="chase"]) {
   color-scheme: dark;
   --brand-blue: #317af7;
-  --brand-blue-disabled: #264dab;
   --brand-green: #5ba854;
   --brand-purple: #6a29ab;
   --brand-tint: 20%;
@@ -35,6 +34,6 @@
   --document-code-ink: #c1cee5;
   --document-line-number: #8892a8;
   --msds-ink-secondary: var(--foreground-secondary);
-  --msds-accent-ink: #92baff;
+  --msds-ink-tertiary: #969696;
   --msds-danger-ink: var(--danger);
 }

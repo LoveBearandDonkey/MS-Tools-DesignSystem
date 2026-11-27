@@ -1,6 +1,17 @@
 {
   "order": 80,
-  "category": "卡片与消息",
-  "name": "智能能力卡片",
-  "summary": "以五色渐变勾勒边缘，表面使用主题色。"
+  "category": "智慧组件",
+  "name": "智慧能力修饰卡片",
+  "summary": "以五色渐变勾勒边缘，表面使用主题色。",
+  "contract": {
+    "useWhen": "需要用统一的五色描边突出智能能力时。",
+    "requires": "把 .msds-capability-card 用在独立容器上，由伪元素绘制边缘。",
+    "hostOwns": "标题、描述、链接以及是否可交互。",
+    "states": [
+      "默认",
+      "强制色边框"
+    ],
+    "dependencies": [],
+    "api": []
+  }
 }

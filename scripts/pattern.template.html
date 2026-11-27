@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-ms-theme="{{defaultTheme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} · MS Tools Design System</title>
+  <link rel="stylesheet" href="{{rootPath}}styles.css">
+  <link rel="stylesheet" href="{{previewPath}}site-header.css">
+  <link rel="stylesheet" href="{{previewPath}}preview.css">
+  <link rel="stylesheet" href="{{patternPath}}styles.css">
+  <script type="application/json" id="theme-aliases">{{aliases}}</script>
+  <script defer src="{{previewPath}}site-theme.js"></script>
+  <script type="module" src="{{previewPath}}preview.js"></script>
+  <script type="module" src="{{patternPath}}demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+{{header}}
+  <main id="main" class="pattern-page">
+    <header class="pattern-header">
+      <h1>{{name}}</h1>
+      <p>{{summary}}</p>
+    </header>
+    {{example}}
+    <p><a href="{{repository}}/blob/HEAD/patterns/{{id}}/spec.md">查看接入规范</a></p>
+  </main>
+</body>
+</html>

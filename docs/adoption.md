@@ -4,9 +4,13 @@
 
 ## 获取固定版本
 
-有打包工具的项目可在设计系统仓库执行 `npm run build` 和 `npm pack`，将生成的 `ms-tools-design-system-<version>.tgz` 作为固定依赖安装。包导出 `ms-tools-design-system/styles.css`、`ms-tools-design-system/themes.css`、`ms-tools-design-system/components.css`、`ms-tools-design-system/scrollbars` 和 `ms-tools-design-system/palettes`。
+有打包工具的项目可在设计系统仓库执行 `npm run build` 和 `npm pack`，将生成的 `ms-tools-design-system-<version>.tgz` 作为固定依赖安装。如需工作台模式，按其规范按需加载模式 CSS 和模块。包导出 `ms-tools-design-system/styles.css`、`ms-tools-design-system/themes.css`、`ms-tools-design-system/components.css`、`ms-tools-design-system/scrollbars` 和 `ms-tools-design-system/palettes`。
 
-静态项目可从同一个 Git 提交取 `styles.css`、`themes/` 和 `components/`，保持相对目录结构。运行时只需发布入口引用的 CSS 和实际使用的 JS。
+静态项目可从同一个 Git 提交取 `styles.css`、`themes/` 和 `components/`，保持相对目录结构。发布时带上入口引用的 CSS、字体和实际使用的 JS。
+
+## 选择模式还是组件
+
+需要目录、运行记录和详情联动时，先看 [调优工作台](../patterns/tuning-workbench/spec.md)。其 `pattern.json` 描述组件依赖、状态和公开 API。单个控件或卡片可直接查对应的 `component.json`，核对结构要求、宿主职责和状态，再看示例。
 
 ## 新项目
 
@@ -24,6 +28,6 @@
 
 ## 可选的浏览器模块
 
-`attachOverlayScrollbar(viewport)` 接收 `.msds-overlay-scrollbar` 下的直接子元素 `.msds-overlay-scrollbar__viewport`。给视口设定高度，使用单一内容包裹层，传入可键盘聚焦的节点。函数返回清理函数，组件卸载时调用。
+`attachOverlayScrollbar(viewport)` 接收 `.msds-overlay-scrollbar` 下的直接子元素 `.msds-overlay-scrollbar__viewport`。给视口设定高度，使用单一内容包裹层，传入可键盘聚焦的节点。替换内容包裹层时会重新测量，替换视口或卸载时调用返回的清理函数。
 
 `traceColorForName(operatorName)` 返回 `{ bg, fg }`，用于时间线、任务链和详情。将 `bg` 赋予任务条的 `--msds-trace-bg`。内存图由宿主为地址及版本选择稳定的色槽；`.msds-memory-block` 用在 SVG 填充元素。

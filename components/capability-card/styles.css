@@ -6,6 +6,7 @@
   background: var(--surface-1);
   color: var(--foreground);
 }
+.msds-capability-card > strong { font-weight: var(--font-weight-medium); }
 .msds-capability-card::before {
   position: absolute;
   inset: -1px;

@@ -1,0 +1,10 @@
+<div class="example-tab-view example-control-surface">
+  <div class="msds-mini-tabs" data-preview-tabs role="tablist" aria-label="算子类型">
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-all-tab" aria-selected="true" aria-controls="mini-all-panel">全部</button>
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-compute-tab" aria-selected="false" aria-controls="mini-compute-panel" tabindex="-1">计算</button>
+    <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-communication-tab" aria-selected="false" aria-controls="mini-communication-panel" tabindex="-1">通信</button>
+  </div>
+  <div id="mini-all-panel" role="tabpanel" aria-labelledby="mini-all-tab" tabindex="0"><code>MatMul · FlashAttention · AllReduce</code></div>
+  <div id="mini-compute-panel" role="tabpanel" aria-labelledby="mini-compute-tab" tabindex="0" hidden><code>MatMul · FlashAttention</code></div>
+  <div id="mini-communication-panel" role="tabpanel" aria-labelledby="mini-communication-tab" tabindex="0" hidden><code>AllReduce</code></div>
+</div>

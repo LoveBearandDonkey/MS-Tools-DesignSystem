@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"
+     data-ms-totem="operator"
+     role="img" aria-labelledby="operator-title operator-desc">
+  <title id="operator-title">算子</title>
+  <desc id="operator-desc">层叠矩阵把张量拆成规则单元，交叉行列突出一次局部计算。</desc>
+  <style>
+    [data-ms-totem="operator"] {
+      --ms-totem-default-ink: #232638;
+      --ms-totem-default-accent: #0077ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-ms-totem="operator"] {
+        --ms-totem-default-ink: #e6e6e6;
+        --ms-totem-default-accent: #87b6ff;
+      }
+    }
+  </style>
+  <g id="operator-lines" fill="none" stroke="#232638" stroke-width="1.25"
+     stroke-linecap="round" stroke-linejoin="round"
+     style="stroke: var(--totem-ink, var(--ide-frame-icon-stroke, var(--ms-totem-default-ink, #232638))); stroke-width: var(--totem-width, 1.25);">
+    <g id="operator-stack">
+      <path d="M 28 90 V 114 L 96 154 L 164 114 V 90 M 96 130 V 154"/>
+      <path d="M 28 98 L 96 138 L 164 98 M 28 106 L 96 146 L 164 106" stroke-opacity=".53"/>
+    </g>
+    <g id="operator-matrix">
+      <path d="M 96 50 L 164 90 L 96 130 L 28 90 Z"/>
+      <path d="M 109.6 58 L 41.6 98"/>
+      <path d="M 82.4 58 L 150.4 98"/>
+      <path d="M 68.8 66 L 136.8 106"/>
+      <path d="M 136.8 74 L 68.8 114"/>
+      <path d="M 150.4 82 L 82.4 122"/>
+      <path d="M 41.6 82 L 109.6 122"/>
+    </g>
+    <g id="operator-highlights" stroke="#0077ff"
+       style="stroke: var(--totem-accent, var(--brand-blue, var(--ms-totem-default-accent, #0077ff)));">
+      <path d="M 123.2 66 L 55.2 106"/>
+      <path d="M 55.2 74 L 123.2 114"/>
+    </g>
+  </g>
+  <g id="operator-nodes" fill="#0077ff"
+     style="fill: var(--totem-accent, var(--brand-blue, var(--ms-totem-default-accent, #0077ff)));">
+    <circle cx="82.4" cy="90" r="2.5"/>
+  </g>
+</svg>

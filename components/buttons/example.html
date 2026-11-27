@@ -1,6 +1,23 @@
-<div class="button-examples">
-  <button class="msds-button">导出记录</button>
-  <button class="msds-button msds-button--compact">打开目录</button>
-  <button class="msds-button msds-button--compact msds-button--danger">更改目录</button>
-  <button class="msds-button" disabled>导出记录</button>
+<div class="example-stack">
+  <div class="example-stack" role="group" aria-labelledby="preview-primary-button-label">
+    <span id="preview-primary-button-label">主按钮</span>
+    <div class="button-examples">
+      <button type="button" class="msds-button msds-button--primary msds-button--large">大尺寸 40</button>
+      <button type="button" class="msds-button msds-button--primary">常规 32</button>
+      <button type="button" class="msds-button msds-button--primary msds-button--compact">小尺寸 28</button>
+    </div>
+  </div>
+  <div class="example-stack" role="group" aria-labelledby="preview-secondary-button-label">
+    <span id="preview-secondary-button-label">次要按钮</span>
+    <div class="button-examples">
+      <button type="button" class="msds-button msds-button--large" aria-pressed="false" data-preview-toggle>大尺寸 40</button>
+      <button type="button" class="msds-button">常规 32</button>
+      <button type="button" class="msds-button msds-button--compact">小尺寸 28</button>
+    </div>
+  </div>
+  <div class="button-examples">
+    <button type="button" class="msds-button msds-button--compact msds-button--danger">危险按钮</button>
+    <button type="button" class="msds-button" disabled>禁用次要按钮</button>
+  </div>
+  <p data-preview-toggle-content hidden>大尺寸次要按钮已选中。</p>
 </div>

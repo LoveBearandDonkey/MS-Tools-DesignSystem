@@ -1,0 +1,38 @@
+.msds-workbench {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  padding: .75rem;
+}
+.msds-workbench__panel {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .75rem;
+  border: 1px solid var(--divider-strong);
+}
+.msds-workbench__panel :is(h2, h3) { font-weight: var(--font-weight-medium); }
+.msds-workbench__panel h2 { margin: 0 0 .8rem; font-size: 1rem; }
+.msds-workbench__panel h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.msds-workbench__muted { color: var(--msds-ink-secondary); }
+.msds-workbench__choices { display: grid; max-block-size: 17rem; gap: .25rem; overflow-wrap: anywhere; }
+.msds-workbench__choices label { cursor: pointer; }
+.msds-workbench__choices input { flex: none; }
+.msds-workbench__metrics { margin-block-end: 0; }
+.msds-workbench__metrics div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: .75rem;
+  padding: .45rem 0;
+  border-block-start: 1px solid var(--divider-weak);
+  overflow-wrap: anywhere;
+}
+.msds-workbench__metrics dt { color: var(--msds-ink-secondary); }
+.msds-workbench__metrics dd { margin: 0; font-family: var(--font-mono); }
+.msds-workbench__announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}

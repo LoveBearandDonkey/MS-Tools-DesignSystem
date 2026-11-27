@@ -1,0 +1,30 @@
+{
+  "order": 10,
+  "name": "调优工作台",
+  "summary": "选择采集目录和运行记录，在同一视图查看结果与指标。",
+  "contract": {
+    "useWhen": "工具需要在目录、运行记录和选中详情之间反复切换时。",
+    "requires": "加载共享样式和模式样式，在 data-msds-workbench 内提供目录、记录和详情槽位。每个目录 ID 必须唯一，运行 ID 在目录内唯一。",
+    "hostOwns": "目录与运行数据、加载和鉴权、主题、指标语义及选择事件后的业务动作。",
+    "states": [
+      "目录切换",
+      "键盘选择记录",
+      "详情联动",
+      "空目录",
+      "窄屏堆叠"
+    ],
+    "dependencies": [
+      "shell",
+      "selection",
+      "tags",
+      "scrollbars"
+    ],
+    "api": [
+      {
+        "entry": "./patterns/tuning-workbench",
+        "name": "mountTuningWorkbench",
+        "signature": "mountTuningWorkbench(root, directories, { onSelect }?) → cleanup()"
+      }
+    ]
+  }
+}
