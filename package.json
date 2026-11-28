@@ -21,6 +21,8 @@
     "./scrollbars": "./components/scrollbars/overlay.js",
     "./palettes": "./components/palettes/trace.js",
     "./composer": "./components/composer/composer.js",
+    "./slider-input": "./components/slider-input/slider-input.js",
+    "./number-input": "./components/number-input/number-input.js",
     "./components/*": "./components/*",
     "./patterns/tuning-workbench": "./patterns/tuning-workbench/workbench.js",
     "./patterns/tuning-workbench.css": "./patterns/tuning-workbench/styles.css"

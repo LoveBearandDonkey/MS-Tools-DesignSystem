@@ -1,43 +1,74 @@
 import { attachOverlayScrollbar } from '../components/scrollbars/overlay.js';
 import { traceColorForName } from '../components/palettes/trace.js';
 import { mountChatComposer } from '../components/composer/composer.js';
+import { mountSliderInput } from '../components/slider-input/slider-input.js';
+import { mountNumberInput } from '../components/number-input/number-input.js';
+
+for (const element of document.querySelectorAll('[data-preview-number-input]')) {
+  mountNumberInput(element);
+}
+
+for (const element of document.querySelectorAll('[data-preview-slider-input]')) {
+  const stepSegments = JSON.parse(element.dataset.previewSliderInput || 'null');
+  const unit = element.dataset.previewSliderUnit;
+  mountSliderInput(element, {
+    stepSegments,
+    formatValue: unit ? value => value + unit : undefined
+  });
+
+  if (element.hasAttribute('data-preview-slider-warning')) {
+    const number = element.querySelector('.msds-slider-input__number');
+    const message = element.querySelector('.msds-slider-input__message');
+    const warningThreshold = Number(element.dataset.previewSliderWarning);
+    const warningText = message.textContent;
+    function syncWarning() {
+      if (!number.validity.valid || !Number.isFinite(number.valueAsNumber)) return;
+      const warning = number.valueAsNumber > warningThreshold;
+      if (warning) element.dataset.state = 'warning';
+      else element.removeAttribute('data-state');
+      const text = warning ? warningText : '';
+      if (message.textContent !== text) message.textContent = text;
+    }
+    number.addEventListener('input', syncWarning);
+    number.addEventListener('change', syncWarning);
+  }
+}
 
 const root = document.documentElement;
 const fontFamilies = document.querySelectorAll('[data-font-family]');
+const sidebarSections = [...document.querySelectorAll('.sidebar nav a[href^="#"]')]
+  .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+  .filter(({ section }) => section);
 
-const catalogCards = document.querySelectorAll('.catalog-card');
-for (const card of catalogCards) {
-  card.addEventListener('pointerenter', () => card.removeAttribute('data-card-dismissed'));
-  card.addEventListener('focusin', event => {
-    if (!card.contains(event.relatedTarget)) card.removeAttribute('data-card-dismissed');
-    if (event.target.matches(':focus-visible')) card.setAttribute('data-card-keyboard-open', '');
-  });
-  card.addEventListener('focusout', event => {
-    if (!card.contains(event.relatedTarget)) card.removeAttribute('data-card-keyboard-open');
-  });
-}
-if (catalogCards.length) {
-  let touchCard;
-  document.addEventListener('pointerup', event => {
-    if (event.pointerType !== 'touch') return;
-    const card = event.target.closest('.catalog-card');
-    if (touchCard !== card) touchCard?.removeAttribute('data-card-touch-open');
-    touchCard = card;
-    if (touchCard && !event.target.closest('a, button, input, textarea, select, label')) {
-      touchCard.removeAttribute('data-card-dismissed');
-      touchCard.setAttribute('data-card-touch-open', '');
-    }
-  });
-  document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.key !== 'Escape') return;
-    for (const card of catalogCards) {
-      if (!card.matches(':hover, :focus-visible, [data-card-keyboard-open], [data-card-touch-open]')) continue;
-      if (card.querySelector('.catalog-card-panel').contains(document.activeElement)) card.focus({ preventScroll: true });
-      card.removeAttribute('data-card-touch-open');
-      card.removeAttribute('data-card-keyboard-open');
-      card.setAttribute('data-card-dismissed', '');
-    }
-  });
+if (sidebarSections.length) {
+  let activeLink;
+  let pendingFrame;
+
+  function updateSidebarSection() {
+    pendingFrame = undefined;
+    const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    const readingLine = scrollPadding + 2;
+    const atBottom = window.scrollY + root.clientHeight >= root.scrollHeight - 1;
+    const active = atBottom ? sidebarSections.at(-1) : sidebarSections.findLast(({ section }) =>
+      section.getBoundingClientRect().top <= readingLine
+    ) ?? sidebarSections[0];
+
+    if (active.link === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    activeLink = active.link;
+    activeLink.setAttribute('aria-current', 'location');
+  }
+
+  function scheduleSidebarUpdate() {
+    pendingFrame ??= window.requestAnimationFrame(updateSidebarSection);
+  }
+
+  window.addEventListener('scroll', scheduleSidebarUpdate, { passive: true });
+  window.addEventListener('resize', scheduleSidebarUpdate);
+  window.addEventListener('hashchange', scheduleSidebarUpdate);
+  window.addEventListener('pageshow', scheduleSidebarUpdate);
+  document.fonts.ready.then(scheduleSidebarUpdate);
+  scheduleSidebarUpdate();
 }
 
 function syncFontFamilies() {
@@ -54,6 +85,47 @@ function syncFontFamilies() {
 }
 syncFontFamilies();
 document.addEventListener('msds-preview-theme-change', syncFontFamilies);
+
+function readSwatchColor(color) {
+  const rgb = /^rgba?\(([^)]+)\)$/.exec(color);
+  const srgb = /^color\(srgb ([^)]+)\)$/.exec(color);
+  if (!rgb && !srgb) return null;
+
+  const [red, green, blue, alpha = 1] = (rgb ?? srgb)[1].split(/[,\s/]+/).map(Number);
+  const scale = srgb ? 1 : 255;
+  return { channels: [red / scale, green / scale, blue / scale], alpha };
+}
+
+function swatchTextColor(channels, alpha, surface) {
+  const [red, green, blue] = channels.map((channel, index) => {
+    const composited = channel * alpha + surface[index] * (1 - alpha);
+    return composited <= 0.04045 ? composited / 12.92 : ((composited + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  const blackContrast = (luminance + 0.05) / 0.05;
+  const whiteContrast = 1.05 / (luminance + 0.05);
+  return blackContrast >= whiteContrast ? '#000' : '#fff';
+}
+
+for (const swatch of document.querySelectorAll('.theme-palette__swatch')) {
+  const background = getComputedStyle(swatch).backgroundColor;
+  const hexLabel = swatch.querySelector('[data-palette-hex]');
+  const color = readSwatchColor(background);
+  if (!color) {
+    hexLabel.textContent = background;
+    continue;
+  }
+
+  const { channels, alpha } = color;
+  const hex = channels.map(channel =>
+    Math.round(channel * 255).toString(16).padStart(2, '0')
+  ).join('').toUpperCase();
+  hexLabel.textContent = '#' + hex;
+  if (alpha < 1) swatch.querySelector('[data-palette-alpha]').textContent = Number((alpha * 100).toFixed(2)) + '%';
+
+  const surface = readSwatchColor(getComputedStyle(swatch.parentElement).backgroundColor);
+  if (surface) swatch.style.setProperty('--theme-palette-label-color', swatchTextColor(channels, alpha, surface.channels));
+}
 
 const scrollViewport = document.querySelector('[data-preview-overlay]');
 if (scrollViewport) {

@@ -6,7 +6,11 @@
 @import "./underline-tabs/styles.css";
 @import "./switch/styles.css";
 @import "./choice-card/styles.css";
+@import "./slider-input/styles.css";
 @import "./mini-tabs/styles.css";
+@import "./choice-block/styles.css";
+@import "./number-input/styles.css";
+@import "./checkbox/styles.css";
 @import "./question-bubble/styles.css";
 @import "./composer/styles.css";
 @import "./guide-card/styles.css";

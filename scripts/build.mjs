@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCatalog } from './catalog.mjs';
 import { renderMemoryReuseChart } from './memory-reuse.mjs';
+import { renderThemePalette } from './theme-palette.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const local = (...parts) => path.join(root, ...parts);
@@ -84,6 +85,7 @@ const themeActions = '        <div class="msds-mini-tabs" role="group" aria-labe
 const catalogUrl = 'https://lovebearanddonkey.github.io/AI-Development-Toolchain/catalog.html';
 const designUrl = 'https://lovebearanddonkey.github.io/MS-Tools-DesignSystem/';
 const symbolAssetFolder = 'Symbol/business-totems/';
+const headerFont = 'fonts/HarmonyOS_Sans_SC_Bold.ttf';
 
 function renderSiteHeader({ current, designHref, symbolHref, actions = themeActions, catalog = false }) {
   const isCurrent = (page, value = 'page') => current === page ? ' aria-current="' + value + '"' : '';
@@ -114,43 +116,35 @@ function catalogHeaderFiles(directory) {
   return [
     [page, source.replace(header, () => '  <!-- Shared site header: start -->\n' +
       content + '\n  <!-- Shared site header: end -->')],
-    [path.resolve(root, directory, 'catalog/site-header.css'), read('preview', 'site-header.css')]
+    [path.resolve(root, directory, 'catalog/site-header.css'), read('preview', 'site-header.css')],
+    [path.resolve(root, directory, 'catalog', headerFont), fs.readFileSync(local('preview', headerFont))],
+    [path.resolve(root, directory, 'catalog/fonts/LICENSE_HarmonyOS_Sans.txt'), read('themes', 'fonts', 'LICENSE_HarmonyOS_Sans.txt')]
   ];
 }
 
-function renderContractFields({ contract }) {
-  const fields = [['适用场景', contract.useWhen], ['接入要求', contract.requires], ['宿主职责', contract.hostOwns],
-    ['支持状态', contract.states.join('、')]];
-  if (contract.dependencies.length) fields.push(['组件依赖', contract.dependencies.join('、')]);
-  if (contract.api.length) fields.push(['公开 API', contract.api.map(api => api.signature).join(' · ')]);
-  return '<dl>' + fields.map(([label, value]) =>
-    '<dt>' + label + '</dt><dd>' + escapeHTML(value) + '</dd>').join('') + '</dl>';
-}
-
-function renderCardPanel(href, label, { item, detailsId, carryTheme } = {}) {
-  const details = detailsId ? ' aria-details="' + escapeHTML(detailsId) + '"' : '';
+function renderCardDetails(href, label, { carryTheme } = {}) {
   const theme = carryTheme ? ' data-preview-theme-link' : '';
-  const contract = item ? '<div class="component-contract" id="' + detailsId + '">' + renderContractFields(item) + '</div>' : '';
-  return '<div class="catalog-card-panel"><div class="catalog-card-panel-content">' + contract +
+  return '<div class="catalog-card-actions">' +
     '<a class="msds-button msds-button--large catalog-card-details" href="' +
     escapeHTML(href) + '" target="_blank" rel="noopener" aria-label="查看详情（' + escapeHTML(label) +
-    '，在新标签页打开）"' + details + theme + '>查看详情</a></div></div>';
+    '，在新标签页打开）"' + theme + '>查看详情</a></div>';
 }
 
 const typographySpec = repo + '/blob/HEAD/principles/typography.md';
 const previewContent = {
   ...sharedPreviewContent,
   memoryReuseChart: renderMemoryReuseChart(),
-  interfaceFontPanel: renderCardPanel(typographySpec + '#' + encodeURIComponent('界面字体'), '界面字体规范'),
-  codeFontPanel: renderCardPanel(typographySpec + '#' + encodeURIComponent('代码字体'), '代码字体规范'),
-  decorativeFontPanel: renderCardPanel(typographySpec + '#' + encodeURIComponent('英文修饰字体'), '英文修饰字体规范'),
+  themePalette: renderThemePalette(manifest.themes, escapeHTML),
+  interfaceFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('界面字体'), '界面字体规范'),
+  codeFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('代码字体'), '代码字体规范'),
+  decorativeFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('英文修饰字体'), '英文修饰字体规范'),
   principles: principles.map(({ name, file, summary, rules }) => {
     const href = repo + '/blob/HEAD/principles/' + encodeURIComponent(file);
     const detail = rules
       ? '<ul>' + rules.map(rule => '<li>' + escapeHTML(rule) + '</li>').join('') + '</ul>'
       : '<p>' + escapeHTML(summary) + '</p>';
-    return '<article class="catalog-card principle" tabindex="0"><h3>' + escapeHTML(name) + '</h3>' +
-      detail + renderCardPanel(href, name) + '</article>';
+    return '<article class="catalog-card principle"><h3>' + escapeHTML(name) + '</h3>' +
+      detail + renderCardDetails(href, name) + '</article>';
   }).join('\n'),
   categoryNav: [...categories].map(([name, category]) =>
     '<a class="subnav" href="#' + category.id + '">' + escapeHTML(name) + '</a>').join('\n'),
@@ -158,23 +152,21 @@ const previewContent = {
   components: [...categories].map(([name, category]) => '<section class="category" id="' + category.id +
     '"><h3>' + escapeHTML(name) + '</h3><div class="component-grid">\n' +
     category.components.map(item => {
-      const detailsId = 'contract-' + item.id;
       const href = repo + '/blob/HEAD/components/' + item.id + '/spec.md';
-      return '<article class="catalog-card component" id="' + item.id + '" tabindex="0"><header><h4>' +
+      return '<article class="catalog-card component" id="' + item.id + '"><header><h4>' +
         escapeHTML(item.name) + '</h4><p>' + escapeHTML(item.summary) + '</p></header>' +
         '<div class="component-stage">\n' + item.example + '\n</div>' +
-        renderCardPanel(href, item.name + '组件规范', { item, detailsId }) + '</article>';
+        renderCardDetails(href, item.name + '组件规范') + '</article>';
     }).join('\n') +
     '\n</div></section>').join('\n')
 };
 
 function renderPreview(rootPath, previewPath) {
   const cards = patterns.map(item => {
-    const detailsId = 'contract-pattern-' + item.id;
     const href = previewPath + 'patterns/' + item.id + '.html';
-    return '<article class="catalog-card pattern-card" tabindex="0"><h3>' + escapeHTML(item.name) + '</h3><p>' +
+    return '<article class="catalog-card pattern-card"><h3>' + escapeHTML(item.name) + '</h3><p>' +
       escapeHTML(item.summary) + '</p>' +
-      renderCardPanel(href, item.name + '预览', { item, detailsId, carryTheme: true }) + '</article>';
+      renderCardDetails(href, item.name + '预览', { carryTheme: true }) + '</article>';
   }).join('\n');
   return render(previewTemplate, {
     ...previewContent, rootPath, previewPath,
@@ -224,7 +216,11 @@ const generatedFiles = [
 for (const [name, content] of generatedFiles) {
   const target = path.resolve(root, name);
   if (checkOnly) {
-    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== content) {
+    const actual = fs.existsSync(target) ? fs.readFileSync(target) : null;
+    const matches = typeof content === 'string'
+      ? actual?.toString('utf8').replace(/\r\n/g, '\n') === content
+      : actual?.equals(content);
+    if (!matches) {
       throw new Error(name + ' 需要重新生成。运行 npm run build。');
     }
   } else {
@@ -243,6 +239,9 @@ if (!checkOnly) {
   for (const file of ['index.html', 'symbol.html', 'preview.css', 'preview.js', 'site-header.css', 'site-theme.js']) {
     fs.copyFileSync(local('preview', file), local('dist', 'preview', file));
   }
+  const distHeaderFont = local('dist', 'preview', headerFont);
+  fs.mkdirSync(path.dirname(distHeaderFont), { recursive: true });
+  fs.copyFileSync(local('preview', headerFont), distHeaderFont);
   fs.mkdirSync(local('dist', symbolAssetFolder), { recursive: true });
   for (const file of fs.readdirSync(local(symbolAssetFolder), { withFileTypes: true })) {
     if (file.isFile() && file.name.endsWith('.svg')) {

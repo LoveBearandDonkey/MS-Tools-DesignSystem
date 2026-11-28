@@ -1,0 +1,14 @@
+{
+  "order": 46,
+  "category": "操作与输入",
+  "name": "选块表单",
+  "summary": "在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。",
+  "contract": {
+    "useWhen": "表单中需要直接展示少量互斥选项，例如 EP 计数口径。",
+    "requires": "使用 fieldset.msds-choice-block 和 legend，选项放入 .msds-choice-block__options，使用 label.msds-choice-block__option 包裹同名的原生 radio。",
+    "hostOwns": "配置选项值和默认选项，并监听原生 change 或读取表单值。",
+    "states": ["默认宽度", "等宽铺满", "悬浮", "选中", "键盘聚焦", "禁用"],
+    "dependencies": [],
+    "api": []
+  }
+}

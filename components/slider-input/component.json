@@ -1,0 +1,20 @@
+{
+  "order": 44,
+  "category": "操作与输入",
+  "name": "滑动数字输入",
+  "summary": "通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。",
+  "contract": {
+    "useWhen": "在已知范围内拖动调值，按需提供精确录入或显示当前值时。",
+    "requires": "使用 .msds-slider-input 包裹带可见标签的滑动条，并搭配数字框和加减按钮，或使用 data-variant=value-only 搭配 output。调用 mountSliderInput。",
+    "hostOwns": "提供数值范围和可选的区间、锁按钮与显示格式，监听输入事件，按业务条件设置告警。",
+    "states": ["数字输入", "仅显示当前值", "上下布局", "右侧布局", "等步进", "分段步进", "锁定", "告警", "键盘聚焦", "禁用"],
+    "dependencies": ["number-input"],
+    "api": [
+      {
+        "entry": "./slider-input",
+        "name": "mountSliderInput",
+        "signature": "mountSliderInput(element, { stepSegments, formatValue } = {}) → { value, setValue(value), setLocked(locked), destroy() }"
+      }
+    ]
+  }
+}

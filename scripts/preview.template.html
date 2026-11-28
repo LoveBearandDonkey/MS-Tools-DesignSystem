@@ -20,6 +20,7 @@
       <nav aria-label="内容目录">
         <a href="#main">设计系统</a>
         <a href="#principles">设计原则</a>
+        <a href="#theme-palette">主题色板</a>
         <a href="#typography">字体</a>
         <a href="#patterns">组合模式</a>
         <a href="#components">组件库</a>
@@ -40,28 +41,32 @@
         <h2 id="principles-title">设计原则</h2>
         <div class="catalog-card-grid principle-grid">{{principles}}</div>
       </section>
+      <section id="theme-palette" class="theme-palette" aria-labelledby="theme-palette-title">
+        <h2 id="theme-palette-title">主题色板</h2>
+        {{themePalette}}
+      </section>
       <section id="typography" class="typography" aria-labelledby="typography-title">
         <h2 id="typography-title">字体</h2>
         <div class="catalog-card-grid type-grid">
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>界面字体 <code>--font-sans</code></h3>
             <p class="section-note">正文、标签和常规界面控件使用 HarmonyOS Sans。</p>
             <ol class="type-families" role="list" data-font-family="--font-sans" data-font-fallback="sans-serif">
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            {{interfaceFontPanel}}
+            {{interfaceFontDetails}}
           </article>
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>代码字体 <code>--font-mono</code></h3>
             <p class="section-note">代码、命令和路径使用等宽字体，中文回退到系统界面字体。</p>
             <ol class="type-families" role="list" data-font-family="--font-mono" data-font-fallback="monospace">
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            {{codeFontPanel}}
+            {{codeFontDetails}}
           </article>
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>英文修饰字体 <code>--font-serif</code></h3>
             <p class="section-note">用于英文标题和强调文字。</p>
             <div class="type-style-control">
@@ -72,7 +77,7 @@
               <li><span class="type-order">次序 1</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
             </ol>
-            {{decorativeFontPanel}}
+            {{decorativeFontDetails}}
           </article>
         </div>
       </section>

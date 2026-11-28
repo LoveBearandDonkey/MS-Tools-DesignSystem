@@ -14,6 +14,8 @@
 | 新无限 · 浅色 | `infinite` | [tokens.css](themes/tokens.css) |
 | 追光 · 深色 | `chase` | [chase.css](themes/chase.css) |
 
+[比较三套主题色板](preview/index.html#theme-palette)
+
 ## 设计原则
 
 - [无意识驱动](principles/interface-copy.md)
@@ -47,7 +49,11 @@
 | 操作与输入 | [下划线页签](components/underline-tabs/spec.md) · [契约](components/underline-tabs/component.json) | 当前页签的文字和圆角下划线均使用品牌色。 |
 | 操作与输入 | [开关](components/switch/spec.md) · [契约](components/switch/component.json) | 在设置中独立开启或关闭一项功能。 |
 | 操作与输入 | [卡片选择](components/choice-card/spec.md) · [契约](components/choice-card/component.json) | 左对齐的单选与多选卡片，支持三种内容布局。 |
+| 操作与输入 | [滑动数字输入](components/slider-input/spec.md) · [契约](components/slider-input/component.json) | 通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。 |
 | 操作与输入 | [Mini页签](components/mini-tabs/spec.md) · [契约](components/mini-tabs/component.json) | 嵌套页签时最次级页签，或当筛选用 |
+| 操作与输入 | [选块表单](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。 |
+| 操作与输入 | [数字输入框](components/number-input/spec.md) · [契约](components/number-input/component.json) | 可直接输入数字，或用居中的加减按钮按步长调整。 |
+| 操作与输入 | [Checkbox 多选框](components/checkbox/spec.md) · [契约](components/checkbox/component.json) | 支持独立多选，也可嵌入卡片并与卡片描边同步。 |
 | 智慧组件 | [问题气泡](components/question-bubble/spec.md) · [契约](components/question-bubble/component.json) | 品牌色与主题表面混合，形成稳定的不透明底色。 |
 | 智慧组件 | [智能对话输入框](components/composer/spec.md) · [契约](components/composer/component.json) | 任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。 |
 | 智慧组件 | [欢迎引导卡片](components/guide-card/spec.md) · [契约](components/guide-card/component.json) | 中性默认态与品牌渐变悬浮态。 |
@@ -59,19 +65,29 @@
 
 ## 接入
 
-按场景复制下面的一句话发给 Agent。使用本地仓库时，把斜体部分替换成实际目录路径。
+按场景复制下面的提示词发给 Agent。
+
+> [!IMPORTANT]
+> **【替换成设计系统仓库在你电脑本地的完整路径】** 是留给你填写的。已有本地副本时，请把整段占位文字替换为设计系统仓库的实际路径，例如 `D:\Design\MS-Tools-DesignSystem`。只用 GitHub 时，可直接复制，Agent 会把占位文字视为未填写。
+
+### Agent 会从哪里取设计系统
+
+- **项目已经接入**。先查项目固定的包或 Git 提交，按该版本读取规范和组件。
+- **已经下载过设计系统**。填入本地路径后，Agent 会读取那份副本并核对版本。新建或规范化页面时，按项目已固定的版本工作。项目尚未固定版本时，可以使用你指定的本地版本。
+- **只提供 GitHub 地址**。Agent 会先查目标项目里可复用的版本。需要远端内容时，先读取 README 和相关规范，再按需获取对应版本的组件文件。需要构建版本包时，再克隆仓库。
+- **明确要升级**。Agent 会把现用版本与 GitHub 默认分支的最新提交或指定目标版本对照，在独立目录准备新版，再更新目标项目的设计系统依赖。
 
 ### 新建页面
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，新建【填写页面用途和主要内容】页面，优先复用库里的主题、组件和组合模式，并给我一个可运行的预览。
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，新建页面。页面需求是【填写页面用途和主要内容】。先使用项目固定的版本，其次读取已填写的本地副本，需要时再从 GitHub 获取规范和组件。优先复用主题、组件和组合模式，并给我一个可运行的预览和实际使用的版本。
 
 ### 规范化已有页面
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，改造我提供的现有页面，统一配色、字体、间距和控件，保留原有内容、业务逻辑和交互，并验证修改后的页面。
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，改造我提供的现有页面。先使用项目固定的版本，其次读取已填写的本地副本，需要时从 GitHub 获取对应版本。统一配色、字体、间距和控件，保留原有内容、业务逻辑和交互，并验证修改后的页面。
 
 ### 跟随组件库更新
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的最新版本刷新当前项目，先确认项目正在使用的设计系统版本，再更新已接入的主题和组件，验证现有页面和交互，并告诉我更新到了哪个版本。
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，升级当前项目。先查项目现用版本，有本地副本时核对其 Git 提交。再从 GitHub 获取默认分支的最新提交或我指定的版本，在独立目录准备新版。更新项目已接入的主题和组件，验证页面，并告诉我更新前后的版本与 Git 提交。
 
 ### 用 Skill 接入
 
@@ -79,13 +95,13 @@
 
 **首次添加到项目**
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库提供的方式，把 `.agents/skills/ms-tools-design-system/` 整个目录复制到当前设计项目根目录的 `.agents/skills/` 下，并告诉我 Skill 的文件路径。
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库提供的方式，先从已填写的本地副本获取 Skill，需要时从 GitHub 读取。把 `.agents/skills/ms-tools-design-system/` 整个目录放到当前设计项目根目录的 `.agents/skills/` 下，并告诉我 Skill 的文件路径。
 
 **每次使用**
 
 在 Codex 里打开目标项目，用 `$ms-tools-design-system` 加上具体任务。团队可以把 Skill 随设计项目一起版本化，其他人拉取项目后即可使用。
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 *您拉到本地的项目目录* 这个仓库的设计系统规范，使用 `$ms-tools-design-system` 完成【填写页面和具体需求】，并给出可运行的预览和实际使用的设计系统版本。
+> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，使用 `$ms-tools-design-system` 完成【填写页面和具体需求】。先确认项目固定的版本或我提供的本地副本，按需从 GitHub 获取缺少的文件，并给出可运行的预览和实际使用的版本。
 
 其他 Agent 如果没有 `$` 调用方式，可以把「使用 `$ms-tools-design-system`」换成「先读取项目里的 `.agents/skills/ms-tools-design-system/SKILL.md`，再按里面的步骤执行」。
 

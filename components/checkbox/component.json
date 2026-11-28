@@ -1,0 +1,14 @@
+{
+  "order": 48,
+  "category": "操作与输入",
+  "name": "Checkbox 多选框",
+  "summary": "支持独立多选，也可嵌入卡片并与卡片描边同步。",
+  "contract": {
+    "useWhen": "一组选项可以独立选中或取消时。",
+    "requires": "使用 input.msds-checkbox__input[type=checkbox]，用 label.msds-checkbox 提供可见标签，或嵌入已有标签的多选卡片。",
+    "hostOwns": "选项值、默认选中项、半选状态及禁用规则。",
+    "states": ["默认", "悬浮", "选中", "半选", "键盘聚焦", "禁用"],
+    "dependencies": [],
+    "api": []
+  }
+}

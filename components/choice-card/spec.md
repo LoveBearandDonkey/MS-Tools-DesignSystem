@@ -14,4 +14,4 @@
 
 上表的元素 class 均使用 `msds-choice-card` 前缀。装饰性 SVG 使用 `aria-hidden="true"`，装饰性图片使用空 `alt`。带描述时可通过 `aria-labelledby` 和 `aria-describedby` 指向名称与描述。
 
-用 `label.msds-choice-card` 包裹内容和一个原生输入，外层由宿主用 `fieldset` 与 `legend` 标注选项组。单选组内的 `radio` 使用同一 `name`，圆点隐藏，卡片描边与底色显示选中状态，方向键在组内切换。多选将 `checkbox` 放在 `__body` 之后，复选框显示在卡片右侧。两种卡片均可点击整张卡片，也可用空格键操作。使用原生 `disabled` 表达禁用态。
+用 `label.msds-choice-card` 包裹内容和一个原生输入，外层由宿主用 `fieldset` 与 `legend` 标注选项组。单选组内的 `radio` 使用同一 `name`，圆点隐藏，卡片描边与底色显示选中状态，方向键在组内切换。多选将 [Checkbox 多选框](../checkbox/spec.md) 的 `input.msds-checkbox__input` 放在 `__body` 之后，复选框显示在卡片右侧并继承卡片描边色。两种卡片均可点击整张卡片，也可用空格键操作。使用原生 `disabled` 表达禁用态。

@@ -1,0 +1,58 @@
+<div class="slider-input-example">
+  <div class="msds-slider-input" data-preview-slider-input>
+    <label class="msds-slider-input__label" id="slider-input-batch-label" for="slider-input-batch">微批大小</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少微批大小"></button>
+        <input class="msds-slider-input__number" id="slider-input-batch" type="number" min="1" max="32" step="1" value="8">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加微批大小"></button>
+      </div>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="1" max="32" step="1" value="8" aria-labelledby="slider-input-batch-label">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-variant="value-only" data-preview-slider-input data-preview-slider-unit="%">
+    <label class="msds-slider-input__label" for="slider-input-prefix-hit">Prefix Cache 命中率</label>
+    <div class="msds-slider-input__controls">
+      <output class="msds-slider-input__output" for="slider-input-prefix-hit" aria-hidden="true">0%</output>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" id="slider-input-prefix-hit" type="range" min="0" max="99" step="1" value="0">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-layout="inline" data-preview-slider-input='[{"max":16,"step":1},{"max":64,"step":4},{"max":128,"step":16}]'>
+    <label class="msds-slider-input__label" id="slider-input-ranks-label" for="slider-input-ranks">总 Rank</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少总 Rank"></button>
+        <input class="msds-slider-input__number" id="slider-input-ranks" type="number" min="1" max="128" step="1" value="24">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加总 Rank"></button>
+      </div>
+      <button class="msds-slider-input__lock" type="button" aria-pressed="false" aria-label="锁定总 Rank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="msds-slider-input__lock-open" d="M7 10V7a5 5 0 0 1 9-3"></path>
+          <path class="msds-slider-input__lock-closed" d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+          <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+        </svg>
+      </button>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="1" max="128" step="1" value="24" aria-labelledby="slider-input-ranks-label">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-state="warning" data-preview-slider-input data-preview-slider-warning="40">
+    <label class="msds-slider-input__label" id="slider-input-memory-label" for="slider-input-memory">显存预算（GiB）</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少显存预算"></button>
+        <input class="msds-slider-input__number" id="slider-input-memory" type="number" min="16" max="64" step="1" value="48" aria-describedby="slider-input-memory-warning">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加显存预算"></button>
+      </div>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="16" max="64" step="1" value="48" aria-labelledby="slider-input-memory-label" aria-describedby="slider-input-memory-warning">
+    </div>
+    <p class="msds-slider-input__message" id="slider-input-memory-warning" aria-live="polite">告警：当前预算超过可用的 40 GiB。</p>
+  </div>
+</div>

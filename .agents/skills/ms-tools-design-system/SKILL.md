@@ -5,7 +5,13 @@ description: 为新项目接入 MS Tools Design System 的主题与组件，或�
 
 # 接入 MS Tools Design System
 
-先找到设计系统的当前版本。优先使用项目已固定的包或相邻仓库中的检出版本；独立安装本 Skill 时，从 [MS Tools Design System](https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem) 取得项目可访问的固定 Git 版本。读取该版本的 `README.md` 和 `docs/adoption.md`。先匹配 `patterns/` 中已有组合模式，再选择基础组件。读取对应的 `pattern.json` 或 `component.json`、`spec.md` 和 `example.html`，确认接入结构、宿主职责、公开 API 和支持状态。版本包内同样附有规范与示例。
+先选定设计系统来源，再读取该版本的 `README.md` 和 `docs/adoption.md`。先匹配 `patterns/` 中已有组合模式，再选择基础组件。读取对应的 `pattern.json` 或 `component.json`、`spec.md` 和 `example.html`，确认接入结构、宿主职责、公开 API 和支持状态。版本包内同样附有规范与示例。
+
+## 选定设计系统来源
+
+- 新建或规范化页面时，优先沿用项目固定的包或 Git 提交。项目尚未固定版本时，读取用户给出的设计系统仓库目录，并核对 `package.json` 中的版本和 Git 提交。README 里的本地路径占位文字视为未提供。工作区内可用的相邻副本也可复用。
+- 需要远端资料时，先从 [MS Tools Design System](https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem) 读取所选版本的规范，再按需获取组件和资源。需要打包时，可在单独目录检出相应提交。把实际使用的版本和 Git 提交记录在交付说明里。
+- 用户要求更新时，先查项目现用版本，再取 GitHub 默认分支的最新提交或明确指定的目标版本。用独立检出比较变化，保留原本地副本，更新目标项目的依赖并验收。记录更新前后的版本与 Git 提交。
 
 ## 实施设计原则
 

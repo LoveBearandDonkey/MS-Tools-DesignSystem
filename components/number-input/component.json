@@ -1,0 +1,20 @@
+{
+  "order": 47,
+  "category": "操作与输入",
+  "name": "数字输入框",
+  "summary": "可直接输入数字，或用居中的加减按钮按步长调整。",
+  "contract": {
+    "useWhen": "需要在表单里精确录入数值，并提供加减操作时。",
+    "requires": "在 .msds-number-input 内使用 .msds-number-input__control 包裹加减按钮和原生数字框，调用 mountNumberInput。",
+    "hostOwns": "提供可见标签、范围、步长和表单字段名，监听数字框原生语义的 input 和 change。",
+    "states": ["默认", "边界", "键盘聚焦", "只读", "禁用", "告警"],
+    "dependencies": [],
+    "api": [
+      {
+        "entry": "./number-input",
+        "name": "mountNumberInput",
+        "signature": "mountNumberInput(element) → { sync(), destroy() }"
+      }
+    ]
+  }
+}

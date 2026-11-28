@@ -35,6 +35,7 @@
       <nav aria-label="内容目录">
         <a href="#main">设计系统</a>
         <a href="#principles">设计原则</a>
+        <a href="#theme-palette">主题色板</a>
         <a href="#typography">字体</a>
         <a href="#patterns">组合模式</a>
         <a href="#components">组件库</a>
@@ -141,33 +142,101 @@
       </section>
       <section id="principles" class="principles" aria-labelledby="principles-title">
         <h2 id="principles-title">设计原则</h2>
-        <div class="catalog-card-grid principle-grid"><article class="catalog-card principle" tabindex="0"><h3>无意识驱动</h3><ul><li>减少解释性文字，让页面信息和元素自己体现使用方法。</li><li>按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/interface-copy.md" target="_blank" rel="noopener" aria-label="查看详情（无意识驱动，在新标签页打开）">查看详情</a></div></div></article>
-<article class="catalog-card principle" tabindex="0"><h3>高效交互</h3><ul><li>4 项或以下的选择直接展示选项，避免使用下拉框。</li><li>代码片段右上角必须提供纯图标的复制按钮。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/efficient-interaction.md" target="_blank" rel="noopener" aria-label="查看详情（高效交互，在新标签页打开）">查看详情</a></div></div></article>
-<article class="catalog-card principle" tabindex="0"><h3>视觉简洁</h3><ul><li>组间间距至少是组内间距的 2 倍。</li><li>间距和尺寸使用 4 px 的倍数。</li><li>利用组间留白呈现分区，默认省去分割线。</li></ul><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/visual-simplicity.md" target="_blank" rel="noopener" aria-label="查看详情（视觉简洁，在新标签页打开）">查看详情</a></div></div></article>
-<article class="catalog-card principle" tabindex="0"><h3>语义先行</h3><p>共用一套品牌色、文字、表面和分隔线，让交互状态随主题一起切换。</p><div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/semantic-tokens.md" target="_blank" rel="noopener" aria-label="查看详情（语义先行，在新标签页打开）">查看详情</a></div></div></article></div>
+        <div class="catalog-card-grid principle-grid"><article class="catalog-card principle"><h3>无意识驱动</h3><ul><li>减少解释性文字，让页面信息和元素自己体现使用方法。</li><li>按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/interface-copy.md" target="_blank" rel="noopener" aria-label="查看详情（无意识驱动，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card principle"><h3>高效交互</h3><ul><li>4 项或以下的选择直接展示选项，避免使用下拉框。</li><li>代码片段右上角必须提供纯图标的复制按钮。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/efficient-interaction.md" target="_blank" rel="noopener" aria-label="查看详情（高效交互，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card principle"><h3>视觉简洁</h3><ul><li>组间间距至少是组内间距的 2 倍。</li><li>间距和尺寸使用 4 px 的倍数。</li><li>利用组间留白呈现分区，默认省去分割线。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/visual-simplicity.md" target="_blank" rel="noopener" aria-label="查看详情（视觉简洁，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card principle"><h3>语义先行</h3><p>共用一套品牌色、文字、表面和分隔线，让交互状态随主题一起切换。</p><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/semantic-tokens.md" target="_blank" rel="noopener" aria-label="查看详情（语义先行，在新标签页打开）">查看详情</a></div></article></div>
+      </section>
+      <section id="theme-palette" class="theme-palette" aria-labelledby="theme-palette-title">
+        <h2 id="theme-palette-title">主题色板</h2>
+        <table class="theme-palette__table" aria-labelledby="theme-palette-title">
+<thead><tr><th id="palette-theme-calc" scope="col"><div class="theme-palette__theme" data-ms-theme="calc"><span>计算</span><small>浅色</small></div></th><th id="palette-theme-infinite" scope="col"><div class="theme-palette__theme" data-ms-theme="infinite"><span>新无限</span><small>浅色</small></div></th><th id="palette-theme-chase" scope="col"><div class="theme-palette__theme" data-ms-theme="chase"><span>追光</span><small>深色</small></div></th></tr></thead>
+<tbody><tr><th class="theme-palette__group" colspan="3" scope="rowgroup">品牌</th></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-blue"><div><span>品牌蓝</span><code>--brand-blue</code></div></th></tr>
+<tr><td headers="palette-token-brand-blue palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-green"><div><span>品牌绿</span><code>--brand-green</code></div></th></tr>
+<tr><td headers="palette-token-brand-green palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-green)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-green palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-green)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-green palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-green)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-purple"><div><span>品牌紫</span><code>--brand-purple</code></div></th></tr>
+<tr><td headers="palette-token-brand-purple palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-purple)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-purple palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-purple)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-purple palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-purple)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-msds-brand-on-fill"><div><span>品牌实底文字</span><code>--msds-brand-on-fill</code></div></th></tr>
+<tr><td headers="palette-token-msds-brand-on-fill palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-brand-on-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-brand-on-fill palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-brand-on-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-brand-on-fill palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-brand-on-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+</tbody>
+<tbody><tr><th class="theme-palette__group" colspan="3" scope="rowgroup">表面与边界</th></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-surface-1"><div><span>一级表面</span><code>--surface-1</code></div></th></tr>
+<tr><td headers="palette-token-surface-1 palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-1)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-surface-1 palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-1)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-surface-1 palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-1)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-surface-2"><div><span>二级表面</span><code>--surface-2</code></div></th></tr>
+<tr><td headers="palette-token-surface-2 palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-2)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-surface-2 palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-2)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-surface-2 palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--surface-2)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-divider-weak"><div><span>弱分割线</span><code>--divider-weak</code></div></th></tr>
+<tr><td headers="palette-token-divider-weak palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-weak)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-divider-weak palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-weak)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-divider-weak palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-weak)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-divider-strong"><div><span>强分割线</span><code>--divider-strong</code></div></th></tr>
+<tr><td headers="palette-token-divider-strong palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-divider-strong palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-divider-strong palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--divider-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-border-line"><div><span>普通边框</span><code>--border-line</code></div></th></tr>
+<tr><td headers="palette-token-border-line palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--border-line)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-border-line palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--border-line)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-border-line palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--border-line)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-card-neutral-bg"><div><span>卡片底色</span><code>--card-neutral-bg</code></div></th></tr>
+<tr><td headers="palette-token-card-neutral-bg palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-bg)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-bg palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-bg)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-bg palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-bg)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-card-neutral-border"><div><span>卡片边框</span><code>--card-neutral-border</code></div></th></tr>
+<tr><td headers="palette-token-card-neutral-border palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-border)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-border palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-border)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-border palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-border)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-card-neutral-press"><div><span>卡片按下底色</span><code>--card-neutral-press</code></div></th></tr>
+<tr><td headers="palette-token-card-neutral-press palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-press)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-press palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-press)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-card-neutral-press palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--card-neutral-press)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+</tbody>
+<tbody><tr><th class="theme-palette__group" colspan="3" scope="rowgroup">文字</th></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-foreground"><div><span>一级文字</span><code>--foreground</code></div></th></tr>
+<tr><td headers="palette-token-foreground palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-foreground-secondary"><div><span>二级文字</span><code>--foreground-secondary</code></div></th></tr>
+<tr><td headers="palette-token-foreground-secondary palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-secondary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-secondary palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-secondary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-secondary palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-secondary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-msds-ink-tertiary"><div><span>辅助文字</span><code>--msds-ink-tertiary</code></div></th></tr>
+<tr><td headers="palette-token-msds-ink-tertiary palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-ink-tertiary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-ink-tertiary palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-ink-tertiary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-ink-tertiary palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-ink-tertiary)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-foreground-placeholder"><div><span>占位文字</span><code>--foreground-placeholder</code></div></th></tr>
+<tr><td headers="palette-token-foreground-placeholder palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-placeholder)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-placeholder palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-placeholder)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-placeholder palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-placeholder)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-foreground-disabled"><div><span>禁用文字</span><code>--foreground-disabled</code></div></th></tr>
+<tr><td headers="palette-token-foreground-disabled palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-disabled palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-foreground-disabled palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--foreground-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+</tbody>
+<tbody><tr><th class="theme-palette__group" colspan="3" scope="rowgroup">交互状态</th></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-blue-hover"><div><span>品牌实底悬浮</span><code>--brand-blue-hover</code></div></th></tr>
+<tr><td headers="palette-token-brand-blue-hover palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-hover)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue-hover palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-hover)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue-hover palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-hover)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-blue-disabled"><div><span>品牌实底禁用</span><code>--brand-blue-disabled</code></div></th></tr>
+<tr><td headers="palette-token-brand-blue-disabled palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue-disabled palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-blue-disabled palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-blue-disabled)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-fill"><div><span>浅底选中</span><code>--brand-fill</code></div></th></tr>
+<tr><td headers="palette-token-brand-fill palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-fill palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-fill palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-fill-strong"><div><span>浅底选中悬浮</span><code>--brand-fill-strong</code></div></th></tr>
+<tr><td headers="palette-token-brand-fill-strong palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-fill-strong palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-fill-strong palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-fill-strong)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-brand-outline"><div><span>浅底选中描边</span><code>--brand-outline</code></div></th></tr>
+<tr><td headers="palette-token-brand-outline palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-outline)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-outline palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-outline)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-brand-outline palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--brand-outline)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+</tbody>
+<tbody><tr><th class="theme-palette__group" colspan="3" scope="rowgroup">语义状态</th></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-success"><div><span>成功</span><code>--success</code></div></th></tr>
+<tr><td headers="palette-token-success palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--success)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-success palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--success)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-success palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--success)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-warning"><div><span>警告</span><code>--warning</code></div></th></tr>
+<tr><td headers="palette-token-warning palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--warning)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-warning palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--warning)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-warning palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--warning)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-danger"><div><span>危险</span><code>--danger</code></div></th></tr>
+<tr><td headers="palette-token-danger palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--danger)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-danger palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--danger)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-danger palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--danger)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+<tr><th class="theme-palette__role" colspan="3" id="palette-token-msds-danger-ink"><div><span>危险文字</span><code>--msds-danger-ink</code></div></th></tr>
+<tr><td headers="palette-token-msds-danger-ink palette-theme-calc"><div class="theme-palette__sample" data-ms-theme="calc"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-danger-ink)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-danger-ink palette-theme-infinite"><div class="theme-palette__sample" data-ms-theme="infinite"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-danger-ink)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td><td headers="palette-token-msds-danger-ink palette-theme-chase"><div class="theme-palette__sample" data-ms-theme="chase"><span class="theme-palette__swatch" style="--theme-palette-color:var(--msds-danger-ink)"><code class="theme-palette__value"><span data-palette-hex></span><span data-palette-alpha></span></code></span></div></td></tr>
+</tbody>
+</table>
       </section>
       <section id="typography" class="typography" aria-labelledby="typography-title">
         <h2 id="typography-title">字体</h2>
         <div class="catalog-card-grid type-grid">
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>界面字体 <code>--font-sans</code></h3>
             <p class="section-note">正文、标签和常规界面控件使用 HarmonyOS Sans。</p>
             <ol class="type-families" role="list" data-font-family="--font-sans" data-font-fallback="sans-serif">
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E7%95%8C%E9%9D%A2%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（界面字体规范，在新标签页打开）">查看详情</a></div></div>
+            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E7%95%8C%E9%9D%A2%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（界面字体规范，在新标签页打开）">查看详情</a></div>
           </article>
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>代码字体 <code>--font-mono</code></h3>
             <p class="section-note">代码、命令和路径使用等宽字体，中文回退到系统界面字体。</p>
             <ol class="type-families" role="list" data-font-family="--font-mono" data-font-fallback="monospace">
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E4%BB%A3%E7%A0%81%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（代码字体规范，在新标签页打开）">查看详情</a></div></div>
+            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E4%BB%A3%E7%A0%81%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（代码字体规范，在新标签页打开）">查看详情</a></div>
           </article>
-          <article class="catalog-card" tabindex="0">
+          <article class="catalog-card">
             <h3>英文修饰字体 <code>--font-serif</code></h3>
             <p class="section-note">用于英文标题和强调文字。</p>
             <div class="type-style-control">
@@ -178,15 +247,15 @@
               <li><span class="type-order">次序 1</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
             </ol>
-            <div class="catalog-card-panel"><div class="catalog-card-panel-content"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E8%8B%B1%E6%96%87%E4%BF%AE%E9%A5%B0%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（英文修饰字体规范，在新标签页打开）">查看详情</a></div></div>
+            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E8%8B%B1%E6%96%87%E4%BF%AE%E9%A5%B0%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（英文修饰字体规范，在新标签页打开）">查看详情</a></div>
           </article>
         </div>
       </section>
-      <section id="patterns" class="patterns" aria-labelledby="patterns-title"><h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid"><article class="catalog-card pattern-card" tabindex="0"><h3>调优工作台</h3><p>选择采集目录和运行记录，在同一视图查看结果与指标。</p><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-pattern-tuning-workbench"><dl><dt>适用场景</dt><dd>工具需要在目录、运行记录和选中详情之间反复切换时。</dd><dt>接入要求</dt><dd>加载共享样式和模式样式，在 data-msds-workbench 内提供目录、记录和详情槽位。每个目录 ID 必须唯一，运行 ID 在目录内唯一。</dd><dt>宿主职责</dt><dd>目录与运行数据、加载和鉴权、主题、指标语义及选择事件后的业务动作。</dd><dt>支持状态</dt><dd>目录切换、键盘选择记录、详情联动、空目录、窄屏堆叠</dd><dt>组件依赖</dt><dd>shell、selection、tags、scrollbars</dd><dt>公开 API</dt><dd>mountTuningWorkbench(root, directories, { onSelect }?) → cleanup()</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="./patterns/tuning-workbench.html" target="_blank" rel="noopener" aria-label="查看详情（调优工作台预览，在新标签页打开）" aria-details="contract-pattern-tuning-workbench" data-preview-theme-link>查看详情</a></div></div></article></div></section>
+      <section id="patterns" class="patterns" aria-labelledby="patterns-title"><h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid"><article class="catalog-card pattern-card"><h3>调优工作台</h3><p>选择采集目录和运行记录，在同一视图查看结果与指标。</p><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="./patterns/tuning-workbench.html" target="_blank" rel="noopener" aria-label="查看详情（调优工作台预览，在新标签页打开）" data-preview-theme-link>查看详情</a></div></article></div></section>
       <section id="components" aria-labelledby="components-title">
-        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 16 组</span></div>
+        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 20 组</span></div>
         <section class="category" id="category-buttons"><h3>操作与输入</h3><div class="component-grid">
-<article class="catalog-card component" id="buttons" tabindex="0"><header><h4>按钮</h4><p>主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。</p></header><div class="component-stage">
+<article class="catalog-card component" id="buttons"><header><h4>按钮</h4><p>主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。</p></header><div class="component-stage">
 <div class="example-stack">
   <div class="example-stack" role="group" aria-labelledby="preview-primary-button-label">
     <span id="preview-primary-button-label">主按钮</span>
@@ -210,21 +279,21 @@
   </div>
   <p data-preview-toggle-content hidden>大尺寸次要按钮已选中。</p>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-buttons"><dl><dt>适用场景</dt><dd>主要操作或入口、次要操作、紧凑工具条、风险操作或可切换按钮。</dd><dt>接入要求</dt><dd>原生按钮使用 .msds-button，主按钮加 .msds-button--primary。默认 32 px，40 px 用 .msds-button--large，28 px 用 .msds-button--compact。导航入口可在带 href 的链接上使用主按钮样式。用原生 disabled 和 aria-pressed 表达按钮状态。</dd><dt>宿主职责</dt><dd>按钮文案、业务动作、确认流程与切换状态。</dd><dt>支持状态</dt><dd>默认、悬浮、按下、键盘焦点、切换选中、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/buttons/spec.md" target="_blank" rel="noopener" aria-label="查看详情（按钮组件规范，在新标签页打开）" aria-details="contract-buttons">查看详情</a></div></div></article>
-<article class="catalog-card component" id="tags" tabindex="0"><header><h4>品牌标签</h4><p>透明档统一应用于参数、上下文和引用。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/buttons/spec.md" target="_blank" rel="noopener" aria-label="查看详情（按钮组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="tags"><header><h4>品牌标签</h4><p>透明档统一应用于参数、上下文和引用。</p></header><div class="component-stage">
 <div class="button-examples">
   <span class="msds-tag">品牌色标签</span>
   <span class="msds-tag msds-tag--outline">描边标签</span>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-tags"><dl><dt>适用场景</dt><dd>参数、关键词、上下文引用和状态提示。</dd><dt>接入要求</dt><dd>品牌色标签使用 .msds-tag，描边标签加 .msds-tag--outline。</dd><dt>宿主职责</dt><dd>标签文案和可交互标签的语义与事件。</dd><dt>支持状态</dt><dd>默认、描边</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/tags/spec.md" target="_blank" rel="noopener" aria-label="查看详情（品牌标签组件规范，在新标签页打开）" aria-details="contract-tags">查看详情</a></div></div></article>
-<article class="catalog-card component" id="selection" tabindex="0"><header><h4>Radio 单选框</h4><p>原生单选框通过圆点显示选中状态，标签区域保持透明。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/tags/spec.md" target="_blank" rel="noopener" aria-label="查看详情（品牌标签组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="selection"><header><h4>Radio 单选框</h4><p>原生单选框通过圆点显示选中状态，标签区域保持透明。</p></header><div class="component-stage">
 <div class="example-stack example-control-surface" role="radiogroup" aria-label="运行目录">
   <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_0" checked> rank_0</label>
   <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_1"> rank_1</label>
   <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_2" disabled> rank_2</label>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-selection"><dl><dt>适用场景</dt><dd>需要从一组选项中选择一项时。</dd><dt>接入要求</dt><dd>使用 label.msds-radio 包裹原生 radio。同组使用相同 name，并为单选组提供可访问名称。</dd><dt>宿主职责</dt><dd>选项、初始值、禁用规则和选中后的业务动作。键盘操作沿用原生单选框。</dd><dt>支持状态</dt><dd>默认、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/selection/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Radio 单选框组件规范，在新标签页打开）" aria-details="contract-selection">查看详情</a></div></div></article>
-<article class="catalog-card component" id="capsule-tabs" tabindex="0"><header><h4>胶囊页签</h4><p>默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/selection/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Radio 单选框组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="capsule-tabs"><header><h4>胶囊页签</h4><p>默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。</p></header><div class="component-stage">
 <div class="example-tab-groups example-control-surface">
   <div class="example-tab-view">
     <div class="msds-capsule-tabs" data-preview-tabs role="tablist" aria-label="常规胶囊页签">
@@ -243,8 +312,8 @@
     <div id="capsule-large-usage-panel" role="tabpanel" aria-labelledby="capsule-large-usage-tab" tabindex="0" hidden>在主工具栏切换视图</div>
   </div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-capsule-tabs"><dl><dt>适用场景</dt><dd>在工具栏或页面顶部切换少量平级视图时。</dd><dt>接入要求</dt><dd>在 .msds-capsule-tabs 上设置 role=tablist，40 px 规格加 .msds-capsule-tabs--large。子按钮使用 .msds-capsule-tabs__tab、role=tab 和 aria-selected。</dd><dt>宿主职责</dt><dd>同步活动页签、面板可见性和键盘焦点。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capsule-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（胶囊页签组件规范，在新标签页打开）" aria-details="contract-capsule-tabs">查看详情</a></div></div></article>
-<article class="catalog-card component" id="underline-tabs" tabindex="0"><header><h4>下划线页签</h4><p>当前页签的文字和圆角下划线均使用品牌色。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capsule-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（胶囊页签组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="underline-tabs"><header><h4>下划线页签</h4><p>当前页签的文字和圆角下划线均使用品牌色。</p></header><div class="component-stage">
 <div class="example-tab-view example-control-surface">
   <div class="msds-underline-tabs" data-preview-tabs role="tablist" aria-label="分析视图">
     <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-overview-tab" aria-selected="true" aria-controls="underline-overview-panel">概览</button>
@@ -257,8 +326,8 @@
   <div id="underline-memory-panel" role="tabpanel" aria-labelledby="underline-memory-tab" tabindex="0" hidden>设备内存占用与分配</div>
   <div id="underline-communication-panel" role="tabpanel" aria-labelledby="underline-communication-tab" tabindex="0" hidden>集合通信耗时</div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-underline-tabs"><dl><dt>适用场景</dt><dd>切换平级视图，或标出站点导航中的当前页面时。</dd><dt>接入要求</dt><dd>容器使用 .msds-underline-tabs，按钮或链接使用 .msds-underline-tabs__tab。面板页签用 aria-selected，导航链接用 aria-current。</dd><dt>宿主职责</dt><dd>同步面板显隐与页签焦点，或为导航标记当前页面。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/underline-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（下划线页签组件规范，在新标签页打开）" aria-details="contract-underline-tabs">查看详情</a></div></div></article>
-<article class="catalog-card component" id="switch" tabindex="0"><header><h4>开关</h4><p>在设置中独立开启或关闭一项功能。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/underline-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（下划线页签组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="switch"><header><h4>开关</h4><p>在设置中独立开启或关闭一项功能。</p></header><div class="component-stage">
 <div class="example-switches example-control-surface">
   <div class="example-switch-row">
     <label for="preview-switch-locate">自动锚定选中的性能文件</label>
@@ -269,8 +338,8 @@
     <button id="preview-switch-update" class="msds-switch" type="button" role="switch" aria-checked="false" data-preview-switch></button>
   </div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-switch"><dl><dt>适用场景</dt><dd>设置项有开启和关闭两种状态，并在切换后立即应用时。</dd><dt>接入要求</dt><dd>使用 button.msds-switch，设置 role=switch、aria-checked 和可访问名称。</dd><dt>宿主职责</dt><dd>处理按钮激活、更新 aria-checked 并保存设置。</dd><dt>支持状态</dt><dd>关闭、开启、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/switch/spec.md" target="_blank" rel="noopener" aria-label="查看详情（开关组件规范，在新标签页打开）" aria-details="contract-switch">查看详情</a></div></div></article>
-<article class="catalog-card component" id="choice-card" tabindex="0"><header><h4>卡片选择</h4><p>左对齐的单选与多选卡片，支持三种内容布局。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/switch/spec.md" target="_blank" rel="noopener" aria-label="查看详情（开关组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="choice-card"><header><h4>卡片选择</h4><p>左对齐的单选与多选卡片，支持三种内容布局。</p></header><div class="component-stage">
 <div class="example-choice-groups example-control-surface">
   <fieldset class="example-choice-group">
     <legend>复杂型标签</legend>
@@ -316,16 +385,76 @@
     <legend>多选示意</legend>
     <label class="msds-choice-card">
       <span class="msds-choice-card__body"><span class="msds-choice-card__name">迭代耗时</span></span>
-      <input type="checkbox" name="preview-goal" value="iteration" checked>
+      <input class="msds-checkbox__input" type="checkbox" name="preview-goal" value="iteration" checked>
     </label>
     <label class="msds-choice-card">
       <span class="msds-choice-card__body"><span class="msds-choice-card__name">内存占用</span></span>
-      <input type="checkbox" name="preview-goal" value="memory">
+      <input class="msds-checkbox__input" type="checkbox" name="preview-goal" value="memory">
     </label>
   </fieldset>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-choice-card"><dl><dt>适用场景</dt><dd>直接展示任务场景、框架或采集目标等选项时。</dd><dt>接入要求</dt><dd>使用 label.msds-choice-card 包裹一个原生 radio 或 checkbox。内容使用 .msds-choice-card__name，按需添加图标及描述。</dd><dt>宿主职责</dt><dd>定义卡片网格、表单字段和选中后应用的业务配置。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（卡片选择组件规范，在新标签页打开）" aria-details="contract-choice-card">查看详情</a></div></div></article>
-<article class="catalog-card component" id="mini-tabs" tabindex="0"><header><h4>Mini页签</h4><p>嵌套页签时最次级页签，或当筛选用</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（卡片选择组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="slider-input"><header><h4>滑动数字输入</h4><p>通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。</p></header><div class="component-stage">
+<div class="slider-input-example">
+  <div class="msds-slider-input" data-preview-slider-input>
+    <label class="msds-slider-input__label" id="slider-input-batch-label" for="slider-input-batch">微批大小</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少微批大小"></button>
+        <input class="msds-slider-input__number" id="slider-input-batch" type="number" min="1" max="32" step="1" value="8">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加微批大小"></button>
+      </div>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="1" max="32" step="1" value="8" aria-labelledby="slider-input-batch-label">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-variant="value-only" data-preview-slider-input data-preview-slider-unit="%">
+    <label class="msds-slider-input__label" for="slider-input-prefix-hit">Prefix Cache 命中率</label>
+    <div class="msds-slider-input__controls">
+      <output class="msds-slider-input__output" for="slider-input-prefix-hit" aria-hidden="true">0%</output>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" id="slider-input-prefix-hit" type="range" min="0" max="99" step="1" value="0">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-layout="inline" data-preview-slider-input='[{"max":16,"step":1},{"max":64,"step":4},{"max":128,"step":16}]'>
+    <label class="msds-slider-input__label" id="slider-input-ranks-label" for="slider-input-ranks">总 Rank</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少总 Rank"></button>
+        <input class="msds-slider-input__number" id="slider-input-ranks" type="number" min="1" max="128" step="1" value="24">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加总 Rank"></button>
+      </div>
+      <button class="msds-slider-input__lock" type="button" aria-pressed="false" aria-label="锁定总 Rank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="msds-slider-input__lock-open" d="M7 10V7a5 5 0 0 1 9-3"></path>
+          <path class="msds-slider-input__lock-closed" d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+          <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+        </svg>
+      </button>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="1" max="128" step="1" value="24" aria-labelledby="slider-input-ranks-label">
+    </div>
+  </div>
+  <div class="msds-slider-input" data-state="warning" data-preview-slider-input data-preview-slider-warning="40">
+    <label class="msds-slider-input__label" id="slider-input-memory-label" for="slider-input-memory">显存预算（GiB）</label>
+    <div class="msds-slider-input__controls">
+      <div class="msds-slider-input__stepper">
+        <button class="msds-slider-input__decrement" type="button" aria-label="减少显存预算"></button>
+        <input class="msds-slider-input__number" id="slider-input-memory" type="number" min="16" max="64" step="1" value="48" aria-describedby="slider-input-memory-warning">
+        <button class="msds-slider-input__increment" type="button" aria-label="增加显存预算"></button>
+      </div>
+    </div>
+    <div class="msds-slider-input__slider">
+      <input class="msds-slider-input__range" type="range" min="16" max="64" step="1" value="48" aria-labelledby="slider-input-memory-label" aria-describedby="slider-input-memory-warning">
+    </div>
+    <p class="msds-slider-input__message" id="slider-input-memory-warning" aria-live="polite">告警：当前预算超过可用的 40 GiB。</p>
+  </div>
+</div>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/slider-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滑动数字输入组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="mini-tabs"><header><h4>Mini页签</h4><p>嵌套页签时最次级页签，或当筛选用</p></header><div class="component-stage">
 <div class="example-tab-view example-control-surface">
   <div class="msds-mini-tabs" data-preview-tabs role="tablist" aria-label="算子类型">
     <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-all-tab" aria-selected="true" aria-controls="mini-all-panel">全部</button>
@@ -336,13 +465,59 @@
   <div id="mini-compute-panel" role="tabpanel" aria-labelledby="mini-compute-tab" tabindex="0" hidden><code>MatMul · FlashAttention</code></div>
   <div id="mini-communication-panel" role="tabpanel" aria-labelledby="mini-communication-tab" tabindex="0" hidden><code>AllReduce</code></div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-mini-tabs"><dl><dt>适用场景</dt><dd>嵌套页签时最次级页签，或当筛选用</dd><dt>接入要求</dt><dd>在 .msds-mini-tabs 中放置 .msds-mini-tabs__tab 按钮。切换面板时使用 aria-selected，筛选时使用 aria-pressed。</dd><dt>宿主职责</dt><dd>同步选中态，切换面板或更新筛选结果。</dd><dt>支持状态</dt><dd>默认、悬浮、选中、键盘聚焦、禁用</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/mini-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Mini页签组件规范，在新标签页打开）" aria-details="contract-mini-tabs">查看详情</a></div></div></article>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/mini-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Mini页签组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="choice-block"><header><h4>选块表单</h4><p>在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。</p></header><div class="component-stage">
+<div class="example-field-stack">
+  <fieldset class="msds-choice-block">
+    <legend>数据类型</legend>
+    <div class="msds-choice-block__options">
+      <label class="msds-choice-block__option"><input type="radio" name="preview-precision" value="bf16" checked>BF16</label>
+      <label class="msds-choice-block__option"><input type="radio" name="preview-precision" value="fp16">FP16</label>
+      <label class="msds-choice-block__option"><input type="radio" name="preview-precision" value="fp32">FP32</label>
+    </div>
+  </fieldset>
+  <fieldset class="msds-choice-block msds-choice-block--full-width">
+    <legend>EP 计数口径</legend>
+    <div class="msds-choice-block__options">
+      <label class="msds-choice-block__option"><input type="radio" name="preview-ep-mode" value="orthogonal" checked>EP 正交</label>
+      <label class="msds-choice-block__option"><input type="radio" name="preview-ep-mode" value="split">EP 切出</label>
+    </div>
+  </fieldset>
+</div>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-block/spec.md" target="_blank" rel="noopener" aria-label="查看详情（选块表单组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="number-input"><header><h4>数字输入框</h4><p>可直接输入数字，或用居中的加减按钮按步长调整。</p></header><div class="component-stage">
+<div class="example-field-stack">
+  <div class="msds-number-input" data-preview-number-input>
+    <label for="number-input-tp">张量并行（TP）</label>
+    <div class="msds-number-input__control">
+      <button class="msds-number-input__decrement" type="button" aria-label="减少张量并行数"></button>
+      <input class="msds-number-input__field" id="number-input-tp" type="number" name="tp" min="1" max="16" step="1" value="4">
+      <button class="msds-number-input__increment" type="button" aria-label="增加张量并行数"></button>
+    </div>
+  </div>
+  <div class="msds-number-input" data-preview-number-input>
+    <label for="number-input-pp">流水线并行（PP）</label>
+    <div class="msds-number-input__control">
+      <button class="msds-number-input__decrement" type="button" aria-label="减少流水线并行数"></button>
+      <input class="msds-number-input__field" id="number-input-pp" type="number" name="pp" min="1" max="16" step="1" value="1">
+      <button class="msds-number-input__increment" type="button" aria-label="增加流水线并行数"></button>
+    </div>
+  </div>
+</div>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/number-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（数字输入框组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="checkbox"><header><h4>Checkbox 多选框</h4><p>支持独立多选，也可嵌入卡片并与卡片描边同步。</p></header><div class="component-stage">
+<div class="example-stack example-control-surface" role="group" aria-label="采集指标">
+  <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="duration" checked> 迭代耗时</label>
+  <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="memory"> 内存占用</label>
+  <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="communication" disabled> 通信耗时</label>
+</div>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/checkbox/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Checkbox 多选框组件规范，在新标签页打开）">查看详情</a></div></article>
 </div></section>
 <section class="category" id="category-question-bubble"><h3>智慧组件</h3><div class="component-grid">
-<article class="catalog-card component" id="question-bubble" tabindex="0"><header><h4>问题气泡</h4><p>品牌色与主题表面混合，形成稳定的不透明底色。</p></header><div class="component-stage">
+<article class="catalog-card component" id="question-bubble"><header><h4>问题气泡</h4><p>品牌色与主题表面混合，形成稳定的不透明底色。</p></header><div class="component-stage">
 <div class="msds-question-bubble">对比两次采集的通信耗时，找出耗时增加的阶段。</div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-question-bubble"><dl><dt>适用场景</dt><dd>对话或记录详情中展示用户原始问题。</dd><dt>接入要求</dt><dd>用 .msds-question-bubble 包裹文本，继承 data-ms-theme。</dd><dt>宿主职责</dt><dd>消息顺序、文本转义和引用、链接等语义。</dd><dt>支持状态</dt><dd>默认、文本换行</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/question-bubble/spec.md" target="_blank" rel="noopener" aria-label="查看详情（问题气泡组件规范，在新标签页打开）" aria-details="contract-question-bubble">查看详情</a></div></div></article>
-<article class="catalog-card component" id="composer" tabindex="0"><header><h4>智能对话输入框</h4><p>任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/question-bubble/spec.md" target="_blank" rel="noopener" aria-label="查看详情（问题气泡组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="composer"><header><h4>智能对话输入框</h4><p>任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。</p></header><div class="component-stage">
 <div class="composer-example">
   <p class="composer-example__queue" data-preview-composer-queue role="status" hidden></p>
   <form class="msds-chat-composer" data-preview-composer aria-label="智能对话输入框">
@@ -423,29 +598,29 @@
     <span class="msds-chat-composer__status" role="status" data-composer-status></span>
   </form>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-composer"><dl><dt>适用场景</dt><dd>助手需要多行输入、模式或模型选择，以及发送、停止和继续回答时。</dd><dt>接入要求</dt><dd>复用 .msds-chat-composer 表单和数据槽位，调用 mountChatComposer 挂载。</dd><dt>宿主职责</dt><dd>模型、指令与上下文、语音输入、消息队列、回答生命周期和错误反馈。</dd><dt>支持状态</dt><dd>空输入与禁用发送、聚焦淡影、六行封顶、模式与模型下拉、上下文锚点与引用浮窗、回答流光、排队发送、停止与继续</dd><dt>公开 API</dt><dd>mountChatComposer(form, options) → { setState, setValue, destroy }</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/composer/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智能对话输入框组件规范，在新标签页打开）" aria-details="contract-composer">查看详情</a></div></div></article>
-<article class="catalog-card component" id="guide-card" tabindex="0"><header><h4>欢迎引导卡片</h4><p>中性默认态与品牌渐变悬浮态。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/composer/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智能对话输入框组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="guide-card"><header><h4>欢迎引导卡片</h4><p>中性默认态与品牌渐变悬浮态。</p></header><div class="component-stage">
 <button type="button" class="msds-guide-card">
   <strong>分析性能瓶颈</strong>
   <span class="msds-guide-card__description">对比计算、通信及调度阶段的耗时。</span>
   <span class="msds-tag msds-tag--outline">性能调优</span>
 </button>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-guide-card"><dl><dt>适用场景</dt><dd>为新会话或空工作区提供可执行的下一步。</dd><dt>接入要求</dt><dd>用原生 button 和 .msds-guide-card，描述使用 .msds-guide-card__description。</dd><dt>宿主职责</dt><dd>建议内容及点击后的动作。</dd><dt>支持状态</dt><dd>默认、悬浮、按下、键盘焦点</dd><dt>组件依赖</dt><dd>tags</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/guide-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（欢迎引导卡片组件规范，在新标签页打开）" aria-details="contract-guide-card">查看详情</a></div></div></article>
-<article class="catalog-card component" id="capability-card" tabindex="0"><header><h4>智慧能力修饰卡片</h4><p>以五色渐变勾勒边缘，表面使用主题色。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/guide-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（欢迎引导卡片组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="capability-card"><header><h4>智慧能力修饰卡片</h4><p>以五色渐变勾勒边缘，表面使用主题色。</p></header><div class="component-stage">
 <article class="msds-capability-card example-stack">
   <strong>性能分析助手</strong>
   <span>从采集记录识别耗时热点。</span>
 </article>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-capability-card"><dl><dt>适用场景</dt><dd>需要用统一的五色描边突出智能能力时。</dd><dt>接入要求</dt><dd>把 .msds-capability-card 用在独立容器上，由伪元素绘制边缘。</dd><dt>宿主职责</dt><dd>标题、描述、链接以及是否可交互。</dd><dt>支持状态</dt><dd>默认、强制色边框</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capability-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智慧能力修饰卡片组件规范，在新标签页打开）" aria-details="contract-capability-card">查看详情</a></div></div></article>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capability-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智慧能力修饰卡片组件规范，在新标签页打开）">查看详情</a></div></article>
 </div></section>
 <section class="category" id="category-shell"><h3>容器与数据展示</h3><div class="component-grid">
-<article class="catalog-card component" id="shell" tabindex="0"><header><h4>窗口与设置背板</h4><p>主窗口和弹窗共用渐变与模糊半径。</p></header><div class="component-stage">
+<article class="catalog-card component" id="shell"><header><h4>窗口与设置背板</h4><p>主窗口和弹窗共用渐变与模糊半径。</p></header><div class="component-stage">
 <section class="msds-shell shell-example" aria-label="工具设置">
   <strong>工作台设置</strong>
   <span>通用</span><span class="msds-shell__panel">显示与外观</span>
 </section>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-shell"><dl><dt>适用场景</dt><dd>工作台窗口和设置区需要共享主题渐变背板时。</dd><dt>接入要求</dt><dd>用 .msds-shell 作为外层，内层需要独立表面时加 .msds-shell__panel。</dd><dt>宿主职责</dt><dd>分区布局、弹窗开闭、焦点捕获和返回。</dd><dt>支持状态</dt><dd>浅色背板、深色背板</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/shell/spec.md" target="_blank" rel="noopener" aria-label="查看详情（窗口与设置背板组件规范，在新标签页打开）" aria-details="contract-shell">查看详情</a></div></div></article>
-<article class="catalog-card component" id="document-card" tabindex="0"><header><h4>文档卡片</h4><p>可读的文件信息与右下角错位纸面。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/shell/spec.md" target="_blank" rel="noopener" aria-label="查看详情（窗口与设置背板组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="document-card"><header><h4>文档卡片</h4><p>可读的文件信息与右下角错位纸面。</p></header><div class="component-stage">
 <div class="example-stack" data-preview-document>
 <article class="msds-document-card">
   <header class="msds-document-card__header">
@@ -471,8 +646,8 @@
   <button type="button" class="msds-button msds-button--compact" data-preview-restore>恢复</button>
 </div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-document-card"><dl><dt>适用场景</dt><dd>展示导入文件或配置，并提供标题、元数据与单独操作位。</dd><dt>接入要求</dt><dd>把元数据放进 .msds-document-card__details。缩略纸面添加 aria-hidden，标题右侧的移除使用 .msds-document-card__action。</dd><dt>宿主职责</dt><dd>文件数据、预览内容、移除动作与焦点回退。</dd><dt>支持状态</dt><dd>默认、悬浮展开、减少动态效果、移除与恢复、窄屏</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/document-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（文档卡片组件规范，在新标签页打开）" aria-details="contract-document-card">查看详情</a></div></div></article>
-<article class="catalog-card component" id="scrollbars" tabindex="0"><header><h4>滚动条</h4><p>原生滚动条与悬浮提示共用圆角滑块。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/document-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（文档卡片组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="scrollbars"><header><h4>滚动条</h4><p>原生滚动条与悬浮提示共用圆角滑块。</p></header><div class="component-stage">
 <div class="scroll-examples">
   <div class="msds-scrollbar scroll-example" tabindex="0" role="region" aria-label="原生滚动条">
     <strong>原生滚动条</strong><p>采集记录</p><p>算子统计</p><p>通信事件</p><p>内存分析</p>
@@ -487,14 +662,14 @@
   <button type="button" class="msds-button msds-button--compact" aria-pressed="false" data-preview-scroll-content>缩短内容</button>
   <button type="button" class="msds-button msds-button--compact" aria-pressed="true" data-preview-scroll-mode>启用悬浮提示</button>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-scrollbars"><dl><dt>适用场景</dt><dd>指定区域需要可见原生轨道，或需要不占内容宽度的纵向悬浮提示。</dd><dt>接入要求</dt><dd>原生模式使用 .msds-scrollbar。悬浮模式在 .msds-overlay-scrollbar 里放直接子级 .msds-overlay-scrollbar__viewport，并给视口设置高度、键盘焦点和一个内容包裹层。</dd><dt>宿主职责</dt><dd>尺寸、可访问名称和视口生命周期。视口元素被替换或卸载时调用清理函数。</dd><dt>支持状态</dt><dd>无溢出、键盘滚动、悬浮提示、内容替换、卸载与恢复</dd><dt>公开 API</dt><dd>attachOverlayScrollbar(viewport) → cleanup()</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/scrollbars/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滚动条组件规范，在新标签页打开）" aria-details="contract-scrollbars">查看详情</a></div></div></article>
-<article class="catalog-card component" id="palettes" tabindex="0"><header><h4>时间线与内存图色板</h4><p>18 个时间线色槽与 18 个内存色槽。</p></header><div class="component-stage">
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/scrollbars/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滚动条组件规范，在新标签页打开）">查看详情</a></div></article>
+<article class="catalog-card component" id="palettes"><header><h4>时间线与内存图色板</h4><p>18 个时间线色槽与 18 个内存色槽。</p></header><div class="component-stage">
 <div class="example-stack" data-preview-palettes>
   <b>时间线任务条</b><div class="palette-grid" data-palette="trace"></div>
   <div class="button-examples" data-preview-trace></div>
   <b>内存图</b><div class="palette-grid" data-palette="memory"></div>
 </div>
-</div><div class="catalog-card-panel"><div class="catalog-card-panel-content"><div class="component-contract" id="contract-palettes"><dl><dt>适用场景</dt><dd>时间线任务条或内存图需要固定类别色板。</dd><dt>接入要求</dt><dd>时间线给 .msds-trace-task 设置 --msds-trace-bg。内存色从主题 token 读取，填充透明度应用到 .msds-memory-block。</dd><dt>宿主职责</dt><dd>内存地址与版本的稳定映射、图表图例及数据。</dd><dt>支持状态</dt><dd>三套主题、同名算子稳定入槽</dd><dt>公开 API</dt><dd>traceColorForName(name) → { bg, fg }</dd></dl></div><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/palettes/spec.md" target="_blank" rel="noopener" aria-label="查看详情（时间线与内存图色板组件规范，在新标签页打开）" aria-details="contract-palettes">查看详情</a></div></div></article>
+</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/palettes/spec.md" target="_blank" rel="noopener" aria-label="查看详情（时间线与内存图色板组件规范，在新标签页打开）">查看详情</a></div></article>
 </div></section>
       </section>
       <footer><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem">GitHub 仓库</a><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>
