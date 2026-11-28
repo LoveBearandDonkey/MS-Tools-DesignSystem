@@ -1,6 +1,6 @@
 # MS Tools Design System
 
-[![版本 v0.1.1](https://img.shields.io/badge/version-v0.1.1-0077FF)](package.json)
+[![版本 v0.1.2](https://img.shields.io/badge/version-v0.1.2-0077FF)](package.json)
 
 面向开发工具、性能工作台与对话界面的设计系统。主题和组件采用 CSS、语义化 HTML 和少量浏览器原生 JavaScript。
 

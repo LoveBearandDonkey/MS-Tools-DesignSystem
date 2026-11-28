@@ -1,6 +1,6 @@
 {
   "name": "ms-tools-design-system",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MS Tools 设计系统，包含主题、组件和接入 Skill。",
   "private": true,
   "type": "module",
