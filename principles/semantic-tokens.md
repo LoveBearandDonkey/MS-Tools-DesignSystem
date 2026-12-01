@@ -40,6 +40,24 @@
 | `--brand-tint-border` | 标签描边 |
 | `--brand-tint-strong` | [蓝底小标签](../components/tags/spec.md)· 泳道行 hover 且选中 · 引导卡片悬浮渐变两端 |
 
+## 蒙板
+
+模态弹窗、抽屉等浮层共用 `--modal-backdrop`。蒙板位于页面内容之上、浮层面板之下，背景色包含不透明度。
+
+| 主题 | 颜色 | 不透明度 |
+| --- | --- | --- |
+| 计算、新无限 | `#000000` | 30% |
+| 追光 | `#000000` | 60% |
+
+将 token 用作原生弹窗 `::backdrop` 或自定义蒙板元素的背景色。弹窗和抽屉应位于当前 `data-ms-theme` 的作用域内。
+
+```css
+.app-modal::backdrop,
+.app-drawer-backdrop {
+  background-color: var(--modal-backdrop);
+}
+```
+
 ## 分割线
 
 分割线分为弱、强两档，不随品牌色变化。普通边框使用 `--border-line`。
@@ -61,6 +79,7 @@
 | `--success` | `--accent-green` 等语义绿 |
 | `--accent` | 表格表头底色（8% 兑透明）· 分组计数 |
 | `--warning` | 语义橙 |
-| `--danger` | 语义红 |
+| `--danger` | 危险色。计算为 `#e32020`，新无限为 `#e02128`，追光为 `#d94838`。 |
+| `--msds-danger-ink` | 危险文字，引用当前主题的 `--danger`。 |
 
 普通边框使用 `--border-line`，分隔线使用 `--divider-weak` 或 `--divider-strong`。渐变描边见[智慧能力修饰卡片](../components/capability-card/spec.md)。

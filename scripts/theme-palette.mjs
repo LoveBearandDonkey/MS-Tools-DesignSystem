@@ -8,6 +8,7 @@ const groups = [
   ['表面与边界', [
     ['一级表面', '--surface-1'],
     ['二级表面', '--surface-2'],
+    ['弹窗与抽屉蒙板', '--modal-backdrop'],
     ['弱分割线', '--divider-weak'],
     ['强分割线', '--divider-strong'],
     ['普通边框', '--border-line'],

@@ -13,3 +13,5 @@
 | 背板模糊 | `blur(8px)` | `blur(8px)` |
 
 颜色与透明度在 [主题 token](../../themes/) 中维护。设置弹窗只引用共享变量，不复制色值；外层圆角负责裁切整个背板，并以 `1px solid var(--divider-strong)` 勾勒边缘。侧栏不单独绘制竖线。
+
+模态设置弹窗后的页面蒙板使用 `--modal-backdrop`。见 [蒙板规范](../../principles/semantic-tokens.md#蒙板)。

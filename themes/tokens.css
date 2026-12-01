@@ -1,19 +1,15 @@
 @font-face {
   font-family: "HarmonyOS Sans";
-  src: local("HarmonyOS Sans SC Regular"), local("HarmonyOS Sans SC"),
-    url("./fonts/HarmonyOS_Sans_SC_Regular.ttf") format("truetype");
+  src: local("HarmonyOS Sans SC Regular"), local("HarmonyOS Sans SC"), local("HarmonyOS_Sans_SC");
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
 }
 
 @font-face {
   font-family: "HarmonyOS Sans";
-  src: local("HarmonyOS Sans SC Medium"), local("HarmonyOS_Sans_SC_Medium"),
-    url("./fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");
+  src: local("HarmonyOS Sans SC Medium"), local("HarmonyOS_Sans_SC_Medium");
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
 }
 
 /* 新无限是 token 基线。各应用通过 data-ms-theme 声明主题范围。 */
@@ -40,6 +36,7 @@
   --text-label: var(--foreground-secondary);
   --surface-1: #fff;
   --surface-2: #f2f2f2;
+  --modal-backdrop: rgb(0 0 0 / 30%);
   --divider-weak: #f3f3f3;
   --divider-strong: #dfdfdf;
   --border-line: #c9c9c9;
@@ -50,7 +47,7 @@
   --success: #04d793;
   --accent: #7c8db8;
   --warning: #ffaa3b;
-  --danger: #ff4b7b;
+  --danger: #e02128;
   --font-sans: "HarmonyOS Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", "SFMono-Regular", "SF Mono", Menlo,
     Consolas, Monaco, "PingFang SC", "Microsoft YaHei", monospace;
@@ -110,6 +107,6 @@
   --msds-ink-tertiary: #6d6d6d;
   --msds-accent-ink: var(--brand-blue);
   --msds-brand-on-fill: #fff;
-  --msds-danger-ink: #ab194a;
+  --msds-danger-ink: var(--danger);
   --msds-danger-on-fill: #fff;
 }

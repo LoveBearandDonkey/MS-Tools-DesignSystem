@@ -25,7 +25,7 @@ description: 为新项目接入 MS Tools Design System 的主题与组件，或�
 
 ## 字体
 
-涉及排版时读取 `principles/typography.md`。界面正文、标签和常规控件使用 `--font-sans`。代码、命令、路径和代码风格标题使用 `--font-mono`。在混排示例中检查英数等宽字形和中文系统回退，按实际可用平台记录验证结果。
+涉及排版时读取 `principles/typography.md`。界面正文、标签和常规控件使用 `--font-sans`，优先使用本机 HarmonyOS Sans，再按字体栈回退。复制字体声明时沿用 `local()`，保持页面无字体下载或内嵌。在混排示例中检查英数等宽字形和中文系统回退。代码、命令、路径和代码风格标题使用 `--font-mono`。按实际可用平台记录验证结果。
 
 ## 新项目工作流
 

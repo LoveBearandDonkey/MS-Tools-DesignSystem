@@ -9,6 +9,7 @@
   --divider-strong: #dfe5ef;
   --border-line: #b3bfd3;
   --success: var(--brand-green);
+  --danger: #e32020;
   --msds-ink-secondary: var(--foreground-secondary);
   --msds-ink-tertiary: #626d7c;
 }

@@ -6,7 +6,7 @@
 
 有打包工具的项目可在设计系统仓库执行 `npm run build` 和 `npm pack`，将生成的 `ms-tools-design-system-<version>.tgz` 作为固定依赖安装。如需工作台模式，按其规范按需加载模式 CSS 和模块。包导出 `ms-tools-design-system/styles.css`、`ms-tools-design-system/themes.css`、`ms-tools-design-system/components.css`、`ms-tools-design-system/scrollbars` 和 `ms-tools-design-system/palettes`。
 
-静态项目可从同一个 Git 提交取 `styles.css`、`themes/` 和 `components/`，保持相对目录结构。发布时带上入口引用的 CSS、字体和实际使用的 JS。
+静态项目可从同一个 Git 提交取 `styles.css`、`themes/` 和 `components/`，保持相对目录结构。发布时带上入口引用的 CSS 和实际使用的 JS。主题只查找本机字体，无需随页面复制字体文件。
 
 ## 选择模式还是组件
 

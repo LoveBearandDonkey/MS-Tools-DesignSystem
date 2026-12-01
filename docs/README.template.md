@@ -39,7 +39,7 @@
 
 - **项目已经接入**。先查项目固定的包或 Git 提交，按该版本读取规范和组件。
 - **已经下载过设计系统**。填入本地路径后，Agent 会读取那份副本并核对版本。新建或规范化页面时，按项目已固定的版本工作。项目尚未固定版本时，可以使用你指定的本地版本。
-- **只提供 GitHub 地址**。Agent 会先查目标项目里可复用的版本。需要远端内容时，先读取 README 和相关规范，再按需获取对应版本的组件文件。需要构建版本包时，再克隆仓库。
+- **只提供 GitHub 地址**。项目已有固定版本时，Agent 按该版本读取。项目尚未固定版本时，可以用你指定的提交，或选定 GitHub 默认分支上的一个提交。Agent 按需获取同一提交的规范、示例、样式和依赖。已有版本包可以直接使用，要自行构建版本包时，可以检出选定的提交。
 - **明确要升级**。Agent 会把现用版本与 GitHub 默认分支的最新提交或指定目标版本对照，在独立目录准备新版，再更新目标项目的设计系统依赖。
 
 ### 新建页面
@@ -56,17 +56,19 @@
 
 ### 用 Skill 接入
 
-如果同一个项目会反复新建、规范化或更新页面，可以把 [MS Tools 设计系统 Skill](.agents/skills/ms-tools-design-system/SKILL.md) 放进项目。这个 Skill 指导 Agent 查规范、复用组件和验收页面，实际样式由项目接入的 CSS 和组件资源提供。
+只需安装 [MS Tools 设计系统 Skill](.agents/skills/ms-tools-design-system/SKILL.md) 的目录，无需克隆整个设计系统仓库。Skill 指导 Agent 选定版本、查阅规范、复用组件和验收页面。组件实现和主题样式在设计系统库中，由项目按需接入。
 
 **首次添加到项目**
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库提供的方式，先从已填写的本地副本获取 Skill，需要时从 GitHub 读取。把 `.agents/skills/ms-tools-design-system/` 整个目录放到当前设计项目根目录的 `.agents/skills/` 下，并告诉我 Skill 的文件路径。
+> 请从 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 获取 `.agents/skills/ms-tools-design-system/` 目录，把它放到当前项目的 `.agents/skills/` 下，并告诉我安装位置。只获取这个目录。
+
+多个项目都要使用时，可以把这个目录放到用户主目录下的 `~/.agents/skills/`。同一个项目的团队成员可以把 Skill 随项目提交，让其他人拉取该项目时一并获得。
 
 **每次使用**
 
-在 Codex 里打开目标项目，用 `$ms-tools-design-system` 加上具体任务。团队可以把 Skill 随设计项目一起版本化，其他人拉取项目后即可使用。
+在 Codex 里打开目标项目，用 `$ms-tools-design-system` 加上具体任务。
 
-> 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，使用 `$ms-tools-design-system` 完成【填写页面和具体需求】。先确认项目固定的版本或我提供的本地副本，按需从 GitHub 获取缺少的文件，并给出可运行的预览和实际使用的版本。
+> 用 `$ms-tools-design-system` 给当前项目做一个设置页，加入「自动检查更新」开关。沿用项目已有的设计系统版本，按需获取资源，给我可运行的预览和使用的版本。
 
 其他 Agent 如果没有 `$` 调用方式，可以把「使用 `$ms-tools-design-system`」换成「先读取项目里的 `.agents/skills/ms-tools-design-system/SKILL.md`，再按里面的步骤执行」。
 
@@ -98,3 +100,17 @@
 新增组件时，在 `components/<id>/` 中提供 `component.json`、`styles.css`、`example.html` 和 `spec.md`。`component.json` 包含名称、简介、分类、排序和接入契约。新增组合模式时在 `patterns/<id>/` 提供 `pattern.json`、样式、示例、演示脚本和规范。构建会检查组件依赖、契约所声明的包导出及生成的目录和预览文件。修改 README 的常设内容时编辑[模板](docs/README.template.md)。
 
 `main` 更新后，工作流刷新并提交生成文件，然后将 `dist/` 发布到 GitHub Pages。发布后可从站点首页或 `/MS-Tools-DesignSystem/preview/index.html` 打开预览。首次部署使用仓库 [Pages 设置](https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/settings/pages)中的 GitHub Actions 发布源。
+
+## FAQ
+
+### 只装 Skill，开关等组件和样式从哪里来？
+
+Skill 目录包含接入说明与调用配置。以开关为例，Agent 会从项目固定的版本包、已有本地副本，或 GitHub 上选定的提交读取组件契约、规范和 HTML 示例。页面已有对应的主题和组件 CSS 时直接复用，缺少时按需获取开关样式及其依赖。静态项目可以把这些资源随页面一起保存和发布。其他组件按相同方式接入。 [开关契约](components/switch/component.json) · [规范](components/switch/spec.md) · [HTML 示例](components/switch/example.html) · [样式](components/switch/styles.css)
+
+### 线上更新后，旧 Skill 会用哪个版本的组件和样式？
+
+本地复制安装的 Skill 会继续使用安装时的说明，需要更新时可以用新版目录替换。实际使用的组件和样式由项目接入的版本决定。项目固定了版本包或 Git 提交，或者保存了同一版本的静态文件，就可以继续使用原版。新项目从 GitHub 当时的默认分支取用资源时，会拿到该提交里的版本。若页面直接引用指向最新版本的线上 CSS 地址，发布更新后页面可能随之变化。
+
+### token 或组件改名后，旧 Skill 还能用吗？
+
+继续使用原版资源的项目可以沿用原来的写法。升级后，旧写法能否继续用取决于新版是否兼容旧的 token 名、CSS 类、组件路径或接口。例如，`--text-primary` 是指向 `--foreground` 的兼容别名。移除旧名称时，需要按新版规范迁移项目中的引用。能查到新版规范并按它接入的旧 Skill 仍可用于新页面。如果旧 Skill 的说明里写死了已移除的名称，就同时更新 Skill，并用新版本的组件和样式验收页面。 [主题 token](themes/tokens.css)

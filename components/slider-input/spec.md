@@ -14,7 +14,7 @@
 | 分段步进 | 挂载时传入 `stepSegments`，每段由 `{ max, step }` 描述。 | 滑动条使用基础步长。 |
 | 告警 | 根元素加 `data-state="warning"`，使用语义红高亮数字框或结果及轨道进度。可提供 `.msds-slider-input__message` 并让输入用 `aria-describedby` 关联。动态告警可在消息元素上设置 `aria-live="polite"`。 | 常态。移除属性并清空消息即可恢复。 |
 
-滑块边框在浅色主题使用 `--border-line`。追光的 `--border-line` 与强分割线同色，滑块改用更醒目的 `--foreground-placeholder`。未填充轨道与关闭态开关共用 `--divider-strong`。
+滑轨高 4 px，未填充段使用 `--divider-strong`。滑块默认直径 16 px，描边宽 2 px，随滑块一起缩放。滑动条悬浮时滑块放大到 18 px，按下或拖动时放大到 20 px，两种状态都显示 4 px 宽、8% 不透明度的外圈。滑轨填充段、滑块描边和外圈共用同一色值，常态用 `--brand-blue`，告警态用 `--danger`。状态过渡为 150 ms，开启系统的减少动态效果设置时直接切换状态。
 
 在数字框或仅显示当前值变体的滑动条上配置有限数值的 `min` 和 `max`，以及正数 `step`（省略时为 1）。范围长度须为步长的整数倍。初始 `value` 省略时取最小值。用可见标签为输入提供可访问名称。加减与锁按钮用 `type="button"` 和可访问名称。
 

@@ -1,11 +1,9 @@
 /* Shared site header. Source copied to the business catalog by scripts/build.mjs. */
 @font-face {
   font-family: "HarmonyOS Sans Header";
-  src: local("HarmonyOS Sans SC Bold"), local("HarmonyOS_Sans_SC_Bold"),
-    url("./fonts/HarmonyOS_Sans_SC_Bold.ttf") format("truetype");
+  src: local("HarmonyOS Sans SC Bold"), local("HarmonyOS_Sans_SC_Bold");
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
 }
 
 .cann-topbar {

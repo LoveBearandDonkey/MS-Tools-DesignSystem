@@ -11,12 +11,14 @@
   --foreground-placeholder: #808080;
   --surface-1: #161616;
   --surface-2: #1c1c1c;
+  --modal-backdrop: rgb(0 0 0 / 60%);
   --divider-weak: rgb(255 255 255 / 10%);
   --divider-strong: rgb(255 255 255 / 10%);
   --border-line: rgb(255 255 255 / 10%);
   --card-neutral-bg: rgb(255 255 255 / 3%);
   --card-neutral-border: rgb(255 255 255 / 5%);
   --card-neutral-press: rgb(255 255 255 / 5%);
+  --danger: #d94838;
   --icon-outline-filter: invert(1);
   --question-base: var(--surface-2);
   --composer-gradient-stop: 60%;
@@ -35,5 +37,4 @@
   --document-line-number: #8892a8;
   --msds-ink-secondary: var(--foreground-secondary);
   --msds-ink-tertiary: #969696;
-  --msds-danger-ink: var(--danger);
 }

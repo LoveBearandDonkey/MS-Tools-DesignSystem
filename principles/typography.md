@@ -2,11 +2,11 @@
 
 ## 界面字体
 
-正文、标签和常规界面控件使用 `--font-sans`，首选 HarmonyOS Sans。缺少字形时按顺序回退到苹方、微软雅黑和系统界面字体。组件可以按自身层级设置字号、行高和字重。
+正文、标签和常规界面控件使用 `--font-sans`，优先使用本机已安装且浏览器可访问的 HarmonyOS Sans。字体或字形不可用时，按顺序回退到苹方、微软雅黑和系统界面字体。组件可以按自身层级设置字号、行高和字重。
 
 界面正文使用 400，界面标题、卡片标题和下划线页签选中项使用真实的 Medium 字重 `--font-weight-medium`（500）。保留字体原生字距，主题范围禁用浏览器合成加粗。
 
-主题内置未修改的 HarmonyOS Sans SC Regular 和 Medium，覆盖简体中文和常用拉丁字形。静态接入时保留 `themes/fonts/` 与主题样式的相对目录，随应用分发字体时保留使用声明和许可。[Regular 来源](https://github.com/openharmony/utils_system_resources/blob/4d96c1c7158103732b687e9ea47f4454f6df3ea4/fonts/HarmonyOS_Sans_SC_Regular.ttf) · [Medium 来源](https://github.com/openharmony/utils_system_resources/blob/4d96c1c7158103732b687e9ea47f4454f6df3ea4/fonts/HarmonyOS_Sans_SC_Medium.ttf) · [随附许可](../themes/fonts/LICENSE_HarmonyOS_Sans.txt)
+主题的 `@font-face` 仅通过 `local()` 查找 HarmonyOS Sans SC Regular 和 Medium。接入或复制字体声明时沿用本机查找和系统回退，页面无需下载或内嵌字体文件。
 
 ## 代码字体
 
