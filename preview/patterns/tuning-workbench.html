@@ -36,23 +36,35 @@
       <h1>调优工作台</h1>
       <p>选择采集目录和运行记录，在同一视图查看结果与指标。</p>
     </header>
-    <section class="msds-shell msds-workbench" data-msds-workbench aria-label="调优运行记录">
-  <section class="msds-shell__panel msds-workbench__panel">
-    <h2>采集目录</h2>
-    <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="采集目录" data-directory-list></div>
+    <section class="msds-workbench" data-msds-workbench aria-label="调优运行记录">
+  <section class="msds-panel msds-workbench__panel">
+    <header class="msds-panel__header">
+      <h2 class="msds-panel-title">采集目录</h2>
+    </header>
+    <div class="msds-panel__body">
+      <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="采集目录" data-directory-list></div>
+    </div>
   </section>
-  <section class="msds-shell__panel msds-workbench__panel">
-    <h2>运行记录</h2>
-    <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="运行记录" data-run-list></div>
-    <p class="msds-workbench__muted" data-run-empty hidden>此目录暂无运行记录。</p>
+  <section class="msds-panel msds-workbench__panel">
+    <header class="msds-panel__header">
+      <h2 class="msds-panel-title">运行记录</h2>
+    </header>
+    <div class="msds-panel__body">
+      <div class="msds-scrollbar msds-workbench__choices" role="radiogroup" aria-label="运行记录" data-run-list></div>
+      <p class="msds-workbench__muted" data-run-empty hidden>此目录暂无运行记录。</p>
+    </div>
   </section>
-  <section class="msds-shell__panel msds-workbench__panel" aria-label="运行详情">
-    <h2>运行详情</h2>
-    <p class="msds-workbench__muted" data-detail-empty>选择运行记录以查看详情。</p>
-    <div data-run-detail hidden>
-      <h3 data-run-title></h3>
-      <p><span class="msds-tag msds-tag--outline" data-run-status></span></p>
-      <dl class="msds-workbench__metrics" data-run-metrics></dl>
+  <section class="msds-panel msds-workbench__panel" aria-label="运行详情">
+    <header class="msds-panel__header">
+      <h2 class="msds-panel-title">运行详情</h2>
+    </header>
+    <div class="msds-panel__body">
+      <p class="msds-workbench__muted" data-detail-empty>选择运行记录以查看详情。</p>
+      <div data-run-detail hidden>
+        <h3 data-run-title></h3>
+        <p><span class="msds-tag msds-tag--outline" data-run-status></span></p>
+        <dl class="msds-workbench__metrics" data-run-metrics></dl>
+      </div>
     </div>
   </section>
   <p class="msds-workbench__announcement" role="status" data-workbench-status></p>

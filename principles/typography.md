@@ -4,9 +4,9 @@
 
 正文、标签和常规界面控件使用 `--font-sans`，优先使用本机已安装且浏览器可访问的 HarmonyOS Sans。字体或字形不可用时，按顺序回退到苹方、微软雅黑和系统界面字体。组件可以按自身层级设置字号、行高和字重。
 
-界面正文使用 400，界面标题、卡片标题和下划线页签选中项使用真实的 Medium 字重 `--font-weight-medium`（500）。保留字体原生字距，主题范围禁用浏览器合成加粗。
+界面正文使用 400，界面标题和卡片标题使用真实的 Medium 字重 `--font-weight-medium`（500）。[面板标题](panels.md)和下划线页签的选中项使用 Bold（700）。保留字体原生字距，主题范围禁用浏览器合成加粗。
 
-主题的 `@font-face` 仅通过 `local()` 查找 HarmonyOS Sans SC Regular 和 Medium。接入或复制字体声明时沿用本机查找和系统回退，页面无需下载或内嵌字体文件。
+主题的 `@font-face` 仅通过 `local()` 查找 HarmonyOS Sans SC Regular、Medium 和 Bold。接入或复制字体声明时沿用本机查找和系统回退，页面无需下载或内嵌字体文件。
 
 ## 代码字体
 
@@ -45,3 +45,7 @@ code, pre, .command-editor, .code-title {
 ## 小尺寸控件字号
 
 按钮和页签使用 28 px 规格时，标签统一使用 `--font-size-control-sm`（12 px），单行行高为 16 px。
+
+## 搜索框字号
+
+搜索框的输入文字和占位文字统一为 14 px，由共享主题的 `--font-size-search` 定义。主题范围内，原生 `input[type="search"]` 和带 `role="searchbox"` 的输入框自动应用该字号。

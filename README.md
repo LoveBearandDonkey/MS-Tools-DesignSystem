@@ -23,12 +23,13 @@
   - 按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。
 - [高效交互](principles/efficient-interaction.md)
   - 4 项或以下的选择直接展示选项，避免使用下拉框。
+  - 单选优先使用卡片选择。
   - 代码片段右上角必须提供纯图标的复制按钮。
 - [视觉简洁](principles/visual-simplicity.md)
   - 组间间距至少是组内间距的 2 倍。
   - 间距和尺寸使用 4 px 的倍数。
   - 利用组间留白呈现分区，默认省去分割线。
-- [语义先行](principles/semantic-tokens.md)。共用一套品牌色、文字、表面和分隔线，让交互状态随主题一起切换。
+- [语义先行](principles/semantic-tokens.md)。默认使用主题表面作为背景，浅色主题为白色。渐变背板仅在用户明确指定时使用。
 
 ## 字体
 
@@ -44,70 +45,81 @@
 | --- | --- | --- |
 | 操作与输入 | [按钮](components/buttons/spec.md) · [契约](components/buttons/component.json) | 主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。 |
 | 操作与输入 | [品牌标签](components/tags/spec.md) · [契约](components/tags/component.json) | 透明档统一应用于参数、上下文和引用。 |
-| 操作与输入 | [Radio 单选框](components/selection/spec.md) · [契约](components/selection/component.json) | 原生单选框通过圆点显示选中状态，标签区域保持透明。 |
+| 操作与输入 | [卡片选择](components/choice-card/spec.md) · [契约](components/choice-card/component.json) | 单选的首选样式，也支持多选和三种内容布局。 |
+| 操作与输入 | [Radio 单选框](components/selection/spec.md) · [契约](components/selection/component.json) | 适用于紧凑表单或明确需要圆点标记的单选场景。 |
 | 操作与输入 | [胶囊页签](components/capsule-tabs/spec.md) · [契约](components/capsule-tabs/component.json) | 默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。 |
-| 操作与输入 | [下划线页签](components/underline-tabs/spec.md) · [契约](components/underline-tabs/component.json) | 当前页签的文字和圆角下划线均使用品牌色。 |
+| 操作与输入 | [下划线页签](components/underline-tabs/spec.md) · [契约](components/underline-tabs/component.json) | 当前页签文字加粗，文字和圆角下划线均使用品牌色。 |
 | 操作与输入 | [开关](components/switch/spec.md) · [契约](components/switch/component.json) | 在设置中独立开启或关闭一项功能。 |
-| 操作与输入 | [卡片选择](components/choice-card/spec.md) · [契约](components/choice-card/component.json) | 左对齐的单选与多选卡片，支持三种内容布局。 |
 | 操作与输入 | [滑动数字输入](components/slider-input/spec.md) · [契约](components/slider-input/component.json) | 通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。 |
 | 操作与输入 | [Mini页签](components/mini-tabs/spec.md) · [契约](components/mini-tabs/component.json) | 嵌套页签时最次级页签，或当筛选用 |
 | 操作与输入 | [选块表单](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。 |
 | 操作与输入 | [数字输入框](components/number-input/spec.md) · [契约](components/number-input/component.json) | 可直接输入数字，或用居中的加减按钮按步长调整。 |
 | 操作与输入 | [Checkbox 多选框](components/checkbox/spec.md) · [契约](components/checkbox/component.json) | 支持独立多选，也可嵌入卡片并与卡片描边同步。 |
 | 智慧组件 | [问题气泡](components/question-bubble/spec.md) · [契约](components/question-bubble/component.json) | 品牌色与主题表面混合，形成稳定的不透明底色。 |
-| 智慧组件 | [智能对话输入框](components/composer/spec.md) · [契约](components/composer/component.json) | 任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。 |
+| 智慧组件 | [智能对话输入框](components/composer/spec.md) · [契约](components/composer/component.json) | 支持附件、草稿清空和排队卡片，含任务与目录锚点、模式与模型下拉及输入引用浮窗。 |
 | 智慧组件 | [欢迎引导卡片](components/guide-card/spec.md) · [契约](components/guide-card/component.json) | 中性默认态与品牌渐变悬浮态。 |
 | 智慧组件 | [智慧能力修饰卡片](components/capability-card/spec.md) · [契约](components/capability-card/component.json) | 以五色渐变勾勒边缘，表面使用主题色。 |
-| 容器与数据展示 | [窗口与设置背板](components/shell/spec.md) · [契约](components/shell/component.json) | 主窗口和弹窗共用渐变与模糊半径。 |
+| 容器与数据展示 | [面板](components/panel/spec.md) · [契约](components/panel/component.json) | 默认有边框，圆角 16 px，头部高 56 px，内容区正文为 14 px。支持无边框变体。 |
+| 容器与数据展示 | [窗口与设置背板](components/shell/spec.md) · [契约](components/shell/component.json) | 仅在用户明确指定时，为主窗口或设置弹窗应用渐变与模糊。 |
 | 容器与数据展示 | [文档卡片](components/document-card/spec.md) · [契约](components/document-card/component.json) | 可读的文件信息与右下角错位纸面。 |
 | 容器与数据展示 | [滚动条](components/scrollbars/spec.md) · [契约](components/scrollbars/component.json) | 原生滚动条与悬浮提示共用圆角滑块。 |
 | 容器与数据展示 | [时间线与内存图色板](components/palettes/spec.md) · [契约](components/palettes/component.json) | 18 个时间线色槽与 18 个内存色槽。 |
 
 ## 接入
 
-按场景复制下面的提示词发给 Agent。
+### 一、通过对话接入
+
+把设计系统仓库地址和任务发给 Agent，适合临时做一个页面、改造已有界面或升级组件库。按任务复制下方提示词。
 
 > [!IMPORTANT]
 > **【替换成设计系统仓库在你电脑本地的完整路径】** 是留给你填写的。已有本地副本时，请把整段占位文字替换为设计系统仓库的实际路径，例如 `D:\Design\MS-Tools-DesignSystem`。只用 GitHub 时，可直接复制，Agent 会把占位文字视为未填写。
 
-### Agent 会从哪里取设计系统
+#### Agent 会从哪里取设计系统
 
 - **项目已经接入**。先查项目固定的包或 Git 提交，按该版本读取规范和组件。
 - **已经下载过设计系统**。填入本地路径后，Agent 会读取那份副本并核对版本。新建或规范化页面时，按项目已固定的版本工作。项目尚未固定版本时，可以使用你指定的本地版本。
 - **只提供 GitHub 地址**。项目已有固定版本时，Agent 按该版本读取。项目尚未固定版本时，可以用你指定的提交，或选定 GitHub 默认分支上的一个提交。Agent 按需获取同一提交的规范、示例、样式和依赖。已有版本包可以直接使用，要自行构建版本包时，可以检出选定的提交。
 - **明确要升级**。Agent 会把现用版本与 GitHub 默认分支的最新提交或指定目标版本对照，在独立目录准备新版，再更新目标项目的设计系统依赖。
 
-### 新建页面
+#### 1.1 新建页面-提示词
 
 > 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，新建页面。页面需求是【填写页面用途和主要内容】。先使用项目固定的版本，其次读取已填写的本地副本，需要时再从 GitHub 获取规范和组件。优先复用主题、组件和组合模式，并给我一个可运行的预览和实际使用的版本。
 
-### 规范化已有页面
+#### 1.2 规范化已有页面-提示词
 
 > 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，改造我提供的现有页面。先使用项目固定的版本，其次读取已填写的本地副本，需要时从 GitHub 获取对应版本。统一配色、字体、间距和控件，保留原有内容、业务逻辑和交互，并验证修改后的页面。
 
-### 跟随组件库更新
+#### 1.3 按最新组件库更新页面-提示词
 
 > 请按 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 或 **【替换成设计系统仓库在你电脑本地的完整路径】** 这个仓库的设计系统规范，升级当前项目。先查项目现用版本，有本地副本时核对其 Git 提交。再从 GitHub 获取默认分支的最新提交或我指定的版本，在独立目录准备新版。更新项目已接入的主题和组件，验证页面，并告诉我更新前后的版本与 Git 提交。
 
-### 用 Skill 接入
+### 二、用 Skill 接入
 
 只需安装 [MS Tools 设计系统 Skill](.agents/skills/ms-tools-design-system/SKILL.md) 的目录，无需克隆整个设计系统仓库。Skill 指导 Agent 选定版本、查阅规范、复用组件和验收页面。组件实现和主题样式在设计系统库中，由项目按需接入。
 
-**首次添加到项目**
+**安装一次**
 
-> 请从 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 获取 `.agents/skills/ms-tools-design-system/` 目录，把它放到当前项目的 `.agents/skills/` 下，并告诉我安装位置。只获取这个目录。
+在 Codex 里打开要使用设计系统的项目，发送这条指令。
 
-多个项目都要使用时，可以把这个目录放到用户主目录下的 `~/.agents/skills/`。同一个项目的团队成员可以把 Skill 随项目提交，让其他人拉取该项目时一并获得。
+> 请把 https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem 中的 `.agents/skills/ms-tools-design-system/` 目录复制到当前项目根目录的同名位置。
 
-**每次使用**
+个人跨项目使用时，可把 `ms-tools-design-system/` 放到用户主目录下的 `~/.agents/skills/`。
 
-在 Codex 里打开目标项目，用 `$ms-tools-design-system` 加上具体任务。
+**安装后即可聚焦任务描述**
 
-> 用 `$ms-tools-design-system` 给当前项目做一个设置页，加入「自动检查更新」开关。沿用项目已有的设计系统版本，按需获取资源，给我可运行的预览和使用的版本。
+安装后，Codex 能发现 Skill，任务符合 Skill 的描述时可以自动调用。想在某次任务中明确指定，可以在提示词里加 `$ms-tools-design-system`。 [Codex 的 Skill 调用方式](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)
 
-其他 Agent 如果没有 `$` 调用方式，可以把「使用 `$ms-tools-design-system`」换成「先读取项目里的 `.agents/skills/ms-tools-design-system/SKILL.md`，再按里面的步骤执行」。
+**如何让团队的 UI 任务默认使用**
 
-### 手动接入
+把 Skill 安装到项目后，在目标项目根目录的 `AGENTS.md` 加上这条规则。Codex 开始在该项目工作时会读取它。 [Codex 的项目规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
+```markdown
+- 新建或修改页面、主题或 UI 组件时，先读取 `.agents/skills/ms-tools-design-system/SKILL.md`，按其中的流程实现和验收。
+```
+
+把 Skill 目录和 `AGENTS.md` 一起提交到目标项目。团队成员拉取后，在 Codex 里直接说「给设置页加一个自动检查更新的开关」即可。
+
+### 三、手动接入
 
 新项目可安装本仓库生成的版本包，或随应用构建固定版本的 CSS 与模块。存量项目可先在局部挂载主题，再逐个替换组件。[查看接入与验收流程](docs/adoption.md)
 

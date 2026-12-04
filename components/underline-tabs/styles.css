@@ -27,7 +27,7 @@ a.msds-underline-tabs__tab {
 .msds-underline-tabs__tab:where(:hover:not(:disabled)) { color: var(--foreground); }
 .msds-underline-tabs__tab:is([aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""])) {
   color: var(--brand-blue);
-  font-weight: var(--font-weight-medium);
+  font-weight: 700;
 }
 .msds-underline-tabs__tab:is([aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]))::after {
   content: "";

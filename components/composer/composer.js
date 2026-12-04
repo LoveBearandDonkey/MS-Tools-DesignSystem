@@ -1,6 +1,9 @@
+import { mountComposerAttachments } from './attachments.js';
+export { mountChatQueue } from './queue.js';
+
 const mounted = new WeakMap();
 
-export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onChoice } = {}) {
+export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onChoice, onPickFiles, maxAttachments = 8 } = {}) {
   if (mounted.has(form)) return mounted.get(form);
   const view = form.ownerDocument.defaultView;
   const input = form.querySelector('[data-composer-input]');
@@ -21,12 +24,20 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
     trigger: wrapper.querySelector('[data-composer-trigger]'),
     popup: wrapper.querySelector('[data-composer-popup]'),
     label: wrapper.querySelector('[data-composer-label]'),
-    options: choices.filter(choice => wrapper.contains(choice))
+    options: [...wrapper.querySelectorAll('[data-composer-choice], [data-composer-pick]')]
   }));
   let state = 'idle';
   let editedDuringResponse = false;
   let lastWidth;
   let openMenu;
+  const attachments = mountComposerAttachments(form, {
+    input, signal, maxAttachments, onPickFiles,
+    beforePick: closeMenu,
+    onChange(edited) {
+      if (edited && state === 'responding') editedDuringResponse = true;
+      syncActions();
+    }
+  });
 
   function closeMenu() {
     if (!openMenu) return;
@@ -41,11 +52,12 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
     openMenu = menu;
     menu.popup.hidden = false;
     menu.trigger.setAttribute('aria-expanded', 'true');
-    (menu.options.find(selected) ?? menu.options[0])?.focus({ preventScroll: true });
+    const options = menu.options.filter(option => !option.disabled);
+    (options.find(selected) ?? options[0] ?? menu.popup).focus({ preventScroll: true });
   }
 
   for (const menu of menus) {
-    const { wrapper, trigger, options } = menu;
+    const { wrapper, trigger } = menu;
     trigger.addEventListener('click', () => {
       if (openMenu === menu) closeMenu();
       else showMenu(menu);
@@ -55,6 +67,7 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
     }, { signal });
     wrapper.addEventListener('keydown', event => {
       const { key } = event;
+      const options = menu.options.filter(option => !option.disabled);
       if (key === 'Escape' && openMenu === menu) {
         event.preventDefault();
         closeMenu();
@@ -73,6 +86,7 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
         showMenu(menu);
         return;
       }
+      if (!options.length) return;
       const current = options.indexOf(event.target);
       const step = key === 'ArrowUp' ? -1 : 1;
       const next = key === 'Home' ? 0 : key === 'End' ? options.length - 1
@@ -92,11 +106,11 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
   }
 
   function syncActions() {
-    const hasInput = Boolean(input.value);
+    const hasInput = Boolean(input.value || attachments?.files.length);
     const emptyAction = { idle: 'send', responding: 'stop', paused: 'resume' };
     const action = hasInput ? 'send' : emptyAction[state];
     const labels = { stop: '停止回答', resume: '继续回答', send: state === 'responding' ? '排队发送' : '发送' };
-    const available = { send: onSend && input.value.trim(), stop: onStop, resume: onResume };
+    const available = { send: onSend && (input.value.trim() || attachments?.files.length), stop: onStop, resume: onResume };
     submit.dataset.action = action;
     submit.title = labels[action];
     submit.setAttribute('aria-label', labels[action]);
@@ -134,8 +148,11 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
     }
     const selection = Object.fromEntries(choices.filter(selected)
       .map(choice => [choice.dataset.composerChoice, choice.value]));
-    const accepted = onSend({ ...selection, message: input.value.trim(), queued: state === 'responding' });
+    const payload = { ...selection, message: input.value.trim(), queued: state === 'responding' };
+    if (attachments) payload.attachments = [...attachments.files];
+    const accepted = onSend(payload);
     if (accepted === false) return;
+    attachments?.setFiles([], false);
     setValue('');
     input.focus({ preventScroll: true });
   }, { signal });
@@ -148,9 +165,10 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
   input.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
     event.preventDefault();
-    if (input.value.trim() && !submit.disabled) form.requestSubmit(submit);
+    if (submit.dataset.action === 'send' && !submit.disabled) form.requestSubmit(submit);
   }, { signal });
   clear?.addEventListener('click', () => {
+    attachments?.setFiles([]);
     setValue('');
     input.scrollTop = 0;
     input.focus();
@@ -187,10 +205,12 @@ export function mountChatComposer(form, { onSend, onStop, onResume, onVoice, onC
   const controller = {
     setState,
     setValue,
+    setAttachments(files) { attachments?.setFiles(files); },
     destroy() {
       if (mounted.get(form) !== controller) return;
       closeMenu();
       events.abort();
+      attachments?.destroy();
       observer.disconnect();
       input.style.removeProperty('height');
       form.removeAttribute('data-flowing');

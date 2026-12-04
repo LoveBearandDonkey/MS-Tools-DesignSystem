@@ -236,7 +236,7 @@ if (!checkOnly) {
   fs.mkdirSync(dist);
   fs.writeFileSync(local('dist', 'index.html'), renderPreview('./', './preview/'));
   fs.mkdirSync(local('dist', 'preview'));
-  for (const file of ['index.html', 'symbol.html', 'preview.css', 'preview.js', 'site-header.css', 'site-theme.js']) {
+  for (const file of ['index.html', 'symbol.html', 'preview.css', 'preview.js', 'site-header.css', 'site-theme.js', 'example.png']) {
     fs.copyFileSync(local('preview', file), local('dist', 'preview', file));
   }
   const distHeaderFont = local('dist', 'preview', headerFont);

@@ -14,8 +14,8 @@
       "窄屏堆叠"
     ],
     "dependencies": [
-      "shell",
-      "selection",
+      "panel",
+      "choice-card",
       "tags",
       "scrollbars"
     ],

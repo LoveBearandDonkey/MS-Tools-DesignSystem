@@ -1,6 +1,6 @@
 import { attachOverlayScrollbar } from '../components/scrollbars/overlay.js';
 import { traceColorForName } from '../components/palettes/trace.js';
-import { mountChatComposer } from '../components/composer/composer.js';
+import { mountChatComposer, mountChatQueue } from '../components/composer/composer.js';
 import { mountSliderInput } from '../components/slider-input/slider-input.js';
 import { mountNumberInput } from '../components/number-input/number-input.js';
 
@@ -258,11 +258,12 @@ function mountComposerContext(form) {
   const picker = form.querySelector('[data-preview-composer-picker]');
   const list = picker.querySelector('[role="listbox"]');
   const empty = picker.querySelector('[data-preview-composer-empty]');
-  const task = form.querySelector('[data-preview-task]');
-  const addDirectory = form.querySelector('[data-preview-directory-add]');
-  const directory = form.querySelector('[data-preview-directory-chip]');
-  const directoryName = form.querySelector('[data-preview-directory-name]');
-  const directoryPopup = form.querySelector('[data-preview-directory-popup]');
+  const context = form.parentElement.querySelector('.msds-chat-composer__context');
+  const task = context.querySelector('[data-preview-task]');
+  const addDirectory = context.querySelector('[data-preview-directory-add]');
+  const directory = context.querySelector('[data-preview-directory-chip]');
+  const directoryName = context.querySelector('[data-preview-directory-name]');
+  const directoryPopup = context.querySelector('[data-preview-directory-popup]');
   const placeholder = input.placeholder;
   const references = new Set(Object.entries(composerReferences).flatMap(([prefix, { entries }]) =>
     entries.map(entry => composerReference(prefix, entry))));
@@ -434,18 +435,30 @@ function mountComposerContext(form) {
 }
 
 for (const form of document.querySelectorAll('[data-preview-composer]')) {
-  const queue = form.parentElement.querySelector('[data-preview-composer-queue]');
+  const queueElement = form.closest('.composer-example').querySelector('[data-preview-composer-queue]');
+  const input = form.querySelector('[data-composer-input]');
   const syncContext = mountComposerContext(form);
-  let waiting = 0;
+  const waiting = [];
+  let nextId = 0;
   let turnTimer;
+  let pickImage = true;
   const composer = mountChatComposer(form, {
-    onSend({ queued }) {
-      if (queued) {
-        waiting++;
-        renderQueue();
-      } else {
-        startTurn();
+    async onPickFiles({ signal }) {
+      if (!pickImage) {
+        pickImage = true;
+        return [new File([], 'ascend_mindspeed_deepseek_v4_flash_pretrain.profile_20250816123317.sh', { type: 'text/x-shellscript' })];
       }
+      const response = await fetch(new URL('./example.png', import.meta.url), { signal });
+      if (!response.ok) throw new Error('Could not load the example image');
+      const image = await response.blob();
+      pickImage = false;
+      return [new File([image], 'example.png', { type: 'image/png' })];
+    },
+    onSend(draft) {
+      if (draft.queued) {
+        waiting.push({ ...draft, id: ++nextId });
+        queue.setItems(waiting);
+      } else startTurn();
     },
     onStop() {
       clearTimeout(turnTimer);
@@ -453,24 +466,43 @@ for (const form of document.querySelectorAll('[data-preview-composer]')) {
     },
     onResume: startTurn
   });
+  const queue = mountChatQueue(queueElement, {
+    focusFallback: input,
+    onClear() {
+      waiting.length = 0;
+      queue.setItems(waiting);
+      input.focus({ preventScroll: true });
+    },
+    onAction(action, id) {
+      const [draft] = waiting.splice(waiting.findIndex(item => item.id === id), 1);
+      queue.setItems(waiting);
+      if (action === 'send') startTurn();
+      if (action === 'edit') {
+        composer.setValue(draft.message);
+        composer.setAttachments(draft.attachments);
+        syncContext();
+        input.focus({ preventScroll: true });
+      }
+    },
+    onMove(id, index) {
+      const [draft] = waiting.splice(waiting.findIndex(item => item.id === id), 1);
+      waiting.splice(index, 0, draft);
+      queue.setItems(waiting);
+    }
+  });
   form.addEventListener('submit', syncContext);
   form.querySelector('[data-composer-clear]').addEventListener('click', syncContext);
-
-  function renderQueue() {
-    queue.textContent = waiting ? waiting + ' 条排队消息' : '';
-    queue.hidden = !waiting;
-  }
 
   function startTurn() {
     clearTimeout(turnTimer);
     composer.setState('responding');
     turnTimer = setTimeout(() => {
-      if (!waiting) {
+      if (!waiting.length) {
         composer.setState('idle');
         return;
       }
-      waiting--;
-      renderQueue();
+      waiting.shift();
+      queue.setItems(waiting);
       startTurn();
     }, 6500);
   }

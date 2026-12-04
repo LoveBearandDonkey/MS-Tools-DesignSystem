@@ -20,13 +20,19 @@ export function mountTuningWorkbench(root, directories, { onSelect } = {}) {
   function choices(slot, group, items, selected) {
     const rows = items.map(item => {
       const label = doc.createElement('label');
-      label.className = 'msds-radio';
+      label.className = 'msds-choice-card';
       const input = doc.createElement('input');
       input.type = 'radio';
       input.name = instance + '-' + group;
       input.value = item.id;
       input.checked = item === selected;
-      label.append(input, doc.createTextNode(item.name));
+      const body = doc.createElement('span');
+      body.className = 'msds-choice-card__body';
+      const name = doc.createElement('span');
+      name.className = 'msds-choice-card__name';
+      name.textContent = item.name;
+      body.append(name);
+      label.append(input, body);
       return label;
     });
     slots[slot].replaceChildren(...rows);

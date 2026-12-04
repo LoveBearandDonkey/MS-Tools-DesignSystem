@@ -12,6 +12,10 @@
 
 需要目录、运行记录和详情联动时，先看 [调优工作台](../patterns/tuning-workbench/spec.md)。其 `pattern.json` 描述组件依赖、状态和公开 API。单个控件或卡片可直接查对应的 `component.json`，核对结构要求、宿主职责和状态，再看示例。
 
+在宿主的页面、窗口和设置弹窗容器上设置 `background: var(--surface-1)`。计算和新无限主题为白色，追光为深色。用户明确指定渐变或磨砂背板时，使用[窗口与设置背板](../components/shell/spec.md)。表单单选优先使用[卡片选择](../components/choice-card/spec.md)。
+
+工作台的导航、详情和设置区按[面板规范](../principles/panels.md)组织。使用 `.msds-panel` 接入默认样式，使用 `.msds-panel--borderless` 取消外侧边框。
+
 ## 新项目
 
 1. 从页面入口加载共享样式，在根元素或应用容器上设置 `data-ms-theme="calc"`。如需主题切换，写入 `calc`、`infinite`、`chase` 中的一个值。

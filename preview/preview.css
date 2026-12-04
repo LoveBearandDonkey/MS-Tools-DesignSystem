@@ -7,7 +7,7 @@
   --preview-header-purple: var(--brand-purple);
   --cann-header-gradient: linear-gradient(90deg, var(--preview-accent), var(--preview-header-purple), var(--preview-accent));
   --preview-header-height: 96px;
-  background: var(--surface-2);
+  background: var(--preview-paper);
   color: var(--preview-ink);
   font: 1rem / 1.55 var(--font-sans);
   scroll-padding-top: calc(var(--preview-header-height) + 1rem);
@@ -202,11 +202,10 @@ h2 { font-size: 1.65rem; }
   border: 0;
 }
 .example-choice-group legend { padding: 0; margin-block-end: 8px; font-size: .875rem; }
-.composer-example__queue { margin: 0 0 8px; color: var(--preview-muted); font-size: .8rem; }
-.catalog-card:has(.msds-chat-composer :is(.msds-chat-composer__popup, .msds-chat-composer__directory-popup):not([hidden])) {
+.composer-example { min-inline-size: 0; }
+.catalog-card:has(:is(.msds-chat-composer__popup, .msds-chat-composer__directory-popup, .msds-chat-composer__attachment-tooltip):not([hidden])) {
   z-index: 1;
 }
-.composer-example .msds-chat-composer__settings { column-gap: 0; }
 .shell-example { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; padding: .65rem .75rem; }
 .shell-example strong { grid-column: 1 / -1; margin-bottom: .5rem; }
 .shell-example .msds-shell__panel { padding: .55rem; }

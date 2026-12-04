@@ -1,10 +1,10 @@
 {
-  "order": 44,
+  "order": 39,
   "category": "操作与输入",
   "name": "卡片选择",
-  "summary": "左对齐的单选与多选卡片，支持三种内容布局。",
+  "summary": "单选的首选样式，也支持多选和三种内容布局。",
   "contract": {
-    "useWhen": "直接展示任务场景、框架或采集目标等选项时。",
+    "useWhen": "直接展示单选项时优先使用，也可用于多选任务场景、框架或采集目标。",
     "requires": "使用 label.msds-choice-card 包裹一个原生 radio 或 .msds-checkbox__input。内容使用 .msds-choice-card__name，按需添加图标及描述。",
     "hostOwns": "定义卡片网格、表单字段和选中后应用的业务配置。",
     "states": ["默认", "悬浮", "选中", "键盘聚焦", "禁用"],

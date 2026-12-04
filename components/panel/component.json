@@ -1,0 +1,14 @@
+{
+  "order": 89,
+  "category": "容器与数据展示",
+  "name": "面板",
+  "summary": "默认有边框，圆角 16 px，头部高 56 px，内容区正文为 14 px。支持无边框变体。",
+  "contract": {
+    "useWhen": "组织工作台中的导航、详情或设置等独立区域时。",
+    "requires": "容器使用 .msds-panel，头部使用 .msds-panel__header，标题使用 .msds-panel-title，头部下方的内容区使用 .msds-panel__body。添加 .msds-panel--borderless 可取消边框。",
+    "hostOwns": "面板内容、标题层级、区域之间的布局和面板内的交互。",
+    "states": ["默认有边框", "无边框"],
+    "dependencies": [],
+    "api": []
+  }
+}

@@ -2,19 +2,21 @@
   "order": 55,
   "category": "智慧组件",
   "name": "智能对话输入框",
-  "summary": "任务与目录锚点、模式与模型下拉、输入引用浮窗，以及随回答状态切换的发送操作。",
+  "summary": "支持附件、草稿清空和排队卡片，含任务与目录锚点、模式与模型下拉及输入引用浮窗。",
   "contract": {
     "useWhen": "助手需要多行输入、模式或模型选择，以及发送、停止和继续回答时。",
-    "requires": "复用 .msds-chat-composer 表单和数据槽位，调用 mountChatComposer 挂载。",
-    "hostOwns": "模型、指令与上下文、语音输入、消息队列、回答生命周期和错误反馈。",
+    "requires": "复用 .msds-chat-composer 表单和数据槽位，调用 mountChatComposer 挂载。上下文行位于表单下方，和表单共用 .msds-chat-composer-group。队列挂载在该容器上方。",
+    "hostOwns": "模型、指令与上下文、附件上传、语音输入、消息队列、回答生命周期和请求错误反馈。",
     "states": [
       "空输入与禁用发送",
       "聚焦淡影",
       "六行封顶",
       "模式与模型下拉",
       "上下文锚点与引用浮窗",
+      "选择、预览和移除附件",
+      "清空草稿",
       "回答流光",
-      "排队发送",
+      "排队发送与可折叠队列",
       "停止与继续"
     ],
     "dependencies": [],
@@ -22,7 +24,12 @@
       {
         "entry": "./composer",
         "name": "mountChatComposer",
-        "signature": "mountChatComposer(form, options) → { setState, setValue, destroy }"
+        "signature": "mountChatComposer(form, options) → { setState, setValue, setAttachments, destroy }"
+      },
+      {
+        "entry": "./composer",
+        "name": "mountChatQueue",
+        "signature": "mountChatQueue(root, options) → { setItems, destroy }"
       }
     ]
   }
