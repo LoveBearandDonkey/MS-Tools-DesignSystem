@@ -82,15 +82,18 @@ const themeButtons = manifest.themes.map(theme => '<button class="msds-mini-tabs
     escapeHTML(theme.id) + '" aria-pressed="' +
     String(theme.id === manifest.default) + '">' + escapeHTML(theme.name) + '</button>').join('');
 const themeActions = '        <div class="msds-mini-tabs" role="group" aria-label="主题">' + themeButtons + '</div>';
-const catalogUrl = 'https://lovebearanddonkey.github.io/AI-Development-Toolchain/catalog.html';
+const toolchainUrl = 'https://lovebearanddonkey.github.io/AI-Development-Toolchain/';
+const performanceHref = new URL('msInsight/performance-analysis-architecture/性能分析体验设计支撑架构.html', toolchainUrl).href;
 const designUrl = 'https://lovebearanddonkey.github.io/MS-Tools-DesignSystem/';
 const symbolAssetFolder = 'Symbol/business-totems/';
 const headerFont = 'fonts/HarmonyOS_Sans_SC_Bold.ttf';
 
 function renderSiteHeader({ current, designHref, symbolHref, actions = themeActions, catalog = false }) {
   const isCurrent = (page, value = 'page') => current === page ? ' aria-current="' + value + '"' : '';
+  const toolchainPath = catalog ? '' : toolchainUrl;
   return render(headerTemplate, {
-    catalogHref: catalog ? 'catalog.html' : catalogUrl,
+    catalogHref: toolchainPath + 'catalog.html',
+    performanceHref, toolchainPath,
     designHref, symbolHref, actions,
     catalogCurrent: isCurrent('catalog'),
     designCurrent: current === 'pattern' ? ' aria-current="true"' : isCurrent('design'),

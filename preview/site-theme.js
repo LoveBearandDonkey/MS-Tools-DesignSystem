@@ -1,10 +1,18 @@
 (() => {
   const root = document.documentElement;
+  const header = document.querySelector('.cann-topbar');
   const buttons = [...document.querySelectorAll('[data-theme-choice]')];
   const links = document.querySelectorAll('[data-preview-theme-link]');
   const defaultTheme = root.dataset.msTheme;
   const storageKey = 'ms-tools-design-system.theme';
   const aliases = JSON.parse(document.querySelector('#theme-aliases').textContent);
+
+  function updateHeaderHeight() {
+    root.style.setProperty('--preview-header-height', `${header.offsetHeight}px`);
+  }
+
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
 
   function storedTheme() {
     try { return localStorage.getItem(storageKey); } catch { return null; }
