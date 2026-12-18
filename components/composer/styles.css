@@ -29,6 +29,9 @@
   border-radius: 24px;
   background: var(--card-neutral-bg);
 }
+.msds-chat-composer-group:has(> .msds-chat-composer__context:not([hidden])) > .msds-chat-composer {
+  --msds-chat-composer-context-shadow: 0 8px 16px -8px rgb(0 0 0 / var(--msds-chat-composer-context-shadow-opacity, 16%));
+}
 .msds-chat-composer {
   --msds-chat-composer-border-width: 1px;
   --msds-chat-composer-flow-opacity: 1;
@@ -40,14 +43,16 @@
   border-color: var(--border-line);
   border-radius: 24px;
   background: var(--surface-1) padding-box;
+  box-shadow: var(--msds-chat-composer-context-shadow, none);
 }
 :where([data-ms-theme="chase"]) .msds-chat-composer {
+  --msds-chat-composer-context-shadow-opacity: 32%;
   --msds-chat-composer-flow-opacity: .24;
   border-color: rgb(255 255 255 / 12%);
 }
 .msds-chat-composer:focus-within {
   border-color: transparent;
-  box-shadow: var(--composer-focus-shadow);
+  box-shadow: var(--msds-chat-composer-context-shadow, 0 0 transparent), var(--composer-focus-shadow);
 }
 .msds-chat-composer:focus-within::before {
   content: "";
