@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./preview.css">
   <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
   <script defer src="./site-theme.js"></script>
+  <script defer src="./sidebar.js"></script>
   <style>
     .symbol-page {
       max-inline-size: 1200px;
@@ -84,78 +85,129 @@
         <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/msInsight/performance-analysis-architecture/%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E4%BD%93%E9%AA%8C%E8%AE%BE%E8%AE%A1%E6%94%AF%E6%92%91%E6%9E%B6%E6%9E%84.html">性能专区</a>
         <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/仿真专区.html">仿真专区</a>
         <a class="msds-underline-tabs__tab" href="https://lovebearanddonkey.github.io/AI-Development-Toolchain/训练加速专区.html">训练加速</a>
-        <a class="msds-underline-tabs__tab" href="./index.html" data-preview-theme-link>设计系统</a>
-        <a class="msds-underline-tabs__tab" href="#main" aria-current="page" data-preview-theme-link>symbol</a>
+        <a class="msds-underline-tabs__tab" href="./index.html" aria-current="true" data-preview-theme-link>设计系统</a>
       </nav>
       <div class="cann-actions">
         <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
       </div>
     </div>
   </header>
-  <main id="main" class="symbol-page">
-    <h1 class="symbol-title">symbol</h1>
-    <ul class="gallery" aria-label="业务图腾素材">
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/training.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">训练</span>
-          <span class="keywords">数据迭代 · 反馈收敛</span>
+  <div class="page">
+    <aside class="sidebar">
+      <nav aria-label="设计系统目录">
+        <a href="./index.html#main" data-preview-theme-link>设计系统</a>
+        <a href="./index.html#principles" data-preview-theme-link>设计原则</a>
+        <a href="./index.html#theme-palette" data-preview-theme-link>主题色板</a>
+        <a href="./index.html#typography" data-preview-theme-link>字体</a>
+        <a href="./index.html#patterns" data-preview-theme-link>组合模式</a>
+        <div class="component-nav">
+          <div class="component-nav-heading">
+            <a href="./index.html#components" data-preview-theme-link>组件库</a>
+            <button class="component-nav-toggle" type="button" aria-expanded="true"
+              aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+          </div>
+          <div id="component-nav-links">
+            <div class="component-nav-group">
+              <a class="category-nav-link" href="./index.html#category-buttons" data-preview-theme-link>操作与输入</a>
+              <a class="component-nav-link" href="./index.html#buttons" data-preview-theme-link>按钮</a>
+              <a class="component-nav-link" href="./index.html#tags" data-preview-theme-link>品牌标签</a>
+              <a class="component-nav-link" href="./index.html#choice-card" data-preview-theme-link>卡片选择</a>
+              <a class="component-nav-link" href="./index.html#selection" data-preview-theme-link>Radio 单选框</a>
+              <a class="component-nav-link" href="./index.html#capsule-tabs" data-preview-theme-link>胶囊页签</a>
+              <a class="component-nav-link" href="./index.html#underline-tabs" data-preview-theme-link>下划线页签</a>
+              <a class="component-nav-link" href="./index.html#switch" data-preview-theme-link>开关</a>
+              <a class="component-nav-link" href="./index.html#slider-input" data-preview-theme-link>滑动数字输入</a>
+              <a class="component-nav-link" href="./index.html#mini-tabs" data-preview-theme-link>Mini页签</a>
+              <a class="component-nav-link" href="./index.html#choice-block" data-preview-theme-link>选块表单</a>
+              <a class="component-nav-link" href="./index.html#number-input" data-preview-theme-link>数字输入框</a>
+              <a class="component-nav-link" href="./index.html#checkbox" data-preview-theme-link>Checkbox 多选框</a>
+            </div>
+            <div class="component-nav-group">
+              <a class="category-nav-link" href="./index.html#category-question-bubble" data-preview-theme-link>智慧组件</a>
+              <a class="component-nav-link" href="./index.html#question-bubble" data-preview-theme-link>问题气泡</a>
+              <a class="component-nav-link" href="./index.html#composer" data-preview-theme-link>智能对话输入框</a>
+              <a class="component-nav-link" href="./index.html#guide-card" data-preview-theme-link>欢迎引导卡片</a>
+              <a class="component-nav-link" href="./index.html#capability-card" data-preview-theme-link>智慧能力修饰卡片</a>
+            </div>
+            <div class="component-nav-group">
+              <a class="category-nav-link" href="./index.html#category-panel" data-preview-theme-link>容器与数据展示</a>
+              <a class="component-nav-link" href="./index.html#panel" data-preview-theme-link>面板</a>
+              <a class="component-nav-link" href="./index.html#shell" data-preview-theme-link>窗口与设置背板</a>
+              <a class="component-nav-link" href="./index.html#document-card" data-preview-theme-link>文档卡片</a>
+              <a class="component-nav-link" href="./index.html#scrollbars" data-preview-theme-link>滚动条</a>
+              <a class="component-nav-link" href="./index.html#palettes" data-preview-theme-link>时间线与内存图色板</a>
+            </div>
+          </div>
         </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/inference.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">推理</span>
-          <span class="keywords">请求输入 · 逐步输出</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/performance.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">性能</span>
-          <span class="keywords">时间轴 · 峰值与瓶颈</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/collection.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">采集</span>
-          <span class="keywords">多源采样 · 记录汇聚</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/optimization.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">寻优</span>
-          <span class="keywords">参数空间 · 目标搜索</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/operator.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">算子</span>
-          <span class="keywords">张量分块 · 局部计算</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/large-model.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">大模型</span>
-          <span class="keywords">多层表示 · 高维关联</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="../Symbol/business-totems/simulation.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">仿真</span>
-          <span class="keywords">虚拟工况 · 响应曲面</span>
-        </div>
-      </li>
-    </ul>
-    <p class="controls">
-      统一画布 <code>192 × 192</code>。内联 SVG 时，可用 <code>--totem-ink</code> 调主线颜色，
-      <code>--totem-accent</code> 调强调色，<code>--totem-width</code> 调线宽。
-    </p>
-  </main>
+        <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem#接入">项目接入</a>
+        <a href="./symbol.html" aria-current="page" data-preview-theme-link>symbol</a>
+      </nav>
+    </aside>
+    <main id="main" class="symbol-page">
+      <h1 class="symbol-title">symbol</h1>
+      <ul class="gallery" aria-label="业务图腾素材">
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/training.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">训练</span>
+            <span class="keywords">数据迭代 · 反馈收敛</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/inference.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">推理</span>
+            <span class="keywords">请求输入 · 逐步输出</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/performance.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">性能</span>
+            <span class="keywords">时间轴 · 峰值与瓶颈</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/collection.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">采集</span>
+            <span class="keywords">多源采样 · 记录汇聚</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/optimization.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">寻优</span>
+            <span class="keywords">参数空间 · 目标搜索</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/operator.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">算子</span>
+            <span class="keywords">张量分块 · 局部计算</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/large-model.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">大模型</span>
+            <span class="keywords">多层表示 · 高维关联</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="../Symbol/business-totems/simulation.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">仿真</span>
+            <span class="keywords">虚拟工况 · 响应曲面</span>
+          </div>
+        </li>
+      </ul>
+      <p class="controls">
+        统一画布 <code>192 × 192</code>。内联 SVG 时，可用 <code>--totem-ink</code> 调主线颜色，
+        <code>--totem-accent</code> 调强调色，<code>--totem-width</code> 调线宽。
+      </p>
+    </main>
+  </div>
 </body>
 </html>

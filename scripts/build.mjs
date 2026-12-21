@@ -88,16 +88,15 @@ const designUrl = 'https://lovebearanddonkey.github.io/MS-Tools-DesignSystem/';
 const symbolAssetFolder = 'Symbol/business-totems/';
 const headerFont = 'fonts/HarmonyOS_Sans_SC_Bold.ttf';
 
-function renderSiteHeader({ current, designHref, symbolHref, actions = themeActions, catalog = false }) {
+function renderSiteHeader({ current, designHref, actions = themeActions, catalog = false }) {
   const isCurrent = (page, value = 'page') => current === page ? ' aria-current="' + value + '"' : '';
   const toolchainPath = catalog ? '' : toolchainUrl;
   return render(headerTemplate, {
     catalogHref: toolchainPath + 'catalog.html',
     performanceHref, toolchainPath,
-    designHref, symbolHref, actions,
+    designHref, actions,
     catalogCurrent: isCurrent('catalog'),
-    designCurrent: current === 'pattern' ? ' aria-current="true"' : isCurrent('design'),
-    symbolCurrent: isCurrent('symbol'),
+    designCurrent: ['pattern', 'symbol'].includes(current) ? ' aria-current="true"' : isCurrent('design'),
     navAttributes: catalog ? ' data-ms-theme="chase"' : '',
     themeLink: catalog ? '' : ' data-preview-theme-link'
   });
@@ -113,7 +112,7 @@ function catalogHeaderFiles(directory) {
   if (!actionBlock) throw new Error('Missing shared site header markers: ' + page);
 
   const content = renderSiteHeader({
-    current: 'catalog', designHref: designUrl, symbolHref: designUrl + 'preview/symbol.html',
+    current: 'catalog', designHref: designUrl,
     actions: actionBlock, catalog: true
   });
   return [
@@ -123,6 +122,26 @@ function catalogHeaderFiles(directory) {
     [path.resolve(root, directory, 'catalog', headerFont), fs.readFileSync(local('preview', headerFont))],
     [path.resolve(root, directory, 'catalog/fonts/LICENSE_HarmonyOS_Sans.txt'), read('themes', 'fonts', 'LICENSE_HarmonyOS_Sans.txt')]
   ];
+}
+
+const sidebarTemplate = read('scripts', 'sidebar.template.html').trimEnd();
+
+function renderSidebar(previewPath, indexPath = '') {
+  const themeLink = indexPath ? ' data-preview-theme-link' : '';
+  const componentNav = [...categories].map(([name, category]) => {
+    const links = category.components.map(({ id, name }) =>
+      '              <a class="component-nav-link" href="' + indexPath + '#' + id + '"' +
+      themeLink + '>' + escapeHTML(name) + '</a>').join('\n');
+    return '            <div class="component-nav-group">\n' +
+      '              <a class="category-nav-link" href="' + indexPath + '#' + category.id + '"' +
+      themeLink + '>' + escapeHTML(name) + '</a>\n' + links + '\n            </div>';
+  }).join('\n');
+  return render(sidebarTemplate, {
+    componentNav, indexPath, themeLink,
+    repository: sharedPreviewContent.repository,
+    symbolHref: previewPath + 'symbol.html',
+    symbolCurrent: indexPath ? ' aria-current="page"' : ''
+  });
 }
 
 function renderCardDetails(href, label, { carryTheme } = {}) {
@@ -149,11 +168,9 @@ const previewContent = {
     return '<article class="catalog-card principle"><h3>' + escapeHTML(name) + '</h3>' +
       detail + renderCardDetails(href, name) + '</article>';
   }).join('\n'),
-  categoryNav: [...categories].map(([name, category]) =>
-    '<a class="subnav" href="#' + category.id + '">' + escapeHTML(name) + '</a>').join('\n'),
   componentCount: components.length,
   components: [...categories].map(([name, category]) => '<section class="category" id="' + category.id +
-    '"><h3>' + escapeHTML(name) + '</h3><div class="component-grid">\n' +
+    '"><h3>' + escapeHTML(name) + '</h3><div class="component-list">\n' +
     category.components.map(item => {
       const href = repo + '/blob/HEAD/components/' + item.id + '/spec.md';
       return '<article class="catalog-card component" id="' + item.id + '"><header><h4>' +
@@ -173,7 +190,8 @@ function renderPreview(rootPath, previewPath) {
   }).join('\n');
   return render(previewTemplate, {
     ...previewContent, rootPath, previewPath,
-    header: renderSiteHeader({ current: 'design', designHref: '#main', symbolHref: previewPath + 'symbol.html' }),
+    header: renderSiteHeader({ current: 'design', designHref: '#main' }),
+    sidebar: renderSidebar(previewPath),
     patterns: '<section id="patterns" class="patterns" aria-labelledby="patterns-title">' +
       '<h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid">' + cards + '</div></section>'
   });
@@ -184,9 +202,7 @@ const generatedPatternNote = '<!-- 由 scripts/build.mjs 生成。 -->\n';
 const patternPages = new Map(patterns.map(item => [item.id + '.html',
   generatedPatternNote + render(patternTemplate, {
     ...sharedPreviewContent,
-    header: renderSiteHeader({
-      current: 'pattern', designHref: '../index.html#patterns', symbolHref: '../symbol.html'
-    }),
+    header: renderSiteHeader({ current: 'pattern', designHref: '../index.html#patterns' }),
     id: item.id, name: escapeHTML(item.name), summary: escapeHTML(item.summary), example: item.example,
     rootPath: '../../', previewPath: '../', patternPath: '../../patterns/' + item.id + '/'
   })
@@ -205,7 +221,8 @@ const symbolPage = '<!-- 由 scripts/build.mjs 从 scripts/symbol.template.html 
   render(read('scripts', 'symbol.template.html'), {
     ...sharedPreviewContent,
     rootPath: '../', previewPath: './', assetPath: '../' + symbolAssetFolder,
-    header: renderSiteHeader({ current: 'symbol', designHref: './index.html', symbolHref: '#main' })
+    header: renderSiteHeader({ current: 'symbol', designHref: './index.html' }),
+    sidebar: renderSidebar('./', './index.html')
   });
 const catalogArg = process.argv.find(arg => arg.startsWith('--catalog-dir='));
 const generatedFiles = [
@@ -239,7 +256,7 @@ if (!checkOnly) {
   fs.mkdirSync(dist);
   fs.writeFileSync(local('dist', 'index.html'), renderPreview('./', './preview/'));
   fs.mkdirSync(local('dist', 'preview'));
-  for (const file of ['index.html', 'symbol.html', 'preview.css', 'preview.js', 'site-header.css', 'site-theme.js', 'example.png']) {
+  for (const file of ['index.html', 'symbol.html', 'preview.css', 'preview.js', 'sidebar.js', 'site-header.css', 'site-theme.js', 'example.png']) {
     fs.copyFileSync(local('preview', file), local('dist', 'preview', file));
   }
   const distHeaderFont = local('dist', 'preview', headerFont);

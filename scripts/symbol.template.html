@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="{{previewPath}}preview.css">
   <script type="application/json" id="theme-aliases">{{aliases}}</script>
   <script defer src="{{previewPath}}site-theme.js"></script>
+  <script defer src="{{previewPath}}sidebar.js"></script>
   <style>
     .symbol-page {
       max-inline-size: 1200px;
@@ -74,70 +75,73 @@
 <body>
   <a class="skip-link" href="#main">跳到内容</a>
 {{header}}
-  <main id="main" class="symbol-page">
-    <h1 class="symbol-title">symbol</h1>
-    <ul class="gallery" aria-label="业务图腾素材">
-      <li>
-        <span class="art"><img src="{{assetPath}}training.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">训练</span>
-          <span class="keywords">数据迭代 · 反馈收敛</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}inference.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">推理</span>
-          <span class="keywords">请求输入 · 逐步输出</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}performance.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">性能</span>
-          <span class="keywords">时间轴 · 峰值与瓶颈</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}collection.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">采集</span>
-          <span class="keywords">多源采样 · 记录汇聚</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}optimization.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">寻优</span>
-          <span class="keywords">参数空间 · 目标搜索</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}operator.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">算子</span>
-          <span class="keywords">张量分块 · 局部计算</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}large-model.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">大模型</span>
-          <span class="keywords">多层表示 · 高维关联</span>
-        </div>
-      </li>
-      <li>
-        <span class="art"><img src="{{assetPath}}simulation.svg" alt="" width="192" height="192"></span>
-        <div class="caption">
-          <span class="name">仿真</span>
-          <span class="keywords">虚拟工况 · 响应曲面</span>
-        </div>
-      </li>
-    </ul>
-    <p class="controls">
-      统一画布 <code>192 × 192</code>。内联 SVG 时，可用 <code>--totem-ink</code> 调主线颜色，
-      <code>--totem-accent</code> 调强调色，<code>--totem-width</code> 调线宽。
-    </p>
-  </main>
+  <div class="page">
+{{sidebar}}
+    <main id="main" class="symbol-page">
+      <h1 class="symbol-title">symbol</h1>
+      <ul class="gallery" aria-label="业务图腾素材">
+        <li>
+          <span class="art"><img src="{{assetPath}}training.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">训练</span>
+            <span class="keywords">数据迭代 · 反馈收敛</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}inference.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">推理</span>
+            <span class="keywords">请求输入 · 逐步输出</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}performance.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">性能</span>
+            <span class="keywords">时间轴 · 峰值与瓶颈</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}collection.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">采集</span>
+            <span class="keywords">多源采样 · 记录汇聚</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}optimization.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">寻优</span>
+            <span class="keywords">参数空间 · 目标搜索</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}operator.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">算子</span>
+            <span class="keywords">张量分块 · 局部计算</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}large-model.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">大模型</span>
+            <span class="keywords">多层表示 · 高维关联</span>
+          </div>
+        </li>
+        <li>
+          <span class="art"><img src="{{assetPath}}simulation.svg" alt="" width="192" height="192"></span>
+          <div class="caption">
+            <span class="name">仿真</span>
+            <span class="keywords">虚拟工况 · 响应曲面</span>
+          </div>
+        </li>
+      </ul>
+      <p class="controls">
+        统一画布 <code>192 × 192</code>。内联 SVG 时，可用 <code>--totem-ink</code> 调主线颜色，
+        <code>--totem-accent</code> 调强调色，<code>--totem-width</code> 调线宽。
+      </p>
+    </main>
+  </div>
 </body>
 </html>

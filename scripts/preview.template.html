@@ -10,24 +10,14 @@
   <link rel="stylesheet" href="{{previewPath}}preview.css">
   <script type="application/json" id="theme-aliases">{{aliases}}</script>
   <script defer src="{{previewPath}}site-theme.js"></script>
+  <script defer src="{{previewPath}}sidebar.js"></script>
   <script type="module" src="{{previewPath}}preview.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到内容</a>
 {{header}}
   <div class="page">
-    <aside class="sidebar">
-      <nav aria-label="内容目录">
-        <a href="#main">设计系统</a>
-        <a href="#principles">设计原则</a>
-        <a href="#theme-palette">主题色板</a>
-        <a href="#typography">字体</a>
-        <a href="#patterns">组合模式</a>
-        <a href="#components">组件库</a>
-        {{categoryNav}}
-        <a href="{{repository}}#接入">项目接入</a>
-      </nav>
-    </aside>
+{{sidebar}}
     <main id="main">
       <section class="hero" aria-labelledby="title">
         <div class="hero-copy">

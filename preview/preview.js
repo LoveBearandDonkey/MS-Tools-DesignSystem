@@ -36,40 +36,6 @@ for (const element of document.querySelectorAll('[data-preview-slider-input]')) 
 
 const root = document.documentElement;
 const fontFamilies = document.querySelectorAll('[data-font-family]');
-const sidebarSections = [...document.querySelectorAll('.sidebar nav a[href^="#"]')]
-  .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
-  .filter(({ section }) => section);
-
-if (sidebarSections.length) {
-  let activeLink;
-  let pendingFrame;
-
-  function updateSidebarSection() {
-    pendingFrame = undefined;
-    const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop);
-    const readingLine = scrollPadding + 2;
-    const atBottom = window.scrollY + root.clientHeight >= root.scrollHeight - 1;
-    const active = atBottom ? sidebarSections.at(-1) : sidebarSections.findLast(({ section }) =>
-      section.getBoundingClientRect().top <= readingLine
-    ) ?? sidebarSections[0];
-
-    if (active.link === activeLink) return;
-    activeLink?.removeAttribute('aria-current');
-    activeLink = active.link;
-    activeLink.setAttribute('aria-current', 'location');
-  }
-
-  function scheduleSidebarUpdate() {
-    pendingFrame ??= window.requestAnimationFrame(updateSidebarSection);
-  }
-
-  window.addEventListener('scroll', scheduleSidebarUpdate, { passive: true });
-  window.addEventListener('resize', scheduleSidebarUpdate);
-  window.addEventListener('hashchange', scheduleSidebarUpdate);
-  window.addEventListener('pageshow', scheduleSidebarUpdate);
-  document.fonts.ready.then(scheduleSidebarUpdate);
-  scheduleSidebarUpdate();
-}
 
 function syncFontFamilies() {
   const style = getComputedStyle(root);
