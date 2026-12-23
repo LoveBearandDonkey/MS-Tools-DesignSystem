@@ -1,7 +1,7 @@
 {
   "order": 48,
   "category": "操作与输入",
-  "name": "Checkbox 多选框",
+  "name": "多选框 Checkbox",
   "summary": "支持独立多选，也可嵌入卡片并与卡片描边同步。",
   "contract": {
     "useWhen": "一组选项可以独立选中或取消时。",

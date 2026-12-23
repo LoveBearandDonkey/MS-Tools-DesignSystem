@@ -11,10 +11,38 @@
   <link rel="stylesheet" href="./preview.css">
   <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
   <script defer src="./site-theme.js"></script>
-  <script defer src="./sidebar.js"></script>
+  <script type="module" src="./sidebar.js"></script>
   <script type="module" src="./preview.js"></script>
 </head>
 <body>
+  <!-- Primer Octicons mark-github-16 (https://github.com/primer/octicons)
+  MIT License
+
+  Copyright (c) 2026 GitHub Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+  -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="catalog-github-icon" viewBox="0 0 16 16">
+      <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#main">跳到内容</a>
   <header class="cann-topbar">
     <div class="cann-primary">
@@ -34,55 +62,61 @@
     </div>
   </header>
   <div class="page">
-    <aside class="sidebar">
-      <nav aria-label="设计系统目录">
-        <a href="#main">设计系统</a>
-        <a href="#principles">设计原则</a>
-        <a href="#theme-palette">主题色板</a>
-        <a href="#typography">字体</a>
-        <a href="#patterns">组合模式</a>
-        <div class="component-nav">
-          <div class="component-nav-heading">
-            <a href="#components">组件库</a>
-            <button class="component-nav-toggle" type="button" aria-expanded="true"
-              aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+    <aside class="sidebar msds-overlay-scrollbar">
+      <div class="sidebar-viewport msds-overlay-scrollbar__viewport" role="region" aria-label="目录滚动区">
+        <nav aria-label="设计系统目录">
+          <a href="#principles">设计原则</a>
+          <a href="#theme-palette">主题色板</a>
+          <a href="#typography">字体</a>
+          <a href="#patterns">组合模式</a>
+          <div class="component-nav">
+            <div class="component-nav-heading">
+              <a href="#components">组件库</a>
+              <button class="component-nav-toggle" type="button" aria-expanded="true"
+                aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+            </div>
+            <div class="msds-overlay-scrollbar">
+              <div class="msds-overlay-scrollbar__viewport" id="component-nav-links" role="region" aria-label="组件目录">
+                <div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-buttons">
+                    <div class="category-nav-heading" id="nav-category-buttons">操作与输入</div>
+                    <a class="component-nav-link" href="#buttons" title="按钮 Button">按钮 Button</a>
+                    <a class="component-nav-link" href="#inline-link" title="链接 Link">链接 Link</a>
+                    <a class="component-nav-link" href="#tags" title="标签 Tag">标签 Tag</a>
+                    <a class="component-nav-link" href="#choice-card" title="卡片选择">卡片选择</a>
+                    <a class="component-nav-link" href="#selection" title="单选框 Radio">单选框 Radio</a>
+                    <a class="component-nav-link" href="#capsule-tabs" title="胶囊页签 Capsule Tabs">胶囊页签 Capsule Tabs</a>
+                    <a class="component-nav-link" href="#underline-tabs" title="下划线页签 Underline Tabs">下划线页签 Underline Tabs</a>
+                    <a class="component-nav-link" href="#switch" title="开关 Switch">开关 Switch</a>
+                    <a class="component-nav-link" href="#slider-input" title="滑动输入条 Slider">滑动输入条 Slider</a>
+                    <a class="component-nav-link" href="#mini-tabs" title="迷你页签 Mini Tabs">迷你页签 Mini Tabs</a>
+                    <a class="component-nav-link" href="#choice-block" title="分段控制器 Segmented">分段控制器 Segmented</a>
+                    <a class="component-nav-link" href="#number-input" title="数字输入框 InputNumber">数字输入框 InputNumber</a>
+                    <a class="component-nav-link" href="#checkbox" title="多选框 Checkbox">多选框 Checkbox</a>
+                  </div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-question-bubble">
+                    <div class="category-nav-heading" id="nav-category-question-bubble">智慧组件</div>
+                    <a class="component-nav-link" href="#question-bubble" title="问题气泡">问题气泡</a>
+                    <a class="component-nav-link" href="#composer" title="智能对话输入框">智能对话输入框</a>
+                    <a class="component-nav-link" href="#guide-card" title="欢迎引导卡片">欢迎引导卡片</a>
+                    <a class="component-nav-link" href="#capability-card" title="智慧能力修饰卡片">智慧能力修饰卡片</a>
+                  </div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-panel">
+                    <div class="category-nav-heading" id="nav-category-panel">容器与数据展示</div>
+                    <a class="component-nav-link" href="#panel" title="面板">面板</a>
+                    <a class="component-nav-link" href="#shell" title="窗口与设置背板">窗口与设置背板</a>
+                    <a class="component-nav-link" href="#document-card" title="文档卡片">文档卡片</a>
+                    <a class="component-nav-link" href="#scrollbars" title="滚动条">滚动条</a>
+                    <a class="component-nav-link" href="#palettes" title="时间线与内存图色板">时间线与内存图色板</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="component-nav-links">
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="#category-buttons">操作与输入</a>
-              <a class="component-nav-link" href="#buttons">按钮</a>
-              <a class="component-nav-link" href="#tags">品牌标签</a>
-              <a class="component-nav-link" href="#choice-card">卡片选择</a>
-              <a class="component-nav-link" href="#selection">Radio 单选框</a>
-              <a class="component-nav-link" href="#capsule-tabs">胶囊页签</a>
-              <a class="component-nav-link" href="#underline-tabs">下划线页签</a>
-              <a class="component-nav-link" href="#switch">开关</a>
-              <a class="component-nav-link" href="#slider-input">滑动数字输入</a>
-              <a class="component-nav-link" href="#mini-tabs">Mini页签</a>
-              <a class="component-nav-link" href="#choice-block">选块表单</a>
-              <a class="component-nav-link" href="#number-input">数字输入框</a>
-              <a class="component-nav-link" href="#checkbox">Checkbox 多选框</a>
-            </div>
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="#category-question-bubble">智慧组件</a>
-              <a class="component-nav-link" href="#question-bubble">问题气泡</a>
-              <a class="component-nav-link" href="#composer">智能对话输入框</a>
-              <a class="component-nav-link" href="#guide-card">欢迎引导卡片</a>
-              <a class="component-nav-link" href="#capability-card">智慧能力修饰卡片</a>
-            </div>
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="#category-panel">容器与数据展示</a>
-              <a class="component-nav-link" href="#panel">面板</a>
-              <a class="component-nav-link" href="#shell">窗口与设置背板</a>
-              <a class="component-nav-link" href="#document-card">文档卡片</a>
-              <a class="component-nav-link" href="#scrollbars">滚动条</a>
-              <a class="component-nav-link" href="#palettes">时间线与内存图色板</a>
-            </div>
-          </div>
-        </div>
-        <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem#接入">项目接入</a>
-        <a href="./symbol.html" data-preview-theme-link>symbol</a>
-      </nav>
+          <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/docs/adoption.md">项目接入</a>
+          <a href="./symbol.html" data-preview-theme-link>symbol</a>
+        </nav>
+      </div>
     </aside>
     <main id="main">
       <section class="hero" aria-labelledby="title">
@@ -181,10 +215,10 @@
       </section>
       <section id="principles" class="principles" aria-labelledby="principles-title">
         <h2 id="principles-title">设计原则</h2>
-        <div class="catalog-card-grid principle-grid"><article class="catalog-card principle"><h3>无意识驱动</h3><ul><li>减少解释性文字，让页面信息和元素自己体现使用方法。</li><li>按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/interface-copy.md" target="_blank" rel="noopener" aria-label="查看详情（无意识驱动，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card principle"><h3>高效交互</h3><ul><li>4 项或以下的选择直接展示选项，避免使用下拉框。</li><li>单选优先使用卡片选择。</li><li>代码片段右上角必须提供纯图标的复制按钮。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/efficient-interaction.md" target="_blank" rel="noopener" aria-label="查看详情（高效交互，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card principle"><h3>视觉简洁</h3><ul><li>组间间距至少是组内间距的 2 倍。</li><li>间距和尺寸使用 4 px 的倍数。</li><li>利用组间留白呈现分区，默认省去分割线。</li></ul><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/visual-simplicity.md" target="_blank" rel="noopener" aria-label="查看详情（视觉简洁，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card principle"><h3>语义先行</h3><p>默认使用主题表面作为背景，浅色主题为白色。渐变背板仅在用户明确指定时使用。</p><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/semantic-tokens.md" target="_blank" rel="noopener" aria-label="查看详情（语义先行，在新标签页打开）">查看详情</a></div></article></div>
+        <div class="catalog-card-grid principle-grid"><article class="catalog-card principle"><h3>无意识驱动</h3><ul><li>减少解释性文字，让页面信息和元素自己体现使用方法。</li><li>按真实工具设计页面，避免出现“样例”“非真实数据”“非实测”等提示。</li></ul><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/interface-copy.md" target="_blank" rel="noopener" aria-label="查看详情（无意识驱动，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card principle"><h3>高效交互</h3><ul><li>4 项或以下的选择直接展示选项，避免使用下拉框。</li><li>单选优先使用卡片选择。</li><li>代码片段右上角必须提供纯图标的复制按钮。</li></ul><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/efficient-interaction.md" target="_blank" rel="noopener" aria-label="查看详情（高效交互，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card principle"><h3>视觉简洁</h3><ul><li>组间间距至少是组内间距的 2 倍。</li><li>间距和尺寸使用 4 px 的倍数。</li><li>利用组间留白呈现分区，默认省去分割线。</li></ul><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/visual-simplicity.md" target="_blank" rel="noopener" aria-label="查看详情（视觉简洁，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card principle"><h3>语义先行</h3><p>默认使用主题表面作为背景，浅色主题为白色。渐变背板仅在用户明确指定时使用。</p><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/semantic-tokens.md" target="_blank" rel="noopener" aria-label="查看详情（语义先行，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article></div>
       </section>
       <section id="theme-palette" class="theme-palette" aria-labelledby="theme-palette-title">
         <h2 id="theme-palette-title">主题色板</h2>
@@ -266,7 +300,7 @@
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E7%95%8C%E9%9D%A2%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（界面字体规范，在新标签页打开）">查看详情</a></div>
+            <a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E7%95%8C%E9%9D%A2%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（界面字体规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a>
           </article>
           <article class="catalog-card">
             <h3>代码字体 <code>--font-mono</code></h3>
@@ -275,7 +309,7 @@
               <li><span class="type-order">次序 1</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face"><span data-font-name></span><span>Aa 0123 运行记录</span></span></li>
             </ol>
-            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E4%BB%A3%E7%A0%81%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（代码字体规范，在新标签页打开）">查看详情</a></div>
+            <a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E4%BB%A3%E7%A0%81%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（代码字体规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a>
           </article>
           <article class="catalog-card">
             <h3>英文修饰字体 <code>--font-serif</code></h3>
@@ -288,15 +322,15 @@
               <li><span class="type-order">次序 1</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
               <li><span class="type-order">次序 2</span><span class="type-face" lang="en"><span data-font-name></span><span class="cann-gradient-text">Performance Notes</span></span></li>
             </ol>
-            <div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E8%8B%B1%E6%96%87%E4%BF%AE%E9%A5%B0%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（英文修饰字体规范，在新标签页打开）">查看详情</a></div>
+            <a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/principles/typography.md#%E8%8B%B1%E6%96%87%E4%BF%AE%E9%A5%B0%E5%AD%97%E4%BD%93" target="_blank" rel="noopener" aria-label="查看详情（英文修饰字体规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a>
           </article>
         </div>
       </section>
-      <section id="patterns" class="patterns" aria-labelledby="patterns-title"><h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid"><article class="catalog-card pattern-card"><h3>调优工作台</h3><p>选择采集目录和运行记录，在同一视图查看结果与指标。</p><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="./patterns/tuning-workbench.html" target="_blank" rel="noopener" aria-label="查看详情（调优工作台预览，在新标签页打开）" data-preview-theme-link>查看详情</a></div></article></div></section>
+      <section id="patterns" class="patterns" aria-labelledby="patterns-title"><h2 id="patterns-title">组合模式</h2><div class="catalog-card-grid"><article class="catalog-card pattern-card"><h3>调优工作台</h3><p>选择采集目录和运行记录，在同一视图查看结果与指标。</p><a class="catalog-card-details" href="./patterns/tuning-workbench.html" target="_blank" rel="noopener" aria-label="查看详情（调优工作台预览，在新标签页打开）" data-preview-theme-link><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article></div></section>
       <section id="components" aria-labelledby="components-title">
-        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 21 组</span></div>
+        <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 22 组</span></div>
         <section class="category" id="category-buttons"><h3>操作与输入</h3><div class="component-list">
-<article class="catalog-card component" id="buttons"><header><h4>按钮</h4><p>主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。</p></header><div class="component-stage">
+<article class="catalog-card component" id="buttons"><header><h4>按钮 Button</h4><p>主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。</p></header><div class="component-stage">
 <div class="example-stack">
   <div class="example-stack" role="group" aria-labelledby="preview-primary-button-label">
     <span id="preview-primary-button-label">主按钮</span>
@@ -320,13 +354,28 @@
   </div>
   <p data-preview-toggle-content hidden>大尺寸次要按钮已选中。</p>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/buttons/spec.md" target="_blank" rel="noopener" aria-label="查看详情（按钮组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="tags"><header><h4>品牌标签</h4><p>透明档统一应用于参数、上下文和引用。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/buttons/spec.md" target="_blank" rel="noopener" aria-label="查看详情（按钮 Button组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="inline-link"><header><h4>链接 Link</h4><p>用于页面跳转、资料引用和术语说明。</p></header><div class="component-stage">
+<div class="example-stack example-control-surface">
+  <div>
+    <strong>链接</strong>（默认） <code>.msds-link</code><br>
+    常规跳转和零星引用优先使用。<br>
+    如需调整数值范围，可查看 <a class="msds-link" href="#slider-input">滑动输入条</a> 的用法。
+  </div>
+  <div>
+    <strong>inline链接</strong> <code>.msds-inline-link</code><br>
+    正文中高频穿插链接时使用，例如一句话里经常同时出现 2 个或更多链接。<br>
+    在 <a class="msds-inline-link" href="#selection">运行目录</a> 中选择目标，再到 <a class="msds-inline-link" href="#checkbox">采集指标</a> 中勾选耗时和内存。
+  </div>
+  <p><strong>混排示例</strong><br>用 <a class="msds-inline-link" href="#checkbox">多选框</a> 和 <a class="msds-inline-link" href="#number-input">数字输入框</a> 配置条件，也可用 <a class="msds-link" href="#choice-block">分段控制器</a> 切换模式。</p>
+</div>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/inline-link/spec.md" target="_blank" rel="noopener" aria-label="查看详情（链接 Link组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="tags"><header><h4>标签 Tag</h4><p>透明档统一应用于参数、上下文和引用。</p></header><div class="component-stage">
 <div class="button-examples">
   <span class="msds-tag">品牌色标签</span>
   <span class="msds-tag msds-tag--outline">描边标签</span>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/tags/spec.md" target="_blank" rel="noopener" aria-label="查看详情（品牌标签组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/tags/spec.md" target="_blank" rel="noopener" aria-label="查看详情（标签 Tag组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="choice-card"><header><h4>卡片选择</h4><p>单选的首选样式，也支持多选和三种内容布局。</p></header><div class="component-stage">
 <div class="example-choice-groups example-control-surface">
   <fieldset class="example-choice-group">
@@ -381,15 +430,18 @@
     </label>
   </fieldset>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（卡片选择组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="selection"><header><h4>Radio 单选框</h4><p>适用于紧凑表单或明确需要圆点标记的单选场景。</p></header><div class="component-stage">
-<div class="example-stack example-control-surface" role="radiogroup" aria-label="运行目录">
-  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_0" checked> rank_0</label>
-  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_1"> rank_1</label>
-  <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_2" disabled> rank_2</label>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（卡片选择组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="selection"><header><h4>单选框 Radio</h4><p>适用于紧凑表单或明确需要圆点标记的单选场景。</p></header><div class="component-stage">
+<div class="example-stack example-control-surface">
+  <div class="example-stack" role="radiogroup" aria-label="运行目录">
+    <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_0" checked> rank_0</label>
+    <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_1"> rank_1</label>
+    <label class="msds-radio"><input name="capture-rank" type="radio" value="rank_2" disabled> rank_2</label>
+  </div>
+  <label class="msds-radio"><input type="radio" checked disabled> 自动识别目录</label>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/selection/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Radio 单选框组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="capsule-tabs"><header><h4>胶囊页签</h4><p>默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/selection/spec.md" target="_blank" rel="noopener" aria-label="查看详情（单选框 Radio组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="capsule-tabs"><header><h4>胶囊页签 Capsule Tabs</h4><p>默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。</p></header><div class="component-stage">
 <div class="example-tab-groups example-control-surface">
   <div class="example-tab-view">
     <div class="msds-capsule-tabs" data-preview-tabs role="tablist" aria-label="常规胶囊页签">
@@ -408,8 +460,8 @@
     <div id="capsule-large-usage-panel" role="tabpanel" aria-labelledby="capsule-large-usage-tab" tabindex="0" hidden>在主工具栏切换视图</div>
   </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capsule-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（胶囊页签组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="underline-tabs"><header><h4>下划线页签</h4><p>当前页签文字加粗，文字和圆角下划线均使用品牌色。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capsule-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（胶囊页签 Capsule Tabs组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="underline-tabs"><header><h4>下划线页签 Underline Tabs</h4><p>当前页签文字加粗，文字和圆角下划线均使用品牌色。</p></header><div class="component-stage">
 <div class="example-tab-view example-control-surface">
   <div class="msds-underline-tabs" data-preview-tabs role="tablist" aria-label="分析视图">
     <button class="msds-underline-tabs__tab" type="button" role="tab" id="underline-overview-tab" aria-selected="true" aria-controls="underline-overview-panel">概览</button>
@@ -422,8 +474,8 @@
   <div id="underline-memory-panel" role="tabpanel" aria-labelledby="underline-memory-tab" tabindex="0" hidden>设备内存占用与分配</div>
   <div id="underline-communication-panel" role="tabpanel" aria-labelledby="underline-communication-tab" tabindex="0" hidden>集合通信耗时</div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/underline-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（下划线页签组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="switch"><header><h4>开关</h4><p>在设置中独立开启或关闭一项功能。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/underline-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（下划线页签 Underline Tabs组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="switch"><header><h4>开关 Switch</h4><p>在设置中独立开启或关闭一项功能。</p></header><div class="component-stage">
 <div class="example-switches example-control-surface">
   <div class="example-switch-row">
     <label for="preview-switch-locate">自动锚定选中的性能文件</label>
@@ -434,8 +486,8 @@
     <button id="preview-switch-update" class="msds-switch" type="button" role="switch" aria-checked="false" data-preview-switch></button>
   </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/switch/spec.md" target="_blank" rel="noopener" aria-label="查看详情（开关组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="slider-input"><header><h4>滑动数字输入</h4><p>通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/switch/spec.md" target="_blank" rel="noopener" aria-label="查看详情（开关 Switch组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="slider-input"><header><h4>滑动输入条 Slider</h4><p>通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。</p></header><div class="component-stage">
 <div class="slider-input-example">
   <div class="msds-slider-input" data-preview-slider-input>
     <label class="msds-slider-input__label" id="slider-input-batch-label" for="slider-input-batch">微批大小</label>
@@ -494,8 +546,8 @@
     <p class="msds-slider-input__message" id="slider-input-memory-warning" aria-live="polite">告警：当前预算超过可用的 40 GiB。</p>
   </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/slider-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滑动数字输入组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="mini-tabs"><header><h4>Mini页签</h4><p>嵌套页签时最次级页签，或当筛选用</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/slider-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滑动输入条 Slider组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="mini-tabs"><header><h4>迷你页签 Mini Tabs</h4><p>嵌套页签时最次级页签，或当筛选用</p></header><div class="component-stage">
 <div class="example-tab-view example-control-surface">
   <div class="msds-mini-tabs" data-preview-tabs role="tablist" aria-label="算子类型">
     <button class="msds-mini-tabs__tab" type="button" role="tab" id="mini-all-tab" aria-selected="true" aria-controls="mini-all-panel">全部</button>
@@ -506,8 +558,8 @@
   <div id="mini-compute-panel" role="tabpanel" aria-labelledby="mini-compute-tab" tabindex="0" hidden><code>MatMul · FlashAttention</code></div>
   <div id="mini-communication-panel" role="tabpanel" aria-labelledby="mini-communication-tab" tabindex="0" hidden><code>AllReduce</code></div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/mini-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Mini页签组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="choice-block"><header><h4>选块表单</h4><p>在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/mini-tabs/spec.md" target="_blank" rel="noopener" aria-label="查看详情（迷你页签 Mini Tabs组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="choice-block"><header><h4>分段控制器 Segmented</h4><p>在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。</p></header><div class="component-stage">
 <div class="example-field-stack">
   <fieldset class="msds-choice-block">
     <legend>数据类型</legend>
@@ -525,8 +577,8 @@
     </div>
   </fieldset>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-block/spec.md" target="_blank" rel="noopener" aria-label="查看详情（选块表单组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="number-input"><header><h4>数字输入框</h4><p>可直接输入数字，或用居中的加减按钮按步长调整。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/choice-block/spec.md" target="_blank" rel="noopener" aria-label="查看详情（分段控制器 Segmented组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="number-input"><header><h4>数字输入框 InputNumber</h4><p>可直接输入数字，或用居中的加减按钮按步长调整。</p></header><div class="component-stage">
 <div class="example-field-stack">
   <div class="msds-number-input" data-preview-number-input>
     <label for="number-input-tp">张量并行（TP）</label>
@@ -545,19 +597,21 @@
     </div>
   </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/number-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（数字输入框组件规范，在新标签页打开）">查看详情</a></div></article>
-<article class="catalog-card component" id="checkbox"><header><h4>Checkbox 多选框</h4><p>支持独立多选，也可嵌入卡片并与卡片描边同步。</p></header><div class="component-stage">
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/number-input/spec.md" target="_blank" rel="noopener" aria-label="查看详情（数字输入框 InputNumber组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
+<article class="catalog-card component" id="checkbox"><header><h4>多选框 Checkbox</h4><p>支持独立多选，也可嵌入卡片并与卡片描边同步。</p></header><div class="component-stage">
 <div class="example-stack example-control-surface" role="group" aria-label="采集指标">
   <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="duration" checked> 迭代耗时</label>
   <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="memory"> 内存占用</label>
+  <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="operators" data-preview-indeterminate> 算子指标</label>
   <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="communication" disabled> 通信耗时</label>
+  <label class="msds-checkbox"><input class="msds-checkbox__input" type="checkbox" name="preview-checkbox-metric" value="cpu" checked disabled> CPU 利用率</label>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/checkbox/spec.md" target="_blank" rel="noopener" aria-label="查看详情（Checkbox 多选框组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/checkbox/spec.md" target="_blank" rel="noopener" aria-label="查看详情（多选框 Checkbox组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 </div></section>
 <section class="category" id="category-question-bubble"><h3>智慧组件</h3><div class="component-list">
 <article class="catalog-card component" id="question-bubble"><header><h4>问题气泡</h4><p>品牌色与主题表面混合，形成稳定的不透明底色。</p></header><div class="component-stage">
 <div class="msds-question-bubble">对比两次采集的通信耗时，找出耗时增加的阶段。</div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/question-bubble/spec.md" target="_blank" rel="noopener" aria-label="查看详情（问题气泡组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/question-bubble/spec.md" target="_blank" rel="noopener" aria-label="查看详情（问题气泡组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="composer"><header><h4>智能对话输入框</h4><p>支持附件、草稿清空和排队卡片，含任务与目录锚点、模式与模型下拉及输入引用浮窗。</p></header><div class="component-stage">
 <div class="composer-example">
   <section class="msds-chat-queue" data-preview-composer-queue aria-label="排队消息" hidden>
@@ -694,20 +748,20 @@
     </div>
   </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/composer/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智能对话输入框组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/composer/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智能对话输入框组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="guide-card"><header><h4>欢迎引导卡片</h4><p>中性默认态与品牌渐变悬浮态。</p></header><div class="component-stage">
 <button type="button" class="msds-guide-card">
   <strong>分析性能瓶颈</strong>
   <span class="msds-guide-card__description">对比计算、通信及调度阶段的耗时。</span>
   <span class="msds-tag msds-tag--outline">性能调优</span>
 </button>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/guide-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（欢迎引导卡片组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/guide-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（欢迎引导卡片组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="capability-card"><header><h4>智慧能力修饰卡片</h4><p>以五色渐变勾勒边缘，表面使用主题色。</p></header><div class="component-stage">
 <article class="msds-capability-card example-stack">
   <strong>性能分析助手</strong>
   <span>从采集记录识别耗时热点。</span>
 </article>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capability-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智慧能力修饰卡片组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/capability-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（智慧能力修饰卡片组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 </div></section>
 <section class="category" id="category-panel"><h3>容器与数据展示</h3><div class="component-list">
 <article class="catalog-card component" id="panel"><header><h4>面板</h4><p>默认有边框，圆角 16 px，头部高 56 px，内容区正文为 14 px。支持无边框变体。</p></header><div class="component-stage">
@@ -733,13 +787,13 @@
     </div>
   </section>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/panel/spec.md" target="_blank" rel="noopener" aria-label="查看详情（面板组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/panel/spec.md" target="_blank" rel="noopener" aria-label="查看详情（面板组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="shell"><header><h4>窗口与设置背板</h4><p>仅在用户明确指定时，为主窗口或设置弹窗应用渐变与模糊。</p></header><div class="component-stage">
 <section class="msds-shell shell-example" aria-label="工具设置">
   <strong>工作台设置</strong>
   <span>通用</span><span class="msds-shell__panel">显示与外观</span>
 </section>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/shell/spec.md" target="_blank" rel="noopener" aria-label="查看详情（窗口与设置背板组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/shell/spec.md" target="_blank" rel="noopener" aria-label="查看详情（窗口与设置背板组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="document-card"><header><h4>文档卡片</h4><p>可读的文件信息与右下角错位纸面。</p></header><div class="component-stage">
 <div class="example-stack" data-preview-document>
 <article class="msds-document-card">
@@ -766,7 +820,7 @@
   <button type="button" class="msds-button msds-button--compact" data-preview-restore>恢复</button>
 </div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/document-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（文档卡片组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/document-card/spec.md" target="_blank" rel="noopener" aria-label="查看详情（文档卡片组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="scrollbars"><header><h4>滚动条</h4><p>原生滚动条与悬浮提示共用圆角滑块。</p></header><div class="component-stage">
 <div class="scroll-examples">
   <div class="msds-scrollbar scroll-example" tabindex="0" role="region" aria-label="原生滚动条">
@@ -782,14 +836,14 @@
   <button type="button" class="msds-button msds-button--compact" aria-pressed="false" data-preview-scroll-content>缩短内容</button>
   <button type="button" class="msds-button msds-button--compact" aria-pressed="true" data-preview-scroll-mode>启用悬浮提示</button>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/scrollbars/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滚动条组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/scrollbars/spec.md" target="_blank" rel="noopener" aria-label="查看详情（滚动条组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 <article class="catalog-card component" id="palettes"><header><h4>时间线与内存图色板</h4><p>18 个时间线色槽与 18 个内存色槽。</p></header><div class="component-stage">
 <div class="example-stack" data-preview-palettes>
   <b>时间线任务条</b><div class="palette-grid" data-palette="trace"></div>
   <div class="button-examples" data-preview-trace></div>
   <b>内存图</b><div class="palette-grid" data-palette="memory"></div>
 </div>
-</div><div class="catalog-card-actions"><a class="msds-button msds-button--large catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/palettes/spec.md" target="_blank" rel="noopener" aria-label="查看详情（时间线与内存图色板组件规范，在新标签页打开）">查看详情</a></div></article>
+</div><a class="catalog-card-details" href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/components/palettes/spec.md" target="_blank" rel="noopener" aria-label="查看详情（时间线与内存图色板组件规范，在新标签页打开）"><svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a></article>
 </div></section>
       </section>
       <footer><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem">GitHub 仓库</a><a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>

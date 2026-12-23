@@ -1,7 +1,7 @@
 {
   "order": 30,
   "category": "操作与输入",
-  "name": "品牌标签",
+  "name": "标签 Tag",
   "summary": "透明档统一应用于参数、上下文和引用。",
   "contract": {
     "useWhen": "参数、关键词、上下文引用和状态提示。",

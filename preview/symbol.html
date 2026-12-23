@@ -10,11 +10,9 @@
   <link rel="stylesheet" href="./preview.css">
   <script type="application/json" id="theme-aliases">{"light":"calc","dark":"chase"}</script>
   <script defer src="./site-theme.js"></script>
-  <script defer src="./sidebar.js"></script>
+  <script type="module" src="./sidebar.js"></script>
   <style>
     .symbol-page {
-      max-inline-size: 1200px;
-      margin-inline: auto;
       padding: 48px 32px;
     }
 
@@ -93,55 +91,61 @@
     </div>
   </header>
   <div class="page">
-    <aside class="sidebar">
-      <nav aria-label="设计系统目录">
-        <a href="./index.html#main" data-preview-theme-link>设计系统</a>
-        <a href="./index.html#principles" data-preview-theme-link>设计原则</a>
-        <a href="./index.html#theme-palette" data-preview-theme-link>主题色板</a>
-        <a href="./index.html#typography" data-preview-theme-link>字体</a>
-        <a href="./index.html#patterns" data-preview-theme-link>组合模式</a>
-        <div class="component-nav">
-          <div class="component-nav-heading">
-            <a href="./index.html#components" data-preview-theme-link>组件库</a>
-            <button class="component-nav-toggle" type="button" aria-expanded="true"
-              aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+    <aside class="sidebar msds-overlay-scrollbar">
+      <div class="sidebar-viewport msds-overlay-scrollbar__viewport" role="region" aria-label="目录滚动区">
+        <nav aria-label="设计系统目录">
+          <a href="./index.html#principles" data-preview-theme-link>设计原则</a>
+          <a href="./index.html#theme-palette" data-preview-theme-link>主题色板</a>
+          <a href="./index.html#typography" data-preview-theme-link>字体</a>
+          <a href="./index.html#patterns" data-preview-theme-link>组合模式</a>
+          <div class="component-nav">
+            <div class="component-nav-heading">
+              <a href="./index.html#components" data-preview-theme-link>组件库</a>
+              <button class="component-nav-toggle" type="button" aria-expanded="true"
+                aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+            </div>
+            <div class="msds-overlay-scrollbar">
+              <div class="msds-overlay-scrollbar__viewport" id="component-nav-links" role="region" aria-label="组件目录">
+                <div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-buttons">
+                    <div class="category-nav-heading" id="nav-category-buttons">操作与输入</div>
+                    <a class="component-nav-link" href="./index.html#buttons" data-preview-theme-link title="按钮 Button">按钮 Button</a>
+                    <a class="component-nav-link" href="./index.html#inline-link" data-preview-theme-link title="链接 Link">链接 Link</a>
+                    <a class="component-nav-link" href="./index.html#tags" data-preview-theme-link title="标签 Tag">标签 Tag</a>
+                    <a class="component-nav-link" href="./index.html#choice-card" data-preview-theme-link title="卡片选择">卡片选择</a>
+                    <a class="component-nav-link" href="./index.html#selection" data-preview-theme-link title="单选框 Radio">单选框 Radio</a>
+                    <a class="component-nav-link" href="./index.html#capsule-tabs" data-preview-theme-link title="胶囊页签 Capsule Tabs">胶囊页签 Capsule Tabs</a>
+                    <a class="component-nav-link" href="./index.html#underline-tabs" data-preview-theme-link title="下划线页签 Underline Tabs">下划线页签 Underline Tabs</a>
+                    <a class="component-nav-link" href="./index.html#switch" data-preview-theme-link title="开关 Switch">开关 Switch</a>
+                    <a class="component-nav-link" href="./index.html#slider-input" data-preview-theme-link title="滑动输入条 Slider">滑动输入条 Slider</a>
+                    <a class="component-nav-link" href="./index.html#mini-tabs" data-preview-theme-link title="迷你页签 Mini Tabs">迷你页签 Mini Tabs</a>
+                    <a class="component-nav-link" href="./index.html#choice-block" data-preview-theme-link title="分段控制器 Segmented">分段控制器 Segmented</a>
+                    <a class="component-nav-link" href="./index.html#number-input" data-preview-theme-link title="数字输入框 InputNumber">数字输入框 InputNumber</a>
+                    <a class="component-nav-link" href="./index.html#checkbox" data-preview-theme-link title="多选框 Checkbox">多选框 Checkbox</a>
+                  </div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-question-bubble">
+                    <div class="category-nav-heading" id="nav-category-question-bubble">智慧组件</div>
+                    <a class="component-nav-link" href="./index.html#question-bubble" data-preview-theme-link title="问题气泡">问题气泡</a>
+                    <a class="component-nav-link" href="./index.html#composer" data-preview-theme-link title="智能对话输入框">智能对话输入框</a>
+                    <a class="component-nav-link" href="./index.html#guide-card" data-preview-theme-link title="欢迎引导卡片">欢迎引导卡片</a>
+                    <a class="component-nav-link" href="./index.html#capability-card" data-preview-theme-link title="智慧能力修饰卡片">智慧能力修饰卡片</a>
+                  </div>
+                  <div class="component-nav-group" role="group" aria-labelledby="nav-category-panel">
+                    <div class="category-nav-heading" id="nav-category-panel">容器与数据展示</div>
+                    <a class="component-nav-link" href="./index.html#panel" data-preview-theme-link title="面板">面板</a>
+                    <a class="component-nav-link" href="./index.html#shell" data-preview-theme-link title="窗口与设置背板">窗口与设置背板</a>
+                    <a class="component-nav-link" href="./index.html#document-card" data-preview-theme-link title="文档卡片">文档卡片</a>
+                    <a class="component-nav-link" href="./index.html#scrollbars" data-preview-theme-link title="滚动条">滚动条</a>
+                    <a class="component-nav-link" href="./index.html#palettes" data-preview-theme-link title="时间线与内存图色板">时间线与内存图色板</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="component-nav-links">
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="./index.html#category-buttons" data-preview-theme-link>操作与输入</a>
-              <a class="component-nav-link" href="./index.html#buttons" data-preview-theme-link>按钮</a>
-              <a class="component-nav-link" href="./index.html#tags" data-preview-theme-link>品牌标签</a>
-              <a class="component-nav-link" href="./index.html#choice-card" data-preview-theme-link>卡片选择</a>
-              <a class="component-nav-link" href="./index.html#selection" data-preview-theme-link>Radio 单选框</a>
-              <a class="component-nav-link" href="./index.html#capsule-tabs" data-preview-theme-link>胶囊页签</a>
-              <a class="component-nav-link" href="./index.html#underline-tabs" data-preview-theme-link>下划线页签</a>
-              <a class="component-nav-link" href="./index.html#switch" data-preview-theme-link>开关</a>
-              <a class="component-nav-link" href="./index.html#slider-input" data-preview-theme-link>滑动数字输入</a>
-              <a class="component-nav-link" href="./index.html#mini-tabs" data-preview-theme-link>Mini页签</a>
-              <a class="component-nav-link" href="./index.html#choice-block" data-preview-theme-link>选块表单</a>
-              <a class="component-nav-link" href="./index.html#number-input" data-preview-theme-link>数字输入框</a>
-              <a class="component-nav-link" href="./index.html#checkbox" data-preview-theme-link>Checkbox 多选框</a>
-            </div>
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="./index.html#category-question-bubble" data-preview-theme-link>智慧组件</a>
-              <a class="component-nav-link" href="./index.html#question-bubble" data-preview-theme-link>问题气泡</a>
-              <a class="component-nav-link" href="./index.html#composer" data-preview-theme-link>智能对话输入框</a>
-              <a class="component-nav-link" href="./index.html#guide-card" data-preview-theme-link>欢迎引导卡片</a>
-              <a class="component-nav-link" href="./index.html#capability-card" data-preview-theme-link>智慧能力修饰卡片</a>
-            </div>
-            <div class="component-nav-group">
-              <a class="category-nav-link" href="./index.html#category-panel" data-preview-theme-link>容器与数据展示</a>
-              <a class="component-nav-link" href="./index.html#panel" data-preview-theme-link>面板</a>
-              <a class="component-nav-link" href="./index.html#shell" data-preview-theme-link>窗口与设置背板</a>
-              <a class="component-nav-link" href="./index.html#document-card" data-preview-theme-link>文档卡片</a>
-              <a class="component-nav-link" href="./index.html#scrollbars" data-preview-theme-link>滚动条</a>
-              <a class="component-nav-link" href="./index.html#palettes" data-preview-theme-link>时间线与内存图色板</a>
-            </div>
-          </div>
-        </div>
-        <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem#接入">项目接入</a>
-        <a href="./symbol.html" aria-current="page" data-preview-theme-link>symbol</a>
-      </nav>
+          <a href="https://github.com/LoveBearandDonkey/MS-Tools-DesignSystem/blob/HEAD/docs/adoption.md">项目接入</a>
+          <a href="./symbol.html" aria-current="page" data-preview-theme-link>symbol</a>
+        </nav>
+      </div>
     </aside>
     <main id="main" class="symbol-page">
       <h1 class="symbol-title">symbol</h1>

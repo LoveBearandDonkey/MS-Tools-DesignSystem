@@ -1,21 +1,26 @@
-    <aside class="sidebar">
-      <nav aria-label="设计系统目录">
-        <a href="{{indexPath}}#main"{{themeLink}}>设计系统</a>
-        <a href="{{indexPath}}#principles"{{themeLink}}>设计原则</a>
-        <a href="{{indexPath}}#theme-palette"{{themeLink}}>主题色板</a>
-        <a href="{{indexPath}}#typography"{{themeLink}}>字体</a>
-        <a href="{{indexPath}}#patterns"{{themeLink}}>组合模式</a>
-        <div class="component-nav">
-          <div class="component-nav-heading">
-            <a href="{{indexPath}}#components"{{themeLink}}>组件库</a>
-            <button class="component-nav-toggle" type="button" aria-expanded="true"
-              aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
-          </div>
-          <div id="component-nav-links">
+    <aside class="sidebar msds-overlay-scrollbar">
+      <div class="sidebar-viewport msds-overlay-scrollbar__viewport" role="region" aria-label="目录滚动区">
+        <nav aria-label="设计系统目录">
+          <a href="{{indexPath}}#principles"{{themeLink}}>设计原则</a>
+          <a href="{{indexPath}}#theme-palette"{{themeLink}}>主题色板</a>
+          <a href="{{indexPath}}#typography"{{themeLink}}>字体</a>
+          <a href="{{indexPath}}#patterns"{{themeLink}}>组合模式</a>
+          <div class="component-nav">
+            <div class="component-nav-heading">
+              <a href="{{indexPath}}#components"{{themeLink}}>组件库</a>
+              <button class="component-nav-toggle" type="button" aria-expanded="true"
+                aria-controls="component-nav-links" aria-label="组件库目录" hidden></button>
+            </div>
+            <div class="msds-overlay-scrollbar">
+              <div class="msds-overlay-scrollbar__viewport" id="component-nav-links" role="region" aria-label="组件目录">
+                <div>
 {{componentNav}}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <a href="{{repository}}#接入">项目接入</a>
-        <a href="{{symbolHref}}"{{symbolCurrent}} data-preview-theme-link>symbol</a>
-      </nav>
+          <a href="{{repository}}/blob/HEAD/docs/adoption.md">项目接入</a>
+          <a href="{{symbolHref}}"{{symbolCurrent}} data-preview-theme-link>symbol</a>
+        </nav>
+      </div>
     </aside>

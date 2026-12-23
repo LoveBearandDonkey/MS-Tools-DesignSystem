@@ -1,0 +1,26 @@
+a:is(.msds-link, .msds-inline-link) {
+  color: color-mix(in srgb, var(--brand-blue) 85%, var(--foreground));
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+a.msds-inline-link {
+  text-decoration: underline dashed currentColor 1px;
+}
+
+a.msds-inline-link:where(:not(:hover, :focus-visible)) {
+  color: var(--msds-ink-secondary);
+}
+
+a:is(.msds-link, .msds-inline-link):where(:hover, :focus-visible) {
+  text-decoration: underline solid currentColor 1px;
+}
+
+a:is(.msds-link, .msds-inline-link):focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  a:is(.msds-link, .msds-inline-link):focus-visible { outline-color: Highlight; }
+}

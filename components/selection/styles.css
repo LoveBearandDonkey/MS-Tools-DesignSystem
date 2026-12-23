@@ -13,30 +13,49 @@
   inline-size: 16px;
   block-size: 16px;
   margin: 0;
-  border: 1px solid var(--divider-strong);
+  border: 1px solid var(--border-line);
   border-radius: 50%;
   background-color: var(--surface-1);
-  accent-color: var(--brand-blue);
+  color: var(--msds-brand-on-fill);
   cursor: inherit;
 }
 .msds-radio > input[type="radio"]:where(:checked) {
   border-color: var(--brand-blue);
-  background-image: radial-gradient(circle, var(--brand-blue) 4px, transparent 4.5px);
+  background-color: var(--brand-blue);
+  background-image: radial-gradient(circle, currentColor 2.5px, transparent 3.5px);
 }
-.msds-radio > input[type="radio"]:where(:disabled) { opacity: var(--button-disabled-opacity); }
+.msds-radio > input[type="radio"]:where(:disabled) {
+  border-color: var(--border-line);
+  background-color: var(--surface-2);
+}
+.msds-radio > input[type="radio"]:where(:disabled:checked) {
+  border-color: var(--foreground-disabled);
+  background-color: var(--foreground-disabled);
+}
 .msds-radio > input[type="radio"]:focus-visible {
-  outline: 2px solid var(--msds-accent-ink);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
 }
-.msds-radio:has(> input:disabled) { color: var(--foreground-disabled); cursor: default; }
+.msds-radio:has(> input:disabled) { color: var(--foreground-disabled); cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) {
+  .msds-radio:where(:hover) > input[type="radio"]:where(:enabled) {
+    border-color: var(--brand-blue);
+  }
+  .msds-radio:where(:hover) > input[type="radio"]:where(:checked:enabled) {
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--brand-blue) 82%, var(--msds-brand-on-fill));
+  }
+}
 
 @media (forced-colors: active) {
   .msds-radio > input[type="radio"] {
     appearance: auto;
     border: revert;
     background: revert;
-    opacity: 1;
+    accent-color: auto;
   }
+  .msds-radio > input[type="radio"]:focus-visible { outline-color: Highlight; }
 }
 
 .msds-select-row {

@@ -43,18 +43,19 @@
 
 | 分类 | 组件 | 用途 |
 | --- | --- | --- |
-| 操作与输入 | [按钮](components/buttons/spec.md) · [契约](components/buttons/component.json) | 主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。 |
-| 操作与输入 | [品牌标签](components/tags/spec.md) · [契约](components/tags/component.json) | 透明档统一应用于参数、上下文和引用。 |
+| 操作与输入 | [按钮 Button](components/buttons/spec.md) · [契约](components/buttons/component.json) | 主按钮用品牌色实底突出主要操作，次要按钮与危险按钮用不同描边区分。 |
+| 操作与输入 | [链接 Link](components/inline-link/spec.md) · [契约](components/inline-link/component.json) | 用于页面跳转、资料引用和术语说明。 |
+| 操作与输入 | [标签 Tag](components/tags/spec.md) · [契约](components/tags/component.json) | 透明档统一应用于参数、上下文和引用。 |
 | 操作与输入 | [卡片选择](components/choice-card/spec.md) · [契约](components/choice-card/component.json) | 单选的首选样式，也支持多选和三种内容布局。 |
-| 操作与输入 | [Radio 单选框](components/selection/spec.md) · [契约](components/selection/component.json) | 适用于紧凑表单或明确需要圆点标记的单选场景。 |
-| 操作与输入 | [胶囊页签](components/capsule-tabs/spec.md) · [契约](components/capsule-tabs/component.json) | 默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。 |
-| 操作与输入 | [下划线页签](components/underline-tabs/spec.md) · [契约](components/underline-tabs/component.json) | 当前页签文字加粗，文字和圆角下划线均使用品牌色。 |
-| 操作与输入 | [开关](components/switch/spec.md) · [契约](components/switch/component.json) | 在设置中独立开启或关闭一项功能。 |
-| 操作与输入 | [滑动数字输入](components/slider-input/spec.md) · [契约](components/slider-input/component.json) | 通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。 |
-| 操作与输入 | [Mini页签](components/mini-tabs/spec.md) · [契约](components/mini-tabs/component.json) | 嵌套页签时最次级页签，或当筛选用 |
-| 操作与输入 | [选块表单](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。 |
-| 操作与输入 | [数字输入框](components/number-input/spec.md) · [契约](components/number-input/component.json) | 可直接输入数字，或用居中的加减按钮按步长调整。 |
-| 操作与输入 | [Checkbox 多选框](components/checkbox/spec.md) · [契约](components/checkbox/component.json) | 支持独立多选，也可嵌入卡片并与卡片描边同步。 |
+| 操作与输入 | [单选框 Radio](components/selection/spec.md) · [契约](components/selection/component.json) | 适用于紧凑表单或明确需要圆点标记的单选场景。 |
+| 操作与输入 | [胶囊页签 Capsule Tabs](components/capsule-tabs/spec.md) · [契约](components/capsule-tabs/component.json) | 默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。 |
+| 操作与输入 | [下划线页签 Underline Tabs](components/underline-tabs/spec.md) · [契约](components/underline-tabs/component.json) | 当前页签文字加粗，文字和圆角下划线均使用品牌色。 |
+| 操作与输入 | [开关 Switch](components/switch/spec.md) · [契约](components/switch/component.json) | 在设置中独立开启或关闭一项功能。 |
+| 操作与输入 | [滑动输入条 Slider](components/slider-input/spec.md) · [契约](components/slider-input/component.json) | 通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。 |
+| 操作与输入 | [迷你页签 Mini Tabs](components/mini-tabs/spec.md) · [契约](components/mini-tabs/component.json) | 嵌套页签时最次级页签，或当筛选用 |
+| 操作与输入 | [分段控制器 Segmented](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。 |
+| 操作与输入 | [数字输入框 InputNumber](components/number-input/spec.md) · [契约](components/number-input/component.json) | 可直接输入数字，或用居中的加减按钮按步长调整。 |
+| 操作与输入 | [多选框 Checkbox](components/checkbox/spec.md) · [契约](components/checkbox/component.json) | 支持独立多选，也可嵌入卡片并与卡片描边同步。 |
 | 智慧组件 | [问题气泡](components/question-bubble/spec.md) · [契约](components/question-bubble/component.json) | 品牌色与主题表面混合，形成稳定的不透明底色。 |
 | 智慧组件 | [智能对话输入框](components/composer/spec.md) · [契约](components/composer/component.json) | 支持附件、草稿清空和排队卡片，含任务与目录锚点、模式与模型下拉及输入引用浮窗。 |
 | 智慧组件 | [欢迎引导卡片](components/guide-card/spec.md) · [契约](components/guide-card/component.json) | 中性默认态与品牌渐变悬浮态。 |

@@ -1,7 +1,7 @@
 {
   "order": 46,
   "category": "操作与输入",
-  "name": "选块表单",
+  "name": "分段控制器 Segmented",
   "summary": "在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。",
   "contract": {
     "useWhen": "表单中需要直接展示少量互斥选项，例如 EP 计数口径。",

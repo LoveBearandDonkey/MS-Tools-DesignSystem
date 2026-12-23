@@ -1,0 +1,14 @@
+{
+  "order": 20,
+  "category": "操作与输入",
+  "name": "链接 Link",
+  "summary": "用于页面跳转、资料引用和术语说明。",
+  "contract": {
+    "useWhen": "常规跳转和零星引用默认使用链接。正文中高频穿插链接时使用 inline链接，例如一句话里经常同时出现 2 个或更多链接。",
+    "requires": "在带有效 href 的 a 元素上添加对应的类，链接使用 .msds-link，inline链接使用 .msds-inline-link。两种链接在正文中的前后都各放一个英文半角空格（U+0020）。",
+    "hostOwns": "链接文案、目标地址和打开方式。",
+    "states": ["默认", "悬浮", "键盘聚焦", "已访问"],
+    "dependencies": [],
+    "api": []
+  }
+}

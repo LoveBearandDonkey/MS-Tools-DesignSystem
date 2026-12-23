@@ -4,6 +4,10 @@ import { mountChatComposer, mountChatQueue } from '../components/composer/compos
 import { mountSliderInput } from '../components/slider-input/slider-input.js';
 import { mountNumberInput } from '../components/number-input/number-input.js';
 
+for (const input of document.querySelectorAll('input[type="checkbox"][data-preview-indeterminate]')) {
+  input.indeterminate = true;
+}
+
 for (const element of document.querySelectorAll('[data-preview-number-input]')) {
   mountNumberInput(element);
 }

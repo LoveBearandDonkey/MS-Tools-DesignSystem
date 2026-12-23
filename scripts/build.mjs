@@ -129,12 +129,15 @@ const sidebarTemplate = read('scripts', 'sidebar.template.html').trimEnd();
 function renderSidebar(previewPath, indexPath = '') {
   const themeLink = indexPath ? ' data-preview-theme-link' : '';
   const componentNav = [...categories].map(([name, category]) => {
-    const links = category.components.map(({ id, name }) =>
-      '              <a class="component-nav-link" href="' + indexPath + '#' + id + '"' +
-      themeLink + '>' + escapeHTML(name) + '</a>').join('\n');
-    return '            <div class="component-nav-group">\n' +
-      '              <a class="category-nav-link" href="' + indexPath + '#' + category.id + '"' +
-      themeLink + '>' + escapeHTML(name) + '</a>\n' + links + '\n            </div>';
+    const links = category.components.map(({ id, name }) => {
+      const label = escapeHTML(name);
+      return '                    <a class="component-nav-link" href="' + indexPath + '#' + id + '"' +
+        themeLink + ' title="' + label + '">' + label + '</a>';
+    }).join('\n');
+    const headingId = 'nav-' + category.id;
+    return '                  <div class="component-nav-group" role="group" aria-labelledby="' + headingId + '">\n' +
+      '                    <div class="category-nav-heading" id="' + headingId + '">' + escapeHTML(name) + '</div>\n' +
+      links + '\n                  </div>';
   }).join('\n');
   return render(sidebarTemplate, {
     componentNav, indexPath, themeLink,
@@ -146,10 +149,10 @@ function renderSidebar(previewPath, indexPath = '') {
 
 function renderCardDetails(href, label, { carryTheme } = {}) {
   const theme = carryTheme ? ' data-preview-theme-link' : '';
-  return '<div class="catalog-card-actions">' +
-    '<a class="msds-button msds-button--large catalog-card-details" href="' +
+  return '<a class="catalog-card-details" href="' +
     escapeHTML(href) + '" target="_blank" rel="noopener" aria-label="查看详情（' + escapeHTML(label) +
-    '，在新标签页打开）"' + theme + '>查看详情</a></div>';
+    '，在新标签页打开）"' + theme + '>' +
+    '<svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#catalog-github-icon"></use></svg></a>';
 }
 
 const typographySpec = repo + '/blob/HEAD/principles/typography.md';

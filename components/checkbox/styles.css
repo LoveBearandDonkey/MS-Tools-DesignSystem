@@ -16,47 +16,70 @@
   inline-size: 16px;
   block-size: 16px;
   margin: 0;
-  border: 1px solid var(--msds-checkbox-border-color, var(--divider-strong));
+  border: 1px solid var(--msds-checkbox-border-color, var(--border-line));
   border-radius: 4px;
   background-color: var(--surface-1);
   color: var(--msds-brand-on-fill);
   cursor: inherit;
 }
 
-:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):is(:checked, :indeterminate) {
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:checked:not(:indeterminate)) {
   border-color: var(--msds-checkbox-border-color, var(--brand-blue));
   background-color: var(--brand-blue);
 }
 
-:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):is(:checked, :indeterminate)::before {
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:checked:not(:indeterminate))::before {
   content: "";
-  inline-size: 12px;
-  block-size: 12px;
-  background-color: currentColor;
-  clip-path: polygon(12% 48%, 25% 35%, 43% 54%, 77% 20%, 90% 33%, 43% 80%);
+  box-sizing: border-box;
+  width: 6px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
 }
 
-:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):indeterminate::before {
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:indeterminate) {
+  color: var(--brand-blue);
+}
+
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:indeterminate)::before {
+  content: "";
   inline-size: 8px;
-  block-size: 2px;
-  clip-path: none;
+  block-size: 8px;
+  background-color: currentColor;
 }
 
-.msds-checkbox:hover:has(> input:enabled) { --msds-checkbox-border-color: var(--brand-blue); }
-.msds-checkbox:has(> input:disabled) { color: var(--foreground-disabled); cursor: default; }
-.msds-checkbox__input:disabled { opacity: var(--button-disabled-opacity); cursor: default; }
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:disabled) {
+  border-color: var(--msds-checkbox-border-color, var(--border-line));
+  background-color: var(--surface-2);
+  color: var(--foreground-disabled);
+  cursor: not-allowed;
+}
+
+:is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:disabled:checked:not(:indeterminate)) {
+  border-color: var(--foreground-disabled);
+  background-color: var(--foreground-disabled);
+  color: var(--msds-brand-on-fill);
+}
+
+.msds-checkbox:has(> input:disabled) { color: var(--foreground-disabled); cursor: not-allowed; }
 .msds-checkbox__input:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:enabled):where(:hover, .msds-checkbox:hover > *, .msds-choice-card:hover > *) {
+    border-color: var(--msds-checkbox-border-color, var(--brand-blue));
+  }
+  :is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):where(:enabled:checked:not(:indeterminate)):where(:hover, .msds-checkbox:hover > *, .msds-choice-card:hover > *) {
+    border-color: var(--msds-checkbox-border-color, transparent);
+    background-color: color-mix(in srgb, var(--brand-blue) 82%, var(--msds-brand-on-fill));
+  }
+}
 
 @media (forced-colors: active) {
   :is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]) {
     appearance: auto;
     border: revert;
     background: revert;
-    opacity: 1;
-  }
-  :is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"]):is(:checked, :indeterminate) {
-    border-color: revert;
-    background-color: revert;
   }
   :is(input.msds-checkbox__input, .msds-choice-card > input[type="checkbox"])::before { display: none; }
   .msds-checkbox__input:focus-visible { outline-color: Highlight; }

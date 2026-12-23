@@ -1,6 +1,6 @@
-# 数字输入框
+# 数字输入框 InputNumber
 
-源自 Constraint Lens 的 `factor-stepper`。可直接填写数字，或用左右两个按钮按步长调整。加减号居中于 28 × 28 px 的按钮内，悬浮底色四边内缩 2 px。数字或加减按钮聚焦时，描边贴合整个数字框，外侧叠加 4 px、8% 不透明度的品牌色。告警时框体描边沿用告警色。组件和[滑动数字输入](../slider-input/spec.md)共用数字框样式。
+源自 Constraint Lens 的 `factor-stepper`。可直接填写数字，或用左右两个按钮按步长调整。加减号居中于 28 × 28 px 的按钮内，悬浮底色四边内缩 2 px。数字或加减按钮聚焦时，描边贴合整个数字框，外侧叠加 4 px、8% 不透明度的品牌色。告警时框体描边沿用告警色。组件和[滑动输入条 Slider](../slider-input/spec.md)共用数字框样式。
 
 在 `.msds-number-input` 内用可见 `label` 关联 `input.msds-number-input__field[type="number"]`。将输入和两个 `type="button"` 的加减按钮放进 `.msds-number-input__control`。使用 `__decrement`、`__increment` 子类，并为按钮提供可访问名称。完整结构见[示例](example.html)。
 

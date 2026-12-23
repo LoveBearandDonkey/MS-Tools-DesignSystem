@@ -6,6 +6,8 @@
   font-weight: 700;
 }
 
+:root { --cann-page-max-width: 1680px; }
+
 .cann-topbar {
   position: sticky;
   top: 0;
@@ -22,7 +24,7 @@
 }
 .cann-primary {
   width: 100%;
-  max-width: 1680px;
+  max-width: var(--cann-page-max-width);
   min-height: 96px;
   margin: 0 auto;
   padding: 24px 48px;

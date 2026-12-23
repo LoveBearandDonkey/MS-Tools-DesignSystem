@@ -1,4 +1,4 @@
-# 胶囊页签
+# 胶囊页签 Capsule Tabs
 
 源自 FSDP Turbo「重计算与 Swap · 激活生命周期」的页面页签。外框沿用次要按钮的默认描边 `--button-secondary-border`，选中项使用 `--brand-blue` 实底，三套主题的选中文字均使用白色（`--msds-brand-on-fill`，`#fff`）。
 

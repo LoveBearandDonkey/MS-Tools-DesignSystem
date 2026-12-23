@@ -1,7 +1,7 @@
 {
   "order": 43,
   "category": "操作与输入",
-  "name": "开关",
+  "name": "开关 Switch",
   "summary": "在设置中独立开启或关闭一项功能。",
   "contract": {
     "useWhen": "设置项有开启和关闭两种状态，并在切换后立即应用时。",

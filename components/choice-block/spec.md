@@ -1,4 +1,4 @@
-# 选块表单
+# 分段控制器 Segmented
 
 源自 Constraint Lens 的 `choice` 与 `ep-mode-choice`，用于在表单中展示少量互斥选项。组底色在浅色主题使用 `--divider-weak`，追光使用白色 5% 的 `--card-neutral-border`。单个选块悬浮时使用 `--divider-strong`。选中文字使用 `--brand-blue`，默认以表面色和轻阴影凸显。每项至少 28 px 高，默认随选项内容确定整组宽度。
 

@@ -1,7 +1,7 @@
 {
   "order": 41,
   "category": "操作与输入",
-  "name": "胶囊页签",
+  "name": "胶囊页签 Capsule Tabs",
   "summary": "默认 32 px，可用 40 px 大尺寸。选中块使用品牌色实底和同心圆角。",
   "contract": {
     "useWhen": "在工具栏或页面顶部切换少量平级视图时。",

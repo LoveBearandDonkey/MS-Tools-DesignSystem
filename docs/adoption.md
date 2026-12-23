@@ -36,6 +36,6 @@
 
 `traceColorForName(operatorName)` 返回 `{ bg, fg }`，用于时间线、任务链和详情。将 `bg` 赋予任务条的 `--msds-trace-bg`。内存图由宿主为地址及版本选择稳定的色槽；`.msds-memory-block` 用在 SVG 填充元素。
 
-`mountSliderInput(element, options)` 同步滑动条与数字框或只读结果。传入 `stepSegments` 可配置分段步进。接入方式见[滑动数字输入](../components/slider-input/spec.md)。
+`mountSliderInput(element, options)` 同步滑动条与数字框或只读结果。传入 `stepSegments` 可配置分段步进。接入方式见[滑动输入条 Slider](../components/slider-input/spec.md)。
 
-`mountNumberInput(element)` 为独立数字框绑定按步长加减，并同步按钮边界状态。接入方式见[数字输入框](../components/number-input/spec.md)。
+`mountNumberInput(element)` 为独立数字框绑定按步长加减，并同步按钮边界状态。接入方式见[数字输入框 InputNumber](../components/number-input/spec.md)。
