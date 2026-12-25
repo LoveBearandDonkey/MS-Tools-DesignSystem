@@ -4,7 +4,15 @@
     {
       "id": "calc",
       "name": "计算",
+      "buttonLabel": "计算浅色",
       "tone": "浅色",
+      "file": "calculate.css"
+    },
+    {
+      "id": "calc-dark",
+      "name": "计算",
+      "buttonLabel": "计算深色",
+      "tone": "深色",
       "file": "calculate.css"
     },
     {

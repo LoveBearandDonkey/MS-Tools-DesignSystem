@@ -11,10 +11,11 @@
 | 主题 | 属性值 | 样式 |
 | --- | --- | --- |
 | 计算（默认） · 浅色 | `calc` | [calculate.css](themes/calculate.css) |
+| 计算 · 深色 | `calc-dark` | [calculate.css](themes/calculate.css) |
 | 新无限 · 浅色 | `infinite` | [tokens.css](themes/tokens.css) |
 | 追光 · 深色 | `chase` | [chase.css](themes/chase.css) |
 
-[比较三套主题色板](preview/index.html#theme-palette)
+[比较四套主题色板](preview/index.html#theme-palette)
 
 ## 设计原则
 
@@ -53,7 +54,7 @@
 | 操作与输入 | [开关 Switch](components/switch/spec.md) · [契约](components/switch/component.json) | 在设置中独立开启或关闭一项功能。 |
 | 操作与输入 | [滑动输入条 Slider](components/slider-input/spec.md) · [契约](components/slider-input/component.json) | 通过滑动条调整数值，可搭配数字框或仅显示当前值，支持锁定、分段步进和告警。 |
 | 操作与输入 | [迷你页签 Mini Tabs](components/mini-tabs/spec.md) · [契约](components/mini-tabs/component.json) | 嵌套页签时最次级页签，或当筛选用 |
-| 操作与输入 | [分段控制器 Segmented](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。 |
+| 操作与输入 | [分段控制器 Segmented](components/choice-block/spec.md) · [契约](components/choice-block/component.json) | 在一组可见选块中单选。选中文字在浅色主题使用品牌蓝，深色主题使用一级文字色。支持等宽铺满。 |
 | 操作与输入 | [数字输入框 InputNumber](components/number-input/spec.md) · [契约](components/number-input/component.json) | 可直接输入数字，或用居中的加减按钮按步长调整。 |
 | 操作与输入 | [多选框 Checkbox](components/checkbox/spec.md) · [契约](components/checkbox/component.json) | 支持独立多选，也可嵌入卡片并与卡片描边同步。 |
 | 智慧组件 | [问题气泡](components/question-bubble/spec.md) · [契约](components/question-bubble/component.json) | 品牌色与主题表面混合，形成稳定的不透明底色。 |
@@ -139,7 +140,7 @@
 
 ## 本地预览与更新
 
-在 VS Code 中打开仓库根目录，右键 [preview/index.html](preview/index.html) 并选择 **Open with Live Server**，即可预览三套主题、设计原则和组件，无需先构建。也可以使用 Node.js 22 或更新版本，运行 `npm run preview`。
+在 VS Code 中打开仓库根目录，右键 [preview/index.html](preview/index.html) 并选择 **Open with Live Server**，即可预览四套主题、设计原则和组件。也可以使用 Node.js 22 或更新版本，运行 `npm run preview`。组件库支持切换主题，展开组件的「查看用色」可查看当前主题的色值，并跳转到对应色格。
 
 修改组件示例、主题清单或[预览模板](scripts/preview.template.html)后，运行 `npm run build` 刷新 `preview/index.html`、README、组件 CSS 入口和 Pages 发布目录 `dist/`。`npm run check` 校验提交的生成文件。
 

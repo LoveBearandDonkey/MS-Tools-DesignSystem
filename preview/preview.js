@@ -77,6 +77,12 @@ function swatchTextColor(channels, alpha, surface) {
   return blackContrast >= whiteContrast ? '#000' : '#fff';
 }
 
+function formatHex(channels) {
+  return '#' + channels.map(channel =>
+    Math.round(channel * 255).toString(16).padStart(2, '0')
+  ).join('').toUpperCase();
+}
+
 for (const swatch of document.querySelectorAll('.theme-palette__swatch')) {
   const background = getComputedStyle(swatch).backgroundColor;
   const hexLabel = swatch.querySelector('[data-palette-hex]');
@@ -87,15 +93,35 @@ for (const swatch of document.querySelectorAll('.theme-palette__swatch')) {
   }
 
   const { channels, alpha } = color;
-  const hex = channels.map(channel =>
-    Math.round(channel * 255).toString(16).padStart(2, '0')
-  ).join('').toUpperCase();
-  hexLabel.textContent = '#' + hex;
+  hexLabel.textContent = formatHex(channels);
   if (alpha < 1) swatch.querySelector('[data-palette-alpha]').textContent = Number((alpha * 100).toFixed(2)) + '%';
 
   const surface = readSwatchColor(getComputedStyle(swatch.parentElement).backgroundColor);
   if (surface) swatch.style.setProperty('--theme-palette-label-color', swatchTextColor(channels, alpha, surface.channels));
 }
+
+const componentColorLinks = document.querySelectorAll('[data-component-color]');
+function syncComponentColors(details = document) {
+  for (const link of componentColorLinks) {
+    if (!details.contains(link)) continue;
+    const delta = 'palette-sample-' + root.dataset.msTheme + '-' + link.dataset.componentColor;
+    link.hash = delta;
+    if (!link.closest('details').open) continue;
+    const swatch = link.querySelector('.component-colors__swatch');
+    const background = getComputedStyle(swatch).backgroundColor;
+    const color = readSwatchColor(background);
+    const value = color ? formatHex(color.channels) : background;
+    const alpha = color && color.alpha < 1 ? ' · ' + Number((color.alpha * 100).toFixed(2)) + '%' : '';
+    link.querySelector('[data-component-color-value]').textContent = value + alpha;
+  }
+}
+for (const details of document.querySelectorAll('.component-colors')) {
+  details.addEventListener('toggle', () => {
+    if (details.open) syncComponentColors(details);
+  });
+}
+syncComponentColors();
+document.addEventListener('msds-preview-theme-change', () => syncComponentColors());
 
 const scrollViewport = document.querySelector('[data-preview-overlay]');
 if (scrollViewport) {

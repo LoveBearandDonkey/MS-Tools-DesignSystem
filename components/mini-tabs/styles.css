@@ -21,6 +21,7 @@
 .msds-mini-tabs__tab:is([aria-selected="true"], [aria-pressed="true"]) {
   background: var(--brand-fill);
   color: var(--brand-blue);
+  font-weight: 700;
 }
 @media (hover: hover) {
   .msds-mini-tabs__tab:where(:hover:enabled) { background: color-mix(in srgb, var(--foreground) 8%, transparent); }

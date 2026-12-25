@@ -10,7 +10,7 @@
 
 {{themes}}
 
-[比较三套主题色板](preview/index.html#theme-palette)
+[比较四套主题色板](preview/index.html#theme-palette)
 
 ## 设计原则
 
@@ -101,7 +101,7 @@
 
 ## 本地预览与更新
 
-在 VS Code 中打开仓库根目录，右键 [preview/index.html](preview/index.html) 并选择 **Open with Live Server**，即可预览三套主题、设计原则和组件，无需先构建。也可以使用 Node.js 22 或更新版本，运行 `npm run preview`。
+在 VS Code 中打开仓库根目录，右键 [preview/index.html](preview/index.html) 并选择 **Open with Live Server**，即可预览四套主题、设计原则和组件。也可以使用 Node.js 22 或更新版本，运行 `npm run preview`。组件库支持切换主题，展开组件的「查看用色」可查看当前主题的色值，并跳转到对应色格。
 
 修改组件示例、主题清单或[预览模板](scripts/preview.template.html)后，运行 `npm run build` 刷新 `preview/index.html`、README、组件 CSS 入口和 Pages 发布目录 `dist/`。`npm run check` 校验提交的生成文件。
 

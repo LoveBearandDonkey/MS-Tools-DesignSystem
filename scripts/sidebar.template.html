@@ -2,7 +2,16 @@
       <div class="sidebar-viewport msds-overlay-scrollbar__viewport" role="region" aria-label="目录滚动区">
         <nav aria-label="设计系统目录">
           <a href="{{indexPath}}#principles"{{themeLink}}>设计原则</a>
-          <a href="{{indexPath}}#theme-palette"{{themeLink}}>主题色板</a>
+          <div class="component-nav">
+            <div class="component-nav-heading">
+              <a href="{{indexPath}}#theme-palette"{{themeLink}}>主题色板</a>
+              <button class="component-nav-toggle" type="button" aria-expanded="true"
+                aria-controls="palette-nav-links" aria-label="主题色板目录" hidden></button>
+            </div>
+            <div id="palette-nav-links">
+{{paletteLinks}}
+            </div>
+          </div>
           <a href="{{indexPath}}#typography"{{themeLink}}>字体</a>
           <a href="{{indexPath}}#patterns"{{themeLink}}>组合模式</a>
           <div class="component-nav">

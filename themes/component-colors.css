@@ -1,0 +1,71 @@
+/* Component and interaction colors shared by the themes and their previews. */
+:where([data-ms-theme="calc"], [data-ms-theme="calc-dark"]) {
+  --border-line-hover: var(--palette-blue-40);
+  --button-text-fg-hover: var(--palette-blue-40);
+  --button-text-fg-disabled: var(--border-line-disabled);
+  --icon-button-fg: var(--border-line);
+  --icon-button-fg-hover: var(--palette-blue-40);
+  --icon-button-fg-press: var(--brand-blue);
+  --icon-button-fg-disabled: var(--border-line-disabled);
+  --button-primary-bg-hover: var(--palette-blue-40);
+}
+:where(
+  [data-ms-theme="calc"],
+  [data-ms-theme="calc-dark"],
+  [data-ms-theme="infinite"],
+  [data-ms-theme="chase"]
+) {
+  --brand-blue-hover: var(--palette-blue-40);
+  --brand-blue-disabled: var(--palette-blue-20);
+  --brand-fill: var(--palette-blue-05);
+  --brand-fill-strong: var(--palette-blue-10);
+  --brand-outline: var(--palette-blue-20);
+}
+:where([data-ms-theme="calc-dark"], [data-ms-theme="chase"]) {
+  --brand-blue-disabled: var(--palette-blue-70);
+  --brand-fill: var(--palette-blue-80);
+  --brand-fill-strong: var(--palette-blue-70);
+  --brand-outline: var(--palette-blue-60);
+}
+:where([data-ms-theme="calc"]) {
+  --foreground-disabled: var(--palette-gray-50);
+  --page-bg: var(--palette-gray-05);
+  --selection-bg: var(--palette-blue-05);
+  --border-line: var(--palette-gray-40);
+  --border-line-disabled: var(--palette-gray-50);
+  --icon-button-fg: var(--palette-gray-90);
+  --button-text-fg-on-dark: var(--palette-blue-40);
+  --button-primary-bg-press: var(--palette-blue-30);
+  --button-primary-bg-disabled: var(--palette-blue-20);
+}
+:where([data-ms-theme="calc-dark"]) {
+  --page-bg: var(--palette-gray-10);
+  --selection-bg: var(--palette-blue-70);
+  --divider-weak: var(--palette-gray-40);
+  --divider-strong: var(--border-line);
+  --border-line-disabled: var(--foreground-disabled);
+  --button-primary-bg-press: var(--palette-blue-60);
+  --button-primary-bg-disabled: var(--palette-blue-70);
+}
+:where([data-ms-theme="infinite"]) {
+  --button-text-fg-hover: var(--palette-blue-40);
+}
+:where([data-ms-theme="chase"]) {
+  --brand-blue-disabled: var(--palette-blue-80);
+  --border-line-disabled: color-mix(in srgb, var(--palette-gray-100) 15%, transparent);
+  --selection-bg: color-mix(in srgb, var(--palette-gray-100) 10%, transparent);
+  --button-text-fg-hover: var(--button-text-fg);
+  --icon-on-fill: var(--palette-gray-100);
+  --button-primary-bg-disabled: var(--border-line-disabled);
+}
+:where([data-ms-theme="calc-dark"]) {
+  --question-base: var(--surface-2);
+  --icon-outline-filter: invert(1);
+  --document-paper: linear-gradient(150deg, var(--surface-2), var(--surface-1));
+  --document-paper-border: var(--border-line);
+  --document-code-ink: var(--foreground-secondary);
+  --document-line-number: var(--foreground-placeholder);
+  --ide-bg-start: var(--surface-2);
+  --ide-bg-mid: var(--surface-1);
+  --ide-bg-end: var(--palette-gray-10);
+}

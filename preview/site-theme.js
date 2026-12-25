@@ -22,7 +22,7 @@
     const button = buttons.find(option => option.dataset.themeChoice === id);
     if (!button) return false;
     root.dataset.msTheme = id;
-    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option.dataset.themeChoice === id));
     for (const link of links) {
       const target = new URL(link.href);
       target.searchParams.set('theme', id);
