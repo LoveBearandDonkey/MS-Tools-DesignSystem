@@ -29,7 +29,7 @@
 .msds-slider-input[data-state="warning"] {
   --msds-slider-input-fill-color: var(--danger);
   --msds-slider-input-border-color: var(--danger);
-  --msds-slider-input-value-bg: color-mix(in srgb, var(--danger) 12%, var(--surface-1));
+  --msds-slider-input-value-bg: var(--danger-bg, color-mix(in srgb, var(--danger) 12%, var(--surface-1)));
   --msds-number-input-focus-border: var(--msds-slider-input-border-color);
 }
 

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCatalog } from './catalog.mjs';
 import { renderMemoryReuseChart } from './memory-reuse.mjs';
-import { renderThemePalette } from './theme-palette.mjs';
+import { paletteNav, renderComponentColors, renderThemePalette } from './theme-palette.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const local = (...parts) => path.join(root, ...parts);
@@ -80,7 +80,7 @@ const sharedPreviewContent = {
 const headerTemplate = read('scripts', 'site-header.template.html').trimEnd();
 const themeButtons = manifest.themes.map(theme => '<button class="msds-mini-tabs__tab" type="button" data-theme-choice="' +
     escapeHTML(theme.id) + '" aria-pressed="' +
-    String(theme.id === manifest.default) + '">' + escapeHTML(theme.name) + '</button>').join('');
+    String(theme.id === manifest.default) + '">' + escapeHTML(theme.buttonLabel ?? theme.name) + '</button>').join('');
 const themeActions = '        <div class="msds-mini-tabs" role="group" aria-label="主题">' + themeButtons + '</div>';
 const toolchainUrl = 'https://lovebearanddonkey.github.io/AI-Development-Toolchain/';
 const performanceHref = new URL('msInsight/performance-analysis-architecture/性能分析体验设计支撑架构.html', toolchainUrl).href;
@@ -128,6 +128,9 @@ const sidebarTemplate = read('scripts', 'sidebar.template.html').trimEnd();
 
 function renderSidebar(previewPath, indexPath = '') {
   const themeLink = indexPath ? ' data-preview-theme-link' : '';
+  const paletteLinks = paletteNav.map(([id, label]) =>
+    '            <a class="component-nav-link" href="' + indexPath + '#' + id + '"' +
+    themeLink + '>' + escapeHTML(label) + '</a>').join('\n');
   const componentNav = [...categories].map(([name, category]) => {
     const links = category.components.map(({ id, name }) => {
       const label = escapeHTML(name);
@@ -140,7 +143,7 @@ function renderSidebar(previewPath, indexPath = '') {
       links + '\n                  </div>';
   }).join('\n');
   return render(sidebarTemplate, {
-    componentNav, indexPath, themeLink,
+    componentNav, paletteLinks, indexPath, themeLink,
     repository: sharedPreviewContent.repository,
     symbolHref: previewPath + 'symbol.html',
     symbolCurrent: indexPath ? ' aria-current="page"' : ''
@@ -160,6 +163,7 @@ const previewContent = {
   ...sharedPreviewContent,
   memoryReuseChart: renderMemoryReuseChart(),
   themePalette: renderThemePalette(manifest.themes, escapeHTML),
+  themeActions,
   interfaceFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('界面字体'), '界面字体规范'),
   codeFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('代码字体'), '代码字体规范'),
   decorativeFontDetails: renderCardDetails(typographySpec + '#' + encodeURIComponent('英文修饰字体'), '英文修饰字体规范'),
@@ -179,6 +183,7 @@ const previewContent = {
       return '<article class="catalog-card component" id="' + item.id + '"><header><h4>' +
         escapeHTML(item.name) + '</h4><p>' + escapeHTML(item.summary) + '</p></header>' +
         '<div class="component-stage">\n' + item.example + '\n</div>' +
+        renderComponentColors(read('components', item.id, 'styles.css'), escapeHTML) +
         renderCardDetails(href, item.name + '组件规范') + '</article>';
     }).join('\n') +
     '\n</div></section>').join('\n')

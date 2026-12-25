@@ -39,7 +39,7 @@
   --memory-block-opacity: .75;
 }
 
-:where([data-ms-theme="chase"]) {
+:where([data-ms-theme="calc-dark"], [data-ms-theme="chase"]) {
   --msi-trace-task-fg: #F5F7FB;
   --msi-trace-01-bg: oklch(42% .085 4);
   --msi-trace-02-bg: oklch(42% .085 155);

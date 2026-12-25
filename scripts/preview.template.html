@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" class="catalog" data-ms-theme="{{defaultTheme}}">
+<html lang="zh-CN" class="catalog design-catalog" data-ms-theme="{{defaultTheme}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MS Tools 的设计原则、三套主题和可复用 Web 组件。">
+  <meta name="description" content="MS Tools 的设计原则、四套主题和可复用 Web 组件。">
   <title>MS Tools Design System</title>
   <link rel="stylesheet" href="{{rootPath}}styles.css">
   <link rel="stylesheet" href="{{previewPath}}site-header.css">
@@ -102,6 +102,7 @@
       {{patterns}}
       <section id="components" aria-labelledby="components-title">
         <div class="section-heading"><h2 id="components-title">组件库</h2><span>收录 {{componentCount}} 组</span></div>
+        <div class="component-themes">{{themeActions}}</div>
         {{components}}
       </section>
       <footer><a href="{{repository}}">GitHub 仓库</a><a href="{{repository}}/blob/HEAD/.agents/skills/ms-tools-design-system/SKILL.md">接入 Skill</a></footer>

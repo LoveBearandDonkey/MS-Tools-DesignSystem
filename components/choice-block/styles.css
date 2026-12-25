@@ -31,7 +31,7 @@
   box-sizing: border-box;
   padding: 4px 12px;
   border-radius: 8px;
-  color: var(--foreground);
+  color: var(--foreground-secondary);
   text-align: center;
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -50,8 +50,9 @@
 
 .msds-choice-block__option:has(> input:checked) {
   background-color: var(--surface-1);
-  color: var(--brand-blue);
-  font-weight: var(--font-weight-medium);
+  color: var(--foreground);
+  color: light-dark(var(--brand-blue), var(--foreground));
+  font-weight: 700;
   box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
 }
 

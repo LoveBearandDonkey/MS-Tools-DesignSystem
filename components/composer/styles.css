@@ -45,10 +45,10 @@
   background: var(--surface-1) padding-box;
   box-shadow: var(--msds-chat-composer-context-shadow, none);
 }
-:where([data-ms-theme="chase"]) .msds-chat-composer {
+:where([data-ms-theme="calc-dark"], [data-ms-theme="chase"]) .msds-chat-composer {
   --msds-chat-composer-context-shadow-opacity: 32%;
   --msds-chat-composer-flow-opacity: .24;
-  border-color: rgb(255 255 255 / 12%);
+  border-color: var(--divider-weak);
 }
 .msds-chat-composer:focus-within {
   border-color: transparent;
@@ -331,7 +331,7 @@
   margin: 0 4px 8px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  background: var(--danger-bg, color-mix(in srgb, var(--danger) 12%, transparent));
   color: var(--msds-danger-ink);
   font: 12px / 16px var(--font-sans);
 }
@@ -417,7 +417,7 @@
 }
 .msds-chat-composer__option:hover { background: var(--msds-chat-composer-hover); }
 .msds-chat-composer__option:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: -2px; }
-.msds-chat-composer__option[aria-selected="true"] { background: var(--brand-fill); }
+.msds-chat-composer__option[aria-selected="true"] { background: var(--selection-bg); }
 .msds-chat-composer__option > svg { inline-size: 16px; block-size: 16px; flex: none; color: var(--brand-blue); visibility: hidden; }
 .msds-chat-composer__option[aria-selected="true"] > svg { visibility: visible; }
 .msds-chat-composer__upload-popup { inline-size: min(192px, calc(100vw - 72px)); }
@@ -480,6 +480,9 @@
 .msds-chat-composer__choices > svg { flex: none; inline-size: 16px; block-size: 16px; }
 .msds-chat-composer__choices > svg { margin-inline-start: 8px; color: var(--foreground); }
 .msds-chat-composer__icon-button { inline-size: 32px; padding: 0; }
+.msds-chat-composer__icon-button:where(:not(.msds-chat-composer__submit, .msds-chat-composer__clear)) {
+  color: var(--icon-button-fg);
+}
 .msds-chat-composer__clear { inline-size: 24px; block-size: 24px; margin-inline-end: 4px; color: color-mix(in srgb, var(--foreground) 45%, transparent); }
 .msds-chat-composer__clear svg { inline-size: 18px; block-size: 18px; }
 .msds-chat-composer__clear:is(:hover, :focus-visible) { color: var(--foreground); }
@@ -489,7 +492,15 @@
 .msds-chat-composer__tool[aria-pressed="true"]:hover:enabled { background: var(--brand-fill-strong); }
 .msds-chat-composer__tool:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
 .msds-chat-composer__tool:disabled { opacity: .5; cursor: default; }
-.msds-chat-composer__submit { color: var(--msds-brand-on-fill); background: var(--brand-blue); }
+.msds-chat-composer__icon-button:where(:not(.msds-chat-composer__submit, .msds-chat-composer__clear)):is(:hover, :focus-visible):enabled { color: var(--icon-button-fg-hover); }
+.msds-chat-composer__icon-button:where(:not(.msds-chat-composer__submit, .msds-chat-composer__clear))[aria-pressed="true"] { color: var(--icon-button-fg-selected); }
+.msds-chat-composer__icon-button:where(:not(.msds-chat-composer__submit, .msds-chat-composer__clear)):active:enabled { color: var(--icon-button-fg-press); }
+.msds-chat-composer__icon-button:where(:not(.msds-chat-composer__submit, .msds-chat-composer__clear)):disabled { color: var(--icon-button-fg-disabled); opacity: 1; }
+:where([data-ms-theme="calc"]) .msds-chat-composer__settings .msds-chat-composer__tool:not(.msds-chat-composer__icon-button) > svg,
+:where([data-ms-theme="calc"]) .msds-chat-composer__clear { color: var(--icon-button-fg); }
+:where([data-ms-theme="calc"]) .msds-chat-composer__clear:is(:hover, :focus-visible) { color: var(--icon-button-fg-hover); }
+:where([data-ms-theme="calc"]) .msds-chat-composer__icon-button:has(+ .msds-chat-composer__upload-popup):is(:hover, :focus-visible):enabled { background: var(--brand-fill); }
+.msds-chat-composer__submit { color: var(--button-primary-fg, var(--icon-on-fill)); background: var(--brand-blue); }
 .msds-chat-composer__submit:is(:hover, :focus-visible):enabled { background: var(--brand-blue-hover); }
 .msds-chat-composer__submit:active:enabled { transform: scale(.96); }
 .msds-chat-composer__submit:disabled { background: var(--brand-blue-disabled); opacity: 1; }

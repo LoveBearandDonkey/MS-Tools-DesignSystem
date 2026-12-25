@@ -86,7 +86,7 @@
         <a class="msds-underline-tabs__tab" href="./index.html" aria-current="true" data-preview-theme-link>设计系统</a>
       </nav>
       <div class="cann-actions">
-        <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
+        <div class="msds-mini-tabs" role="group" aria-label="主题"><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc" aria-pressed="true">计算浅色</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="calc-dark" aria-pressed="false">计算深色</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="infinite" aria-pressed="false">新无限</button><button class="msds-mini-tabs__tab" type="button" data-theme-choice="chase" aria-pressed="false">追光</button></div>
       </div>
     </div>
   </header>
@@ -95,7 +95,23 @@
       <div class="sidebar-viewport msds-overlay-scrollbar__viewport" role="region" aria-label="目录滚动区">
         <nav aria-label="设计系统目录">
           <a href="./index.html#principles" data-preview-theme-link>设计原则</a>
-          <a href="./index.html#theme-palette" data-preview-theme-link>主题色板</a>
+          <div class="component-nav">
+            <div class="component-nav-heading">
+              <a href="./index.html#theme-palette" data-preview-theme-link>主题色板</a>
+              <button class="component-nav-toggle" type="button" aria-expanded="true"
+                aria-controls="palette-nav-links" aria-label="主题色板目录" hidden></button>
+            </div>
+            <div id="palette-nav-links">
+            <a class="component-nav-link" href="./index.html#palette-brand" data-preview-theme-link>品牌</a>
+            <a class="component-nav-link" href="./index.html#palette-surfaces" data-preview-theme-link>表面与边界</a>
+            <a class="component-nav-link" href="./index.html#palette-text" data-preview-theme-link>文字</a>
+            <a class="component-nav-link" href="./index.html#palette-components" data-preview-theme-link>组件</a>
+            <a class="component-nav-link" href="./index.html#palette-interaction" data-preview-theme-link>交互状态</a>
+            <a class="component-nav-link" href="./index.html#palette-states" data-preview-theme-link>语义状态</a>
+            <a class="component-nav-link" href="./index.html#gray-palette-title" data-preview-theme-link>基础灰度色板</a>
+            <a class="component-nav-link" href="./index.html#reference-palette-title" data-preview-theme-link>基础彩色色板</a>
+            </div>
+          </div>
           <a href="./index.html#typography" data-preview-theme-link>字体</a>
           <a href="./index.html#patterns" data-preview-theme-link>组合模式</a>
           <div class="component-nav">

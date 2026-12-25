@@ -2,7 +2,7 @@
   "order": 46,
   "category": "操作与输入",
   "name": "分段控制器 Segmented",
-  "summary": "在一组可见选块中单选，选中文字使用品牌色，支持等宽铺满。",
+  "summary": "在一组可见选块中单选。选中文字在浅色主题使用品牌蓝，深色主题使用一级文字色。支持等宽铺满。",
   "contract": {
     "useWhen": "表单中需要直接展示少量互斥选项，例如 EP 计数口径。",
     "requires": "使用 fieldset.msds-choice-block 和 legend，选项放入 .msds-choice-block__options，使用 label.msds-choice-block__option 包裹同名的原生 radio。",

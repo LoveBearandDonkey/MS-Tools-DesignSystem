@@ -25,7 +25,7 @@
   font-family: var(--font-sans);
   font-synthesis-weight: none;
   --brand-blue: #0a59f7;
-  --brand-blue-hover: color-mix(in srgb, var(--brand-blue) 84%, black);
+  --brand-blue-hover: color-mix(in srgb, var(--brand-blue) 84%, var(--palette-black));
   --brand-blue-disabled: color-mix(in srgb, var(--brand-blue) 32%, var(--surface-1));
   --brand-green: #09aa71;
   --brand-accent: var(--brand-blue);
@@ -41,15 +41,21 @@
   --text-primary: var(--foreground);
   --text-secondary: var(--foreground-secondary);
   --text-label: var(--foreground-secondary);
-  --surface-1: #fff;
+  --surface-1: var(--palette-white);
   --surface-2: #f2f2f2;
-  --modal-backdrop: rgb(0 0 0 / 30%);
+  --page-bg: var(--surface-1);
+  --common-bg: var(--palette-gray-00);
+  --modal-backdrop: color-mix(in srgb, var(--palette-black) 30%, transparent);
   --divider-weak: #f3f3f3;
   --divider-strong: #dfdfdf;
   --border-line: #c9c9c9;
-  --card-neutral-bg: rgb(0 0 0 / 3%);
-  --card-neutral-border: rgb(0 0 0 / 4%);
-  --card-neutral-press: rgb(0 0 0 / 5%);
+  --border-line-hover: initial;
+  --border-line-disabled: initial;
+  --border-line-selected: var(--brand-blue);
+  --border-line-ripple: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  --card-neutral-bg: color-mix(in srgb, var(--palette-black) 3%, transparent);
+  --card-neutral-border: color-mix(in srgb, var(--palette-black) 4%, transparent);
+  --card-neutral-press: color-mix(in srgb, var(--palette-black) 5%, transparent);
   --primary: var(--brand-blue);
   --success: #04d793;
   --accent: #7c8db8;
@@ -68,6 +74,7 @@
   --brand-fill: color-mix(in srgb, var(--brand-blue) var(--brand-tint), transparent);
   --brand-fill-strong: color-mix(in srgb, var(--brand-blue) var(--brand-tint-strong), transparent);
   --brand-outline: color-mix(in srgb, var(--brand-blue) var(--brand-tint-border), transparent);
+  --selection-bg: var(--brand-fill);
   --guide-hover-bg: linear-gradient(100deg,
     color-mix(in srgb, var(--brand-purple) var(--brand-tint-strong), transparent),
     var(--brand-fill-strong));
@@ -78,14 +85,45 @@
   --composer-gradient: linear-gradient(90deg,
     color-mix(in srgb, var(--brand-blue) var(--composer-gradient-stop), var(--surface-1)),
     color-mix(in srgb, var(--brand-purple) var(--composer-gradient-stop), var(--surface-1)));
-  --composer-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  --composer-focus-shadow: 0 0 0 3px var(--border-line-ripple);
   --button-radius: 8px;
   --button-disabled-opacity: .42;
+  --button-primary-bg: var(--brand-blue);
+  --button-primary-bg-hover: var(--brand-blue-hover);
+  --button-primary-bg-press: var(--button-primary-bg-hover);
+  --button-primary-bg-disabled: var(--brand-blue-disabled);
+  --button-primary-fg: var(--msds-brand-on-fill);
+  --button-primary-fg-disabled: var(--button-primary-fg);
   --button-secondary-bg: color-mix(in srgb, var(--surface-1) 92%, var(--surface-2));
   --button-secondary-bg-press: var(--button-secondary-bg);
+  --button-secondary-bg-disabled: var(--button-secondary-bg);
   --button-secondary-border: var(--divider-strong);
+  --button-secondary-border-hover: var(--brand-blue);
+  --button-secondary-border-press: initial;
+  --button-secondary-border-disabled: var(--button-secondary-border);
+  --button-secondary-disabled-opacity: var(--button-disabled-opacity);
   --button-secondary-fg: var(--foreground);
   --button-secondary-shadow: none;
+  --button-text-fg: var(--brand-blue);
+  --button-text-fg-on-dark: var(--button-text-fg);
+  --button-text-fg-hover: var(--button-text-fg);
+  --button-text-fg-press: var(--button-text-fg);
+  --button-text-fg-disabled: var(--foreground-disabled);
+  --button-danger-bg-hover: var(--msds-danger-ink);
+  --button-danger-bg-press: var(--msds-danger-ink);
+  --icon-button-fg: var(--foreground);
+  --icon-button-fg-hover: var(--icon-button-fg);
+  --icon-button-fg-selected: var(--brand-blue);
+  --icon-button-fg-press: var(--icon-button-fg);
+  --icon-button-fg-disabled: var(--icon-button-fg);
+  --icon-button-disabled-opacity: .5;
+  --icon-on-fill: var(--msds-brand-on-fill);
+  --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface-1));
+  --warning-ink: var(--warning);
+  --danger-bg: initial;
+  --success-bg: initial;
+  --success-ink: var(--success);
+  --logo-brand: var(--palette-logo-red);
   --capability-gradient: linear-gradient(115deg, #ff9275, #c477e9 28%, #6268f3 52%, #35bce9 76%, #64dbd3);
   --ide-shell-opacity: 92%;
   --ide-bg-start: #f6f7fb;
@@ -114,9 +152,54 @@
   --msds-ink-secondary: #666;
   --msds-ink-tertiary: #6d6d6d;
   --msds-accent-ink: var(--brand-blue);
-  --msds-brand-on-fill: #fff;
+  --msds-brand-on-fill: var(--palette-white);
   --msds-danger-ink: var(--danger);
   --msds-danger-on-fill: #fff;
+}
+
+:where([data-ms-theme="infinite"]) {
+  --brand-blue: var(--palette-blue-50);
+  --brand-green: var(--palette-green-50);
+  --brand-purple: var(--palette-purple-60);
+  --foreground: var(--palette-gray-90);
+  --foreground-secondary: var(--palette-gray-50);
+  --foreground-placeholder: var(--palette-gray-30);
+  --foreground-disabled: var(--palette-gray-20);
+  --page-bg: var(--palette-gray-05);
+  --divider-weak: var(--palette-gray-05);
+  --divider-strong: var(--palette-gray-10);
+  --border-line: var(--palette-gray-20);
+  --border-line-hover: var(--palette-gray-90);
+  --border-line-disabled: var(--palette-gray-20);
+  --card-neutral-bg: color-mix(in srgb, var(--palette-gray-100) 3%, transparent);
+  --selection-bg: var(--palette-blue-05);
+  --button-primary-bg-hover: var(--palette-blue-40);
+  --button-primary-bg-press: var(--palette-blue-60);
+  --button-primary-bg-disabled: var(--palette-blue-20);
+  --button-secondary-bg: #fff;
+  --button-secondary-bg-disabled: rgb(25 25 25 / 5%);
+  --button-secondary-border: var(--palette-gray-20);
+  --button-secondary-border-hover: var(--palette-gray-90);
+  --button-secondary-border-press: var(--palette-blue-50);
+  --button-secondary-border-disabled: var(--palette-gray-20);
+  --button-secondary-disabled-opacity: 1;
+  --button-text-fg-on-dark: var(--palette-blue-30);
+  --button-text-fg-press: var(--palette-blue-60);
+  --button-text-fg-disabled: var(--palette-gray-50);
+  --icon-button-fg-hover: var(--palette-blue-40);
+  --icon-button-fg-press: var(--palette-blue-60);
+  --icon-button-fg-disabled: var(--palette-gray-20);
+  --icon-button-disabled-opacity: 1;
+  --danger: var(--palette-red-50);
+  --danger-bg: var(--palette-red-05);
+  --button-danger-bg-hover: var(--palette-red-40);
+  --button-danger-bg-press: var(--palette-red-60);
+  --warning: var(--palette-orange-50);
+  --warning-bg: var(--palette-orange-10);
+  --success: var(--palette-green-50);
+  --success-bg: var(--palette-green-05);
+  --success-ink: var(--palette-green-60);
+  --logo-brand: var(--palette-red-60);
 }
 
 .msds-panel-title { font-weight: 700; }

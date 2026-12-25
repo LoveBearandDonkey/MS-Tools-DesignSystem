@@ -14,7 +14,7 @@
 
 ## 主按钮
 
-主要操作使用 `.msds-button.msds-button--primary`，文字为常规字重（400）。默认使用 `--brand-blue` 实底和 `--msds-brand-on-fill` 白字。悬浮和按下时使用 `--brand-blue-hover`，禁用底色使用 `--brand-blue-disabled`。键盘聚焦显示品牌蓝轮廓。
+主要操作使用 `.msds-button.msds-button--primary`，文字为常规字重（400）。默认底色使用 `--button-primary-bg`，悬浮、按下和禁用分别使用 `--button-primary-bg-hover`、`--button-primary-bg-press`、`--button-primary-bg-disabled`。文字使用 `--button-primary-fg`，禁用时使用 `--button-primary-fg-disabled`。键盘聚焦显示品牌蓝轮廓。
 
 执行操作使用原生 `button`，无表单提交时声明 `type="button"`。导航使用带 `href` 的链接，如预览首页的「浏览组件」。
 
@@ -29,15 +29,20 @@
 | 按下 | 保持原位，背景使用 `--button-secondary-bg-press`。 |
 | 禁用 | 透明度使用 `--button-disabled-opacity`，不可点击。 |
 
-三套主题共用无阴影规则，默认、悬浮和按下均不使用投影；键盘聚焦的焦点轮廓仅用于提示当前位置。背景按主题定义，品牌蓝与文字色随当前主题切换。
+四套主题共用无阴影规则，键盘聚焦时显示焦点轮廓。背景、品牌蓝和文字色按当前主题取值。
+
+## 文字按钮
+
+用 `.msds-button.msds-button--text` 呈现低强调度的操作。颜色按默认、悬浮、按下和禁用状态取自 `--button-text-fg*`。组件放在深色底板上时，可加 `data-msds-button-surface="dark"` 使用对应的默认前景色。
 
 ## 危险按钮
 
-助手设置 → Skills → 添加技能页的目录“更改”按钮使用 `.msds-button.msds-button--danger`。尺寸与相邻的紧凑按钮一致。默认描边和文字共用当前主题的 `--msds-danger-ink`。
+助手设置 → Skills → 添加技能页的目录“更改”按钮使用 `.msds-button.msds-button--danger`。尺寸与相邻的紧凑按钮一致。描边引用危险色，透明底上的文字引用危险文字色。
 
 | 状态 | 背景 | 边框 | 文字 |
 |---|---|---|---|
-| 默认 | 透明 | `--msds-danger-ink` | `--msds-danger-ink` |
-| 悬浮、键盘聚焦、按下、选中 | `--msds-danger-ink` | `--msds-danger-ink` | 白色（`--msds-danger-on-fill`） |
+| 默认 | 透明 | `--danger` | `--msds-danger-ink` |
+| 悬浮、键盘聚焦 | `--button-danger-bg-hover` | 同背景 | `--msds-danger-on-fill` |
+| 按下、选中 | `--button-danger-bg-press` | 同背景 | `--msds-danger-on-fill` |
 
-键盘焦点轮廓取 `--msds-danger-ink`。
+键盘焦点轮廓取 `--danger`。

@@ -9,8 +9,8 @@
 }
 
 .msds-number-input[data-state="warning"] {
-  --msds-number-input-bg: color-mix(in srgb, var(--warning) 12%, var(--surface-1));
-  --msds-number-input-border: color-mix(in srgb, var(--warning) 65%, var(--foreground));
+  --msds-number-input-bg: var(--warning-bg);
+  --msds-number-input-border: var(--warning);
   --msds-number-input-focus-border: var(--msds-number-input-border);
 }
 
